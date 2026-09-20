@@ -12,16 +12,16 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-from .import_anagrafica_alimenti import importazione_alimenti
-from .import_composizione_alimenti import importa_dati_alimenti
-from .import_html_alimenti import (
+from ..extraction_phases.import_anagrafica_alimenti import importazione_alimenti
+from ..extraction_phases.import_composizione_alimenti import importa_dati_alimenti
+from ..extraction_phases.import_html_alimenti import (
     MODALITA_LINK_AGGIORNA,
     MODALITA_LINK_AMMESSE,
     MODALITA_LINK_ESISTENTI,
     pagine_html_foods,
 )
-from .utils import salva_json
-from scripts.project_paths import (
+from ..utils.utils import salva_json
+from ..project_path import (
     COMPOSITION_DIR,
     DOWNLOAD_ERRORS_FILE_HTML,
     FOOD_IMPORT_ERRORS_FILE,
@@ -35,7 +35,7 @@ from scripts.project_paths import (
     SNAPSHOTS_DIR,
     VERSION_COMPARISON_FILE,
 )
-from .version_comparison import (
+from ..extraction_phases.version_comparison import (
     approfondisci_confronto_dati_estratti,
     genera_confronto_versione_precedente,
 )

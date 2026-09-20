@@ -6,8 +6,8 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from .utils import salva_json
-from scripts.project_paths import (
+from ..utils.utils import salva_json
+from ..project_path import (
     COMPOSITION_DATA_DIR,
     FOODS_FILE,
     FOOD_LINKS_FILE,

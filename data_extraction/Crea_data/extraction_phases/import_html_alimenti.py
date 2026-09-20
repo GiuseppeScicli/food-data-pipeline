@@ -9,13 +9,13 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
-from scripts.project_paths import (
+from ..project_path import (
     DOWNLOAD_ERRORS_FILE_HTML,
     FOOD_LINKS_CODICI_INVALIDI,
     FOOD_LINKS_FILE,
     HTML_FOODS_DIR,
 )
-from .utils import salva_json as scrivi_json
+from ..utils.utils import salva_json as scrivi_json
 
 BASE_URL = "https://www.alimentinutrizione.it"
 LIST_URL = f"{BASE_URL}/tabelle-nutrizionali/ricerca-per-alimento"

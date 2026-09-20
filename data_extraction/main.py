@@ -3,7 +3,7 @@
 import argparse
 
 if __package__:
-    from .Crea_data.pipeline import (
+    from .Crea_data.extraction_procedure.pipeline import (
         MODALITA_LINK_AMMESSE,
         esegui_pipeline,
     )
@@ -16,7 +16,7 @@ else:
 
     project_root = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(project_root))
-    from data_extraction.Crea_data.pipeline import (
+    from data_extraction.Crea_data.extraction_procedure.pipeline import (
         MODALITA_LINK_AMMESSE,
         esegui_pipeline,
     )

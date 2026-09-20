@@ -5,14 +5,14 @@ from bs4 import BeautifulSoup
 
 import pandas as pd
 
-from scripts.project_paths import (
+from ..project_path import (
     FOOD_DATA_DIR,
     FOOD_IMPORT_ERRORS_FILE,
     FOOD_LANGUAL_FILE,
     FOODS_FILE,
     HTML_FOODS_DIR,
 )
-from .utils import normalizza_spazi, salva_json
+from ..utils.utils import normalizza_spazi, salva_json
 
 
 CODICE_LANGUAL_PATTERN = re.compile(r"[A-Z]\d{4}", re.IGNORECASE)

@@ -8,12 +8,12 @@ from pathlib import Path
 import pandas as pd
 from bs4 import BeautifulSoup
 
-from scripts.project_paths import (
+from ..project_path import (
     COMPOSITION_DATA_DIR,
     COMPOSITION_ERRORS_FILE,
     HTML_FOODS_DIR,
 )
-from .utils import normalizza_spazi, salva_json
+from ..utils.utils import normalizza_spazi, salva_json
 
 
 # Lo schema di output appartiene alla nostra applicazione, non alla pagina HTML.
