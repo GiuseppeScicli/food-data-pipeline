@@ -801,3 +801,189 @@ def argomenti_main_limitati():
             "limite": 3,
         },
     }
+
+
+# Cataloghi JSON per i test di _carica_codici_link della pipeline.
+@pytest.fixture
+def cataloghi_pipeline(tmp_path):
+    valido = tmp_path / "food_links.json"
+    valido.write_text(
+        json.dumps([
+            "https://example.test/alimenti/000001",
+            "https://example.test/alimenti/PC2/",
+        ]),
+        encoding="utf-8",
+    )
+    vuoto = tmp_path / "food_links_vuoto.json"
+    vuoto.write_text("[]", encoding="utf-8")
+    return {
+        "valido": valido,
+        "vuoto": vuoto,
+        "codici": ["000001", "PC2"],
+    }
+
+
+# Sorgente e destinazione per i test di _copia_file_snapshot.
+@pytest.fixture
+def dati_copia_snapshot(tmp_path):
+    raw = tmp_path / "raw"
+    sorgente = raw / "food_data" / "foods.csv"
+    sorgente.parent.mkdir(parents=True)
+    sorgente.write_text("Codice Alimento\n000001\n", encoding="utf-8")
+    snapshot = tmp_path / "snapshot"
+    return {
+        "raw": raw,
+        "sorgente": sorgente,
+        "snapshot": snapshot,
+        "destinazione": snapshot / "food_data" / "foods.csv",
+    }
+
+
+# Directory temporanea e finale per _pubblica_directory_snapshot.
+@pytest.fixture
+def directory_pubblicazione_snapshot(tmp_path):
+    temporanea = tmp_path / ".snapshot.tmp"
+    finale = tmp_path / "snapshot-finale"
+    temporanea.mkdir()
+    (temporanea / "manifest_snapshot.json").write_text("{}", encoding="utf-8")
+    return {"temporanea": temporanea, "finale": finale}
+
+
+# Dataset completo usato dai test di _crea_snapshot e crea_snapshot_iniziale.
+@pytest.fixture
+def scenario_snapshot_pipeline(tmp_path):
+    raw = tmp_path / "raw"
+    errors = raw / "errors"
+    food_data = raw / "food_data"
+    html = raw / "html_foods"
+    composizioni = raw / "composition"
+    snapshots = tmp_path / "snapshots"
+    for directory in (errors, food_data, html, composizioni):
+        directory.mkdir(parents=True, exist_ok=True)
+
+    codici = ["000001", "000002"]
+    links = [f"https://example.test/alimenti/{codice}" for codice in codici]
+    percorsi = {
+        "FOOD_LINKS_FILE": raw / "food_links.json",
+        "FOOD_LINKS_CODICI_INVALIDI": errors / "link_invalidi.json",
+        "DOWNLOAD_ERRORS_FILE_HTML": errors / "download_html.json",
+        "FOODS_FILE": food_data / "foods.csv",
+        "FOOD_LANGUAL_FILE": food_data / "langual.json",
+        "FOOD_IMPORT_ERRORS_FILE": errors / "food_import_errors.json",
+        "VERSION_COMPARISON_FILE": raw / "version_comparison.json",
+        "IMPORT_SUMMARY_FILE": raw / "import_summary.json",
+        "HTML_FOODS_DIR": html,
+        "COMPOSITION_DIR": composizioni,
+        "RAW_DATA_DIR": raw,
+        "SNAPSHOTS_DIR": snapshots,
+        "PERCORSO_LINK": raw / "food_links.json",
+        "PERCORSO_RIEPILOGO": raw / "import_summary.json",
+    }
+    percorsi["FOOD_LINKS_FILE"].write_text(json.dumps(links), encoding="utf-8")
+    for nome in (
+        "FOOD_LINKS_CODICI_INVALIDI",
+        "DOWNLOAD_ERRORS_FILE_HTML",
+        "FOOD_LANGUAL_FILE",
+        "FOOD_IMPORT_ERRORS_FILE",
+        "VERSION_COMPARISON_FILE",
+    ):
+        percorsi[nome].write_text("{}", encoding="utf-8")
+    percorsi["FOODS_FILE"].write_text(
+        "Codice Alimento,Nome\n000001,Mela\n000002,Pera\n",
+        encoding="utf-8",
+    )
+    for codice in codici:
+        (html / f"{codice}.html").write_text(codice, encoding="utf-8")
+        (composizioni / f"alimento_{codice}.csv").write_text(
+            f"codice_alimento\n{codice}\n", encoding="utf-8"
+        )
+
+    riepilogo = {
+        "stato_pipeline": "completata",
+        "modalita_link": "aggiorna",
+        "hash_lista_link": "sha256:prova",
+        "link_totali": 2,
+        "download_html_completo": True,
+        "anagrafiche_valide": 2,
+        "composizioni_importate": 2,
+        "batch_composizione_pubblicato": True,
+        "snapshot_precedente_confrontato": None,
+    }
+    percorsi["IMPORT_SUMMARY_FILE"].write_text(
+        json.dumps(riepilogo), encoding="utf-8"
+    )
+    return {
+        "percorsi": percorsi,
+        "codici": codici,
+        "riepilogo": riepilogo,
+    }
+
+
+# Risultato del download per _crea_riepilogo_download_interrotto.
+@pytest.fixture
+def risultato_download_interrotto(tmp_path):
+    return {
+        "modalita_link": "esistenti",
+        "esecuzione_limitata": True,
+        "limite_alimenti": 2,
+        "percorso_links": tmp_path / "food_links.json",
+        "hash_lista_link": "sha256:prova",
+        "lista_link_aggiornata": False,
+        "dati_sorgente_aggiornati": False,
+        "cache_link_offline_usata": False,
+        "html_scaricati": 0,
+        "html_gia_presenti": 1,
+        "cache_html_non_validi": [{"codice": "000002"}],
+        "codici_download_falliti": ["000002"],
+        "codici_link_non_validi": [],
+        "html_totali": 2,
+        "percorso_codici_invalidi": None,
+        "percorso_errori": tmp_path / "download_errors.json",
+    }
+
+
+# Risultati simulati delle fasi per il test limitato di esegui_pipeline.
+@pytest.fixture
+def scenario_pipeline_limitata(tmp_path):
+    download = {
+        "download_completo": True,
+        "modalita_link": "aggiorna",
+        "esecuzione_limitata": True,
+        "limite_alimenti": 2,
+        "percorso_links": tmp_path / "food_links.json",
+        "hash_lista_link": "sha256:limitato",
+        "lista_link_aggiornata": False,
+        "dati_sorgente_aggiornati": True,
+        "cache_link_offline_usata": False,
+        "html_scaricati": 2,
+        "html_gia_presenti": 0,
+        "cache_html_non_validi": [],
+        "codici_download_falliti": [],
+        "codici_link_non_validi": [],
+        "html_totali": 2,
+        "percorso_codici_invalidi": tmp_path / "link_invalidi.json",
+        "percorso_errori": tmp_path / "download_errors.json",
+    }
+    anagrafica = {
+        "alimenti": [
+            {"Codice Alimento": "000001"},
+            {"Codice Alimento": "000002"},
+        ],
+        "langual": {"000001": {"FRUTTA": "A0001"}, "000002": {}},
+        "errori": [],
+        "percorso_langual": tmp_path / "langual.json",
+        "percorso_errori": tmp_path / "anagrafica_errors.json",
+    }
+    composizione = {
+        "codici_importati": ["000001", "000002"],
+        "codici_elaborati": ["000001", "000002"],
+        "batch_pubblicato": True,
+        "errori": [],
+        "percorso_errori": tmp_path / "composizione_errors.json",
+    }
+    return {
+        "codici_catalogo": ["000001", "000002", "000003"],
+        "download": download,
+        "anagrafica": anagrafica,
+        "composizione": composizione,
+    }
