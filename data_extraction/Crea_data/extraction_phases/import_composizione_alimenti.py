@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 from bs4 import BeautifulSoup
 
-from ..project_path import (
+from ...project_path import (
     COMPOSITION_DATA_DIR,
     COMPOSITION_ERRORS_FILE,
     HTML_FOODS_DIR,

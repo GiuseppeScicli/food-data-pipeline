@@ -12,7 +12,7 @@ from ..utils.utils import (
     ricostruisci_percorso_relativo,
     salva_json,
 )
-from ..project_path import (
+from ...project_path import (
     COMPOSITION_DATA_DIR,
     FOODS_FILE,
     FOOD_LINKS_FILE,

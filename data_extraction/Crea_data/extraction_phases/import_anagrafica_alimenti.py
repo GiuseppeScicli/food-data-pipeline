@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 
 import pandas as pd
 
-from ..project_path import (
+from ...project_path import (
     FOOD_DATA_DIR,
     FOOD_IMPORT_ERRORS_FILE,
     FOOD_LANGUAL_FILE,

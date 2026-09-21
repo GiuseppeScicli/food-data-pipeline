@@ -9,7 +9,7 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
-from ..project_path import (
+from ...project_path import (
     DOWNLOAD_ERRORS_FILE_HTML,
     FOOD_LINKS_CODICI_INVALIDI,
     FOOD_LINKS_FILE,
