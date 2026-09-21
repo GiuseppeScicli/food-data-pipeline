@@ -21,7 +21,7 @@ FOOD_DATA_DIR = RAW_DATA_DIR / "food_data"
 FOODS_FILE = FOOD_DATA_DIR / "foods.csv"
 FOOD_LANGUAL_FILE = FOOD_DATA_DIR / "food_langual.json"
 FOOD_IMPORT_ERRORS_FILE = (
-    RAW_DATA_DIR / "errors" / "food_import_errors.csv"
+    RAW_DATA_DIR / "errors" / "food_import_errors.json"
 )
 
 COMPOSITION_DIR = RAW_DATA_DIR / "composition"
@@ -31,5 +31,5 @@ COMPOSITION_ERRORS_FILE = (
 )
 
 IMPORT_SUMMARY_FILE = RAW_DATA_DIR / "summary" / "import_summary.json"
-VERSION_COMPARISON_FILE = RAW_DATA_DIR / "version_comparison.json"
+VERSION_COMPARISON_FILE = RAW_DATA_DIR / "summary" / "version_comparison.json"
 SNAPSHOTS_DIR = DATA_DIR / "snapshots" / "crea"

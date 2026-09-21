@@ -21,11 +21,11 @@ data/
 │       ├── errors/
 │       │   ├── food_links_codici_invalidi.json
 │       │   ├── download_errors_html.json
-│       │   ├── food_import_errors.csv
+│       │   ├── food_import_errors.json
 │       │   └── composition_errors.json
 │       ├── summary/
-│       │   └── import_summary.json
-│       └── version_comparison.json
+│       │   ├── import_summary.json
+│       │   └── version_comparison.json
 └── snapshots/
     └── crea/
         └── <id_snapshot>/
@@ -84,9 +84,7 @@ La directory `errors` è condivisa da tutte le fasi:
 - `food_links_codici_invalidi.json`: percorsi dell'indice non riconosciuti come
   alimenti;
 - `download_errors_html.json`: errori HTTP, cache mancanti o HTML non validi;
-- `food_import_errors.csv`: anomalie dell'anagrafica e di LanguaL. Nonostante
-  l'estensione storica `.csv`, il codice attuale lo serializza tramite
-  `salva_json`, quindi il contenuto è JSON;
+- `food_import_errors.json`: anomalie dell'anagrafica e di LanguaL;
 - `composition_errors.json`: errori puntuali e stato complessivo del batch.
 
 I report vengono riscritti anche quando sono vuoti, evitando che un errore di
@@ -98,6 +96,9 @@ una vecchia esecuzione venga interpretato come corrente.
 modalità, conteggi, codici scartati, report associati, confronto, snapshot e
 motivi per cui determinate operazioni non sono state eseguite.
 
+`summary/version_comparison.json` contiene il confronto tecnico e semantico con
+l'ultimo snapshot pubblicato.
+
 ## Snapshot
 
 Gli snapshot replicano i percorsi relativi a `data/raw/crea` e aggiungono
@@ -106,4 +107,3 @@ non è considerata uno snapshot pubblicato.
 
 Gli snapshot sono immutabili dal punto di vista della pipeline: una nuova
 versione viene creata in una nuova directory identificata da data e ora.
-
