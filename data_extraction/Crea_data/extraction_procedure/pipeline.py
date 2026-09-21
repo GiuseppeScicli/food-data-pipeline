@@ -20,7 +20,11 @@ from ..extraction_phases.import_html_alimenti import (
     MODALITA_LINK_ESISTENTI,
     pagine_html_foods,
 )
-from ..utils.utils import salva_json
+from ..utils.utils import (
+    carica_link_per_codice,
+    ricostruisci_percorso_relativo,
+    salva_json,
+)
 from ..project_path import (
     COMPOSITION_DIR,
     DOWNLOAD_ERRORS_FILE_HTML,
@@ -52,35 +56,14 @@ def _carica_codici_link():
     questa fase garantisce quindi che anagrafica e HTML facciano riferimento
     allo stesso insieme di alimenti.
     """
-    with PERCORSO_LINK.open("r", encoding="utf-8") as file:
-        links = json.load(file)
-
-    if not isinstance(links, list) or not links:
+    link_per_codice = carica_link_per_codice(PERCORSO_LINK)
+    if not link_per_codice:
         raise ValueError("La lista dei link CREA e vuota o non valida.")
 
     # Il codice è l'ultimo segmento del link ed è mantenuto come stringa per
     # non perdere gli zeri iniziali (ad esempio "000020") e per supportare i
     # codici con prefisso "PC" o "PE".
-    return [link.rstrip("/").split("/")[-1] for link in links]
-
-
-def _salva_riepilogo(riepilogo):
-    """Salva l'esito dell'ultima esecuzione in un JSON facilmente ispezionabile."""
-    PERCORSO_RIEPILOGO.parent.mkdir(parents=True, exist_ok=True)
-    with PERCORSO_RIEPILOGO.open("w", encoding="utf-8") as file:
-        json.dump(riepilogo, file, ensure_ascii=False, indent=2)
-
-
-def _percorso_nello_snapshot(percorso, cartella_snapshot):
-    """Ricostruisce nello snapshot il percorso relativo a ``RAW_DATA_DIR``."""
-    percorso = Path(percorso)
-    try:
-        relativo = percorso.relative_to(RAW_DATA_DIR)
-    except ValueError as errore:
-        raise ValueError(
-            f"Il percorso da archiviare non appartiene ai dati CREA: {percorso}"
-        ) from errore
-    return cartella_snapshot / relativo
+    return list(link_per_codice)
 
 
 def _copia_file_snapshot(percorso_sorgente, cartella_snapshot):
@@ -91,8 +74,9 @@ def _copia_file_snapshot(percorso_sorgente, cartella_snapshot):
             f"File obbligatorio assente durante lo snapshot: {percorso_sorgente}"
         )
 
-    destinazione = _percorso_nello_snapshot(
+    destinazione = ricostruisci_percorso_relativo(
         percorso_sorgente,
+        RAW_DATA_DIR,
         cartella_snapshot,
     )
     destinazione.parent.mkdir(parents=True, exist_ok=True)
@@ -171,8 +155,9 @@ def _crea_snapshot(riepilogo, codici_alimento):
                 "Directory delle composizioni assente durante lo snapshot: "
                 f"{COMPOSITION_DIR}"
             )
-        destinazione_composizione = _percorso_nello_snapshot(
+        destinazione_composizione = ricostruisci_percorso_relativo(
             COMPOSITION_DIR,
+            RAW_DATA_DIR,
             percorso_temporaneo,
         )
         destinazione_composizione.parent.mkdir(parents=True, exist_ok=True)
@@ -180,8 +165,9 @@ def _crea_snapshot(riepilogo, codici_alimento):
 
         salva_json(
             riepilogo_snapshot,
-            _percorso_nello_snapshot(
+            ricostruisci_percorso_relativo(
                 IMPORT_SUMMARY_FILE,
+                RAW_DATA_DIR,
                 percorso_temporaneo,
             ),
         )
@@ -245,7 +231,7 @@ def crea_snapshot_iniziale():
     riepilogo["snapshot_precedente_confrontato"] = None
     risultato = _crea_snapshot(riepilogo, codici)
     riepilogo.update(risultato)
-    _salva_riepilogo(riepilogo)
+    salva_json(riepilogo, PERCORSO_RIEPILOGO)
     return risultato
 
 
@@ -375,7 +361,7 @@ def esegui_pipeline(
         riepilogo = _crea_riepilogo_download_interrotto(
             risultato_download
         )
-        _salva_riepilogo(riepilogo)
+        salva_json(riepilogo, PERCORSO_RIEPILOGO)
         descrizione_incompletezza = (
             "Cache HTML locale incompleta"
             if modalita_link == MODALITA_LINK_ESISTENTI
@@ -747,7 +733,7 @@ def esegui_pipeline(
             motivo_snapshot_non_creato
         )
 
-    _salva_riepilogo(riepilogo)
+    salva_json(riepilogo, PERCORSO_RIEPILOGO)
 
     print("4/4 - Riepilogo complessivo")
     print(json.dumps(riepilogo, ensure_ascii=False, indent=2))

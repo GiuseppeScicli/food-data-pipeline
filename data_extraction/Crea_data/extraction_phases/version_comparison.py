@@ -6,7 +6,12 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from ..utils.utils import salva_json
+from ..utils.utils import (
+    carica_link_per_codice,
+    codice_da_link,
+    ricostruisci_percorso_relativo,
+    salva_json,
+)
 from ..project_path import (
     COMPOSITION_DATA_DIR,
     FOODS_FILE,
@@ -27,29 +32,12 @@ CAMPI_IDENTITA_COMPOSIZIONE = (
 
 def _codice_da_link(link):
     """Ricava il codice alimento dall'ultimo segmento dell'URL."""
-    return link.rstrip("/").split("/")[-1]
+    return codice_da_link(link)
 
 
 def _carica_link_per_codice(percorso):
     """Carica una lista di URL e la indicizza per codice alimento."""
-    percorso = Path(percorso)
-    with percorso.open(encoding="utf-8") as file:
-        links = json.load(file)
-
-    if not isinstance(links, list):
-        raise ValueError(f"Lista link non valida: {percorso}")
-
-    link_per_codice = {}
-    for link in links:
-        if not isinstance(link, str) or not link.strip():
-            raise ValueError(f"Link non valido in: {percorso}")
-        codice = _codice_da_link(link)
-        if not codice or codice in link_per_codice:
-            raise ValueError(
-                f"Codice alimento assente o duplicato in: {percorso}"
-            )
-        link_per_codice[codice] = link
-    return link_per_codice
+    return carica_link_per_codice(percorso)
 
 
 def _calcola_hash_file(percorso):
@@ -220,12 +208,15 @@ def _ultimo_snapshot(directory_snapshots):
 def _percorso_archiviato(percorso_corrente, snapshot, raw_data_dir):
     """Ricostruisce nello snapshot il percorso relativo ai dati CREA."""
     try:
-        percorso_relativo = Path(percorso_corrente).relative_to(raw_data_dir)
+        return ricostruisci_percorso_relativo(
+            percorso_corrente,
+            raw_data_dir,
+            snapshot,
+        )
     except ValueError as errore:
         raise ValueError(
             f"Percorso esterno ai dati CREA: {percorso_corrente}"
         ) from errore
-    return snapshot / percorso_relativo
 
 
 def genera_confronto_versione_precedente(

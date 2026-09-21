@@ -33,3 +33,44 @@ def salva_json(dati, percorso):
         json.dump(dati, file, ensure_ascii=False, indent=2)
 
     return percorso
+
+
+def codice_da_link(link):
+    """Ricava l'ultimo segmento non vuoto di un URL."""
+    return link.rstrip("/").split("/")[-1]
+
+
+def carica_link_per_codice(percorso):
+    """Carica una lista JSON di URL e la indicizza per codice alimento."""
+    percorso = Path(percorso)
+    with percorso.open(encoding="utf-8") as file:
+        links = json.load(file)
+
+    if not isinstance(links, list):
+        raise ValueError(f"Lista link non valida: {percorso}")
+
+    link_per_codice = {}
+    for link in links:
+        if not isinstance(link, str) or not link.strip():
+            raise ValueError(f"Link non valido in: {percorso}")
+        codice = codice_da_link(link)
+        if not codice or codice in link_per_codice:
+            raise ValueError(
+                f"Codice alimento assente o duplicato in: {percorso}"
+            )
+        link_per_codice[codice] = link
+    return link_per_codice
+
+
+def ricostruisci_percorso_relativo(percorso, radice, destinazione):
+    """Ricostruisce sotto ``destinazione`` un percorso relativo a ``radice``."""
+    percorso = Path(percorso)
+    radice = Path(radice)
+    destinazione = Path(destinazione)
+    try:
+        relativo = percorso.relative_to(radice)
+    except ValueError as errore:
+        raise ValueError(
+            f"Percorso esterno alla radice {radice}: {percorso}"
+        ) from errore
+    return destinazione / relativo
