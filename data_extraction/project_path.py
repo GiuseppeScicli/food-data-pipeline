@@ -9,7 +9,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 RAW_DATA_DIR = DATA_DIR / "raw" / "crea"
 HTML_FOODS_DIR = RAW_DATA_DIR / "html_foods"
 
-FOOD_LINKS_FILE = RAW_DATA_DIR / "food_links.json"
+FOOD_LINKS_FILE = RAW_DATA_DIR / "links" / "food_links.json"
 FOOD_LINKS_CODICI_INVALIDI = (
     RAW_DATA_DIR / "errors" / "food_links_codici_invalidi.json"
 )
@@ -30,6 +30,6 @@ COMPOSITION_ERRORS_FILE = (
     RAW_DATA_DIR / "errors" / "composition_errors.json"
 )
 
-IMPORT_SUMMARY_FILE = RAW_DATA_DIR / "import_summary.json"
+IMPORT_SUMMARY_FILE = RAW_DATA_DIR / "summary" / "import_summary.json"
 VERSION_COMPARISON_FILE = RAW_DATA_DIR / "version_comparison.json"
 SNAPSHOTS_DIR = DATA_DIR / "snapshots" / "crea"
