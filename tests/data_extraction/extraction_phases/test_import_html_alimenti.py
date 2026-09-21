@@ -253,3 +253,39 @@ def test_pagine_html_foods_rifiuta_modalita_sconosciuta(tmp_path):
         modulo.pagine_html_foods(
             cartella_html=tmp_path / "html", modalita_link="sconosciuta"
         )
+
+
+def test_pagine_html_foods_limita_i_link_elaborati(
+    monkeypatch,
+    scenario_html_esistenti,
+):
+    monkeypatch.setattr(
+        modulo.requests,
+        "get",
+        lambda *args, **kwargs: pytest.fail("la modalità esistenti è offline"),
+    )
+
+    risultato = modulo.pagine_html_foods(
+        restituisci_dettagli=True,
+        cartella_html=scenario_html_esistenti["cartella_html"],
+        percorso_links=scenario_html_esistenti["percorso_links"],
+        percorso_codici_invalidi=scenario_html_esistenti["percorso_invalidi"],
+        percorso_errori=scenario_html_esistenti["percorso_errori"],
+        modalita_link=modulo.MODALITA_LINK_ESISTENTI,
+        limite=1,
+    )
+
+    assert risultato["download_completo"] is True
+    assert risultato["esecuzione_limitata"] is True
+    assert risultato["limite_alimenti"] == 1
+    assert risultato["html_totali"] == 1
+    assert risultato["html_gia_presenti"] == 1
+    assert risultato["codici_download_falliti"] == []
+
+
+def test_pagine_html_foods_rifiuta_limite_non_positivo(tmp_path):
+    with pytest.raises(ValueError, match="maggiore di zero"):
+        modulo.pagine_html_foods(
+            cartella_html=tmp_path / "html",
+            limite=0,
+        )

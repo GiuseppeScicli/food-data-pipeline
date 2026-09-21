@@ -246,6 +246,8 @@ def _crea_riepilogo_download_interrotto(risultato_download):
     return {
         "stato_pipeline": "interrotta_download_incompleto",
         "modalita_link": risultato_download["modalita_link"],
+        "esecuzione_limitata": risultato_download["esecuzione_limitata"],
+        "limite_alimenti": risultato_download["limite_alimenti"],
         "percorso_links": str(risultato_download["percorso_links"]),
         "hash_lista_link": risultato_download["hash_lista_link"],
         "lista_link_aggiornata": risultato_download["lista_link_aggiornata"],
@@ -324,6 +326,7 @@ def _crea_riepilogo_download_interrotto(risultato_download):
 def esegui_pipeline(
     consenti_risultati_parziali=False,
     modalita_link=MODALITA_LINK_AGGIORNA,
+    limite=None,
 ):
     """Esegue l'intera pipeline e restituisce il riepilogo complessivo.
 
@@ -335,7 +338,21 @@ def esegui_pipeline(
     ``modalita_link="aggiorna"`` mantiene la sincronizzazione online e il
     download degli HTML. ``modalita_link="esistenti"`` usa esclusivamente il
     JSON e gli HTML locali, senza effettuare richieste di rete.
+
+    ``limite`` elabora soltanto i primi N link. Le esecuzioni limitate non
+    generano confronti di versione né snapshot, perché non rappresentano il
+    catalogo completo.
     """
+    if (
+        limite is not None
+        and (
+            not isinstance(limite, int)
+            or isinstance(limite, bool)
+            or limite <= 0
+        )
+    ):
+        raise ValueError("limite deve essere un intero maggiore di zero.")
+
     # Questa funzione gestisce già sia il recupero/aggiornamento dei link sia
     # il download degli HTML. Richiamare separatamente get_food_links_Crea()
     # produrrebbe una seconda richiesta inutile alla pagina indice del sito.
@@ -346,6 +363,7 @@ def esegui_pipeline(
     risultato_download = pagine_html_foods(
         restituisci_dettagli=True,
         modalita_link=modalita_link,
+        limite=limite,
     )
     download_completo = risultato_download["download_completo"]
 
@@ -383,6 +401,8 @@ def esegui_pipeline(
         )
 
     codici_da_link = _carica_codici_link()
+    if limite is not None:
+        codici_da_link = codici_da_link[:limite]
 
     # Il confronto usa sempre l'ultimo snapshot pubblicato, mai una directory
     # temporanea. In modalita offline non viene prodotto: il report corrente
@@ -390,7 +410,9 @@ def esegui_pipeline(
     report_confronto = None
     motivo_confronto_non_eseguito = None
     errore_confronto_versione = None
-    if (
+    if limite is not None:
+        motivo_confronto_non_eseguito = "esecuzione_limitata"
+    elif (
         modalita_link == MODALITA_LINK_AGGIORNA
         and not risultato_download["cache_link_offline_usata"]
     ):
@@ -548,6 +570,8 @@ def esegui_pipeline(
     riepilogo = {
         "stato_pipeline": "completata",
         "modalita_link": risultato_download["modalita_link"],
+        "esecuzione_limitata": limite is not None,
+        "limite_alimenti": limite,
         "percorso_links": str(risultato_download["percorso_links"]),
         "hash_lista_link": risultato_download["hash_lista_link"],
         "lista_link_aggiornata": risultato_download["lista_link_aggiornata"],
@@ -701,7 +725,9 @@ def esegui_pipeline(
     # la fonte online ha prodotto cambiamenti e tutte le fasi hanno completato
     # lo stesso catalogo. Le esecuzioni offline, parziali o senza novita non
     # duplicano inutilmente i dati correnti.
-    if risultato_download["modalita_link"] != MODALITA_LINK_AGGIORNA:
+    if limite is not None:
+        motivo_snapshot_non_creato = "esecuzione_limitata"
+    elif risultato_download["modalita_link"] != MODALITA_LINK_AGGIORNA:
         motivo_snapshot_non_creato = "modalita_link_esistenti"
     elif risultato_download["cache_link_offline_usata"]:
         motivo_snapshot_non_creato = "catalogo_online_non_disponibile"

@@ -40,6 +40,12 @@ def _leggi_argomenti(argv=None):
         action="store_true",
         help="Prosegue anche quando non tutti gli HTML sono disponibili.",
     )
+    parser.add_argument(
+        "--limite",
+        type=int,
+        default=None,
+        help="Elabora soltanto i primi N alimenti senza creare snapshot.",
+    )
     return parser.parse_args(argv)
 
 
@@ -52,6 +58,7 @@ def main(argv=None):
             argomenti.consenti_risultati_parziali
         ),
         modalita_link=argomenti.modalita_link,
+        limite=argomenti.limite,
     )
 
 

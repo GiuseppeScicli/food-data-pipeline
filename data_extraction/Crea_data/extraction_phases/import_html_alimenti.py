@@ -239,6 +239,7 @@ def pagine_html_foods(
     percorso_codici_invalidi=FOOD_LINKS_CODICI_INVALIDI,
     percorso_errori=DOWNLOAD_ERRORS_FILE_HTML,
     modalita_link=MODALITA_LINK_AGGIORNA,
+    limite=None,
 ):
     if modalita_link not in MODALITA_LINK_AMMESSE:
         modalita_consentite = ", ".join(sorted(MODALITA_LINK_AMMESSE))
@@ -246,6 +247,15 @@ def pagine_html_foods(
             f"modalita_link non valida: {modalita_link!r}. "
             f"Valori ammessi: {modalita_consentite}."
         )
+    if (
+        limite is not None
+        and (
+            not isinstance(limite, int)
+            or isinstance(limite, bool)
+            or limite <= 0
+        )
+    ):
+        raise ValueError("limite deve essere un intero maggiore di zero.")
 
     # I valori predefiniti sono assoluti e centralizzati; Path mantiene però la
     # possibilità di passare directory temporanee o destinazioni personalizzate.
@@ -317,6 +327,9 @@ def pagine_html_foods(
                 ) from errore
 
             print(f"CREA non raggiungibile: uso la lista locale ({errore})")
+
+    if limite is not None:
+        links_list = links_list[:limite]
 
     hash_lista_link = _calcola_hash_lista_link(links_list)
 
@@ -489,6 +502,8 @@ def pagine_html_foods(
         return {
             "download_completo": download_completo,
             "modalita_link": modalita_link,
+            "esecuzione_limitata": limite is not None,
+            "limite_alimenti": limite,
             "percorso_links": percorso_links,
             "hash_lista_link": hash_lista_link,
             "lista_link_aggiornata": lista_link_aggiornata,

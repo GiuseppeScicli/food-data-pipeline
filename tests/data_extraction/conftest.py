@@ -788,3 +788,16 @@ def scenario_approfondimento_versione(tmp_path):
         "report": report,
         "percorso_report": tmp_path / "approfondimento.json",
     }
+
+
+# Argomenti CLI e valori attesi per i test del limite in data_extraction.main.
+@pytest.fixture
+def argomenti_main_limitati():
+    return {
+        "argv": ["--modalita-link", "esistenti", "--limite", "3"],
+        "chiamata_attesa": {
+            "consenti_risultati_parziali": False,
+            "modalita_link": "esistenti",
+            "limite": 3,
+        },
+    }
