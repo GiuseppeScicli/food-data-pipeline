@@ -1,6 +1,225 @@
 """Fixture condivise per i test della pipeline."""
 
+import hashlib
+import json
+
 import pytest
+import requests
+
+
+class RispostaHttpFinta:
+    """Risposta HTTP minima usata dagli importatori nei test."""
+
+    def __init__(self, testo, errore=None):
+        self.text = testo
+        self._errore = errore
+
+    def raise_for_status(self):
+        if self._errore is not None:
+            raise self._errore
+
+
+def crea_html_alimento(codice):
+    """Crea una pagina minima valida per un alimento CREA."""
+    return f"""
+    <html><body>
+      <table class="tablesorter">
+        <tr><td>Codice Alimento</td><td>{codice}</td></tr>
+      </table>
+      <table class="tblmain tablesorter"><tr><td>Proteine</td></tr></table>
+    </body></html>
+    """
+
+
+@pytest.fixture
+def dati_caricamento_link_locali():
+    return {
+        "validi": [
+            "https://example.test/tabelle-nutrizionali/00123",
+            "https://example.test/tabelle-nutrizionali/PC0048",
+            "https://example.test/tabelle-nutrizionali/pe7",
+        ],
+        "non_validi": [
+            (None, "non disponibile"),
+            ("{", "JSON valido"),
+            ("[]", "non vuota"),
+            ('["nota-url"]', "link non validi"),
+            (
+                '["https://example.test/1", "https://example.test/1"]',
+                "duplicati",
+            ),
+            (
+                '["https://uno.test/PC1", "https://due.test/pc1"]',
+                "stesso codice alimento",
+            ),
+        ],
+    }
+
+
+@pytest.fixture
+def dati_hash_link():
+    links = ["https://example.test/1", "https://example.test/PE2"]
+    serializzato = json.dumps(
+        links,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return {
+        "links": links,
+        "hash_atteso": f"sha256:{hashlib.sha256(serializzato).hexdigest()}",
+    }
+
+
+@pytest.fixture
+def dati_indice_crea():
+    return {
+        "html": """
+            <a href="/tabelle-nutrizionali/002"></a>
+            <a href="/tabelle-nutrizionali/PC1"></a>
+            <a href="/tabelle-nutrizionali/002"></a>
+            <a href="/tabelle-nutrizionali/ricerca-per-alimento"></a>
+            <a href="/altro/003"></a>
+        """,
+        "links": [
+            "https://www.alimentinutrizione.it/tabelle-nutrizionali/002",
+            "https://www.alimentinutrizione.it/tabelle-nutrizionali/PC1",
+        ],
+        "invalidi": [{
+            "codice": "ricerca-per-alimento",
+            "url": (
+                "https://www.alimentinutrizione.it/tabelle-nutrizionali/"
+                "ricerca-per-alimento"
+            ),
+        }],
+    }
+
+
+@pytest.fixture
+def dati_confronto_link_online():
+    return {
+        "online": ["https://example.test/1", "https://example.test/2"],
+        "invalidi": [{
+            "codice": "indice",
+            "url": "https://example.test/indice",
+        }],
+        "casi": [
+            ('["https://example.test/2", "https://example.test/1"]', True),
+            ('["https://example.test/1"]', False),
+            ('["https://example.test/1", "https://example.test/1"]', False),
+            ("{", False),
+            ("{}", False),
+            ('["https://example.test/1", 2]', False),
+        ],
+    }
+
+
+@pytest.fixture
+def dati_validazione_html():
+    return {
+        "valido": crea_html_alimento("001"),
+        "non_validi": [
+            ("<html></html>", "tabella_anagrafica_mancante"),
+            (
+                '<table class="tablesorter"><tr><td>Categoria</td>'
+                "<td>X</td></tr></table>",
+                "codice_alimento_mancante",
+            ),
+            (
+                '<table class="tablesorter"><tr><td>Codice Alimento</td>'
+                "<td>2</td></tr></table>",
+                "codice_alimento_non_corrispondente",
+            ),
+            (
+                '<table class="tablesorter"><tr><td>Codice Alimento</td>'
+                "<td>1</td></tr></table>",
+                "tabella_composizione_mancante",
+            ),
+        ],
+    }
+
+
+@pytest.fixture
+def scenario_html_esistenti(tmp_path):
+    links = [
+        "https://example.test/tabelle-nutrizionali/001",
+        "https://example.test/tabelle-nutrizionali/002",
+        "https://example.test/tabelle-nutrizionali/003",
+    ]
+    percorso_links = tmp_path / "links.json"
+    percorso_links.write_text(json.dumps(links), encoding="utf-8")
+    cartella_html = tmp_path / "html"
+    cartella_html.mkdir()
+    (cartella_html / "001.html").write_text(
+        crea_html_alimento("001"), encoding="utf-8"
+    )
+    (cartella_html / "002.html").write_text(
+        "<html>rotto</html>", encoding="utf-8"
+    )
+    return {
+        "cartella_html": cartella_html,
+        "percorso_links": percorso_links,
+        "percorso_invalidi": tmp_path / "invalidi.json",
+        "percorso_errori": tmp_path / "errori.json",
+    }
+
+
+@pytest.fixture
+def scenario_html_aggiornamento(tmp_path):
+    links = [
+        "https://example.test/tabelle-nutrizionali/001",
+        "https://example.test/tabelle-nutrizionali/002",
+        "https://example.test/tabelle-nutrizionali/003",
+    ]
+    cartella_html = tmp_path / "html"
+    cartella_html.mkdir()
+    (cartella_html / "001.html").write_text(
+        crea_html_alimento("001"), encoding="utf-8"
+    )
+    (cartella_html / "002.html").write_text(
+        "cache corrotta", encoding="utf-8"
+    )
+    invalidi = [{
+        "codice": "indice",
+        "url": "https://example.test/indice",
+    }]
+    return {
+        "links": links,
+        "invalidi": invalidi,
+        "risposte": {
+            links[1]: RispostaHttpFinta(crea_html_alimento("002")),
+            links[2]: RispostaHttpFinta(
+                "",
+                requests.ConnectionError("server non raggiungibile"),
+            ),
+        },
+        "cartella_html": cartella_html,
+        "percorso_links": tmp_path / "links.json",
+        "percorso_invalidi": tmp_path / "invalidi.json",
+        "percorso_errori": tmp_path / "errori.json",
+    }
+
+
+@pytest.fixture
+def scenario_html_offline(tmp_path):
+    link = "https://example.test/tabelle-nutrizionali/001"
+    percorso_links = tmp_path / "links.json"
+    percorso_links.write_text(json.dumps([link]), encoding="utf-8")
+    cartella_html = tmp_path / "html"
+    cartella_html.mkdir()
+    (cartella_html / "001.html").write_text(
+        crea_html_alimento("001"), encoding="utf-8"
+    )
+    return {
+        "cartella_html": cartella_html,
+        "percorso_links": percorso_links,
+        "percorso_invalidi": tmp_path / "invalidi.json",
+        "percorso_errori": tmp_path / "errori.json",
+    }
+
+
+@pytest.fixture
+def risposta_http_finta():
+    return RispostaHttpFinta
 
 
 @pytest.fixture

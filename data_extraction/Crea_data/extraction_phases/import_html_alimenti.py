@@ -21,7 +21,7 @@ BASE_URL = "https://www.alimentinutrizione.it"
 LIST_URL = f"{BASE_URL}/tabelle-nutrizionali/ricerca-per-alimento"
 
 HEADERS = {
-    "User-Agent": "nutrizione_project_prototype/0.1 - ricerca dati alimentari con attribuzione CREA"
+    "User-Agent": "scopo didattico- ricerca dati alimentari con attribuzione CREA"
 }
 
 MODALITA_LINK_AGGIORNA = "aggiorna"
