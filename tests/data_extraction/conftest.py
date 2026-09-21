@@ -1,5 +1,6 @@
 """Fixture condivise per i test della pipeline."""
 
+import csv
 import hashlib
 import json
 
@@ -499,3 +500,291 @@ def cartelle_pubblicazione_batch(tmp_path):
     (temporanea / "nuovo.csv").write_text("nuovo", encoding="utf-8")
     (destinazione / "vecchio.csv").write_text("vecchio", encoding="utf-8")
     return {"temporanea": temporanea, "destinazione": destinazione}
+
+
+# Scrittura di CSV minimali condivisa dai test di version_comparison.
+def scrivi_csv_versione(percorso, righe):
+    percorso.parent.mkdir(parents=True, exist_ok=True)
+    with percorso.open("w", encoding="utf-8", newline="") as file:
+        scrittore = csv.DictWriter(file, fieldnames=list(righe[0]))
+        scrittore.writeheader()
+        scrittore.writerows(righe)
+
+
+# Link validi e non validi per _codice_da_link e _carica_link_per_codice.
+@pytest.fixture
+def dati_link_versioni(tmp_path):
+    validi = [
+        "https://example.test/alimenti/000001",
+        "https://example.test/alimenti/PC2/",
+    ]
+    percorso_valido = tmp_path / "links_validi.json"
+    percorso_valido.write_text(json.dumps(validi), encoding="utf-8")
+    casi_non_validi = {
+        "radice_non_lista": {},
+        "link_non_stringa": [1],
+        "codice_duplicato": [
+            "https://uno.test/000001",
+            "https://due.test/000001",
+        ],
+    }
+    percorsi_non_validi = {}
+    for nome, dati in casi_non_validi.items():
+        percorso = tmp_path / f"{nome}.json"
+        percorso.write_text(json.dumps(dati), encoding="utf-8")
+        percorsi_non_validi[nome] = percorso
+    return {
+        "validi": validi,
+        "percorso_valido": percorso_valido,
+        "attesi": {"000001": validi[0], "PC2": validi[1]},
+        "percorsi_non_validi": percorsi_non_validi,
+    }
+
+
+# File binario noto per il test di _calcola_hash_file.
+@pytest.fixture
+def file_hash_versione(tmp_path):
+    contenuto = (b"contenuto CREA\x00" * 1000) + b"fine"
+    percorso = tmp_path / "alimento.html"
+    percorso.write_bytes(contenuto)
+    return {
+        "percorso": percorso,
+        "hash": hashlib.sha256(contenuto).hexdigest(),
+    }
+
+
+# CSV e JSON validi/non validi per i loader di version_comparison.
+@pytest.fixture
+def dati_loader_versioni(tmp_path):
+    csv_valido = tmp_path / "foods.csv"
+    scrivi_csv_versione(csv_valido, [
+        {"Codice Alimento": "000001", "Nome": "Mela", "Nota": ""},
+        {"Codice Alimento": "000002", "Nome": "Pera", "Nota": "Italia"},
+    ])
+    csv_senza_chiave = tmp_path / "senza_chiave.csv"
+    scrivi_csv_versione(csv_senza_chiave, [{"Nome": "Mela"}])
+    csv_duplicato = tmp_path / "duplicato.csv"
+    scrivi_csv_versione(csv_duplicato, [
+        {"Codice Alimento": "000001", "Nome": "Mela"},
+        {"Codice Alimento": "000001", "Nome": "Pera"},
+    ])
+    json_valido = tmp_path / "langual.json"
+    json_valido.write_text(
+        json.dumps({"000001": {"FRUTTA": "A0001"}}), encoding="utf-8"
+    )
+    json_non_valido = tmp_path / "langual_lista.json"
+    json_non_valido.write_text("[]", encoding="utf-8")
+    return {
+        "csv_valido": csv_valido,
+        "csv_senza_chiave": csv_senza_chiave,
+        "csv_duplicato": csv_duplicato,
+        "json_valido": json_valido,
+        "json_non_valido": json_non_valido,
+    }
+
+
+# CSV nutrizionali per _carica_composizione.
+@pytest.fixture
+def dati_loader_composizione(tmp_path):
+    valido = tmp_path / "valido.csv"
+    righe = [
+        {
+            "codice_alimento": "000001",
+            "descrizione": "Proteine",
+            "unita_misura": "g",
+            "tipo_nutriente": "corponutriente",
+            "valore_100g": "10",
+        },
+        {
+            "codice_alimento": "000001",
+            "descrizione": "Calcio",
+            "unita_misura": "mg",
+            "tipo_nutriente": "corpominerali",
+            "valore_100g": "20",
+        },
+    ]
+    scrivi_csv_versione(valido, righe)
+    senza_identita = tmp_path / "senza_identita.csv"
+    scrivi_csv_versione(senza_identita, [{"descrizione": "Proteine"}])
+    duplicato = tmp_path / "duplicato.csv"
+    scrivi_csv_versione(duplicato, [righe[0], righe[0]])
+    return {
+        "valido": valido,
+        "righe": righe,
+        "senza_identita": senza_identita,
+        "duplicato": duplicato,
+    }
+
+
+# Dizionari e composizioni per i confronti semantici di version_comparison.
+@pytest.fixture
+def dati_confronti_versioni():
+    identita_proteine = ("Proteine", "g", "corponutriente")
+    identita_calcio = ("Calcio", "mg", "corpominerali")
+    identita_ferro = ("Ferro", "mg", "corpominerali")
+    return {
+        "dizionario_precedente": {"a": "1", "b": "2", "ignorato": "x"},
+        "dizionario_corrente": {"b": "3", "c": "4", "ignorato": "y"},
+        "composizione_precedente": {
+            identita_proteine: {
+                "codice_alimento": "000001",
+                "descrizione": "Proteine",
+                "unita_misura": "g",
+                "tipo_nutriente": "corponutriente",
+                "valore_100g": "10",
+            },
+            identita_calcio: {
+                "codice_alimento": "000001",
+                "descrizione": "Calcio",
+                "unita_misura": "mg",
+                "tipo_nutriente": "corpominerali",
+                "valore_100g": "20",
+            },
+        },
+        "composizione_corrente": {
+            identita_proteine: {
+                "codice_alimento": "000001",
+                "descrizione": "Proteine",
+                "unita_misura": "g",
+                "tipo_nutriente": "corponutriente",
+                "valore_100g": "11",
+            },
+            identita_ferro: {
+                "codice_alimento": "000001",
+                "descrizione": "Ferro",
+                "unita_misura": "mg",
+                "tipo_nutriente": "corpominerali",
+                "valore_100g": "5",
+            },
+        },
+    }
+
+
+# Directory candidate per il test di _ultimo_snapshot.
+@pytest.fixture
+def directory_snapshot_versioni(tmp_path):
+    directory = tmp_path / "snapshots"
+    directory.mkdir()
+    for nome in ["2026-01-01", "2026-02-01"]:
+        snapshot = directory / nome
+        snapshot.mkdir()
+        (snapshot / "manifest_snapshot.json").write_text("{}", encoding="utf-8")
+    incompleto = directory / "2026-03-01"
+    incompleto.mkdir()
+    nascosto = directory / ".temporaneo"
+    nascosto.mkdir()
+    (nascosto / "manifest_snapshot.json").write_text("{}", encoding="utf-8")
+    return {"directory": directory, "ultimo": directory / "2026-02-01"}
+
+
+# Dati correnti e snapshot per genera_confronto_versione_precedente.
+@pytest.fixture
+def scenario_confronto_versione(tmp_path):
+    raw = tmp_path / "raw"
+    html_correnti = raw / "html"
+    html_correnti.mkdir(parents=True)
+    percorso_links = raw / "food_links.json"
+    links_correnti = [
+        "https://example.test/alimenti/001",
+        "https://new.test/alimenti/002",
+        "https://example.test/alimenti/003",
+        "https://example.test/alimenti/005",
+    ]
+    percorso_links.write_text(json.dumps(links_correnti), encoding="utf-8")
+    (html_correnti / "001.html").write_text("uguale", encoding="utf-8")
+    (html_correnti / "002.html").write_text("nuova versione", encoding="utf-8")
+    (html_correnti / "003.html").write_text("nuovo", encoding="utf-8")
+
+    snapshots = tmp_path / "snapshots"
+    snapshot = snapshots / "2026-01-01"
+    html_precedenti = snapshot / "html"
+    html_precedenti.mkdir(parents=True)
+    (snapshot / "manifest_snapshot.json").write_text("{}", encoding="utf-8")
+    links_precedenti = [
+        "https://example.test/alimenti/001",
+        "https://old.test/alimenti/002",
+        "https://example.test/alimenti/004",
+        "https://example.test/alimenti/005",
+    ]
+    (snapshot / "food_links.json").write_text(
+        json.dumps(links_precedenti), encoding="utf-8"
+    )
+    (html_precedenti / "001.html").write_text("uguale", encoding="utf-8")
+    (html_precedenti / "002.html").write_text("vecchia versione", encoding="utf-8")
+    (html_precedenti / "004.html").write_text("rimosso", encoding="utf-8")
+    return {
+        "raw": raw,
+        "percorso_links": percorso_links,
+        "html_correnti": html_correnti,
+        "snapshots": snapshots,
+        "snapshot": snapshot,
+        "report": tmp_path / "report.json",
+    }
+
+
+# Dati estratti correnti e archiviati per approfondisci_confronto_dati_estratti.
+@pytest.fixture
+def scenario_approfondimento_versione(tmp_path):
+    raw = tmp_path / "raw"
+    composizioni = raw / "composizioni"
+    composizioni.mkdir(parents=True)
+    anagrafica = raw / "foods.csv"
+    langual = raw / "langual.json"
+    righe_correnti = [
+        {"Codice Alimento": "002", "Nome": "Pera nuova"},
+        {"Codice Alimento": "003", "Nome": "Mela"},
+    ]
+    scrivi_csv_versione(anagrafica, righe_correnti)
+    langual.write_text(
+        json.dumps({"002": {"FRUTTA": "A0001"}, "003": {"FRUTTA": "A0002"}}),
+        encoding="utf-8",
+    )
+
+    def riga_composizione(codice, valore):
+        return {
+            "codice_alimento": codice,
+            "descrizione": "Proteine",
+            "unita_misura": "g",
+            "tipo_nutriente": "corponutriente",
+            "valore_100g": valore,
+        }
+
+    scrivi_csv_versione(
+        composizioni / "alimento_002.csv", [riga_composizione("002", "11")]
+    )
+    scrivi_csv_versione(
+        composizioni / "alimento_003.csv", [riga_composizione("003", "8")]
+    )
+
+    snapshots = tmp_path / "snapshots"
+    snapshot = snapshots / "2026-01-01"
+    snapshot_composizioni = snapshot / "composizioni"
+    snapshot_composizioni.mkdir(parents=True)
+    scrivi_csv_versione(
+        snapshot / "foods.csv", [{"Codice Alimento": "002", "Nome": "Pera"}]
+    )
+    (snapshot / "langual.json").write_text(
+        json.dumps({"002": {"FRUTTA": "A0001"}}), encoding="utf-8"
+    )
+    scrivi_csv_versione(
+        snapshot_composizioni / "alimento_002.csv",
+        [riga_composizione("002", "10")],
+    )
+    report = {
+        "confronto_completato": True,
+        "snapshot_precedente": "2026-01-01",
+        "html": {
+            "nuovi": ["003"],
+            "modificati": [{"codice": "002"}],
+            "rimossi": ["004"],
+        },
+    }
+    return {
+        "raw": raw,
+        "anagrafica": anagrafica,
+        "langual": langual,
+        "composizioni": composizioni,
+        "snapshots": snapshots,
+        "report": report,
+        "percorso_report": tmp_path / "approfondimento.json",
+    }
