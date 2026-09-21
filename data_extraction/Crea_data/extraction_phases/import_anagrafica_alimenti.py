@@ -167,7 +167,7 @@ def importazione_alimenti(
     # l'ordine degli oggetti prodotti nel report finale.
     links_disponibili = sorted(
         cartella_html.glob("*.html"),
-        key=lambda percorso: percorso.name.lower()
+        key=lambda percorso: percorso.name.lower()       #nome_file.html
     )
 
     # Gli errori rilevati durante la lettura dei singoli file vengono aggiunti
@@ -185,7 +185,7 @@ def importazione_alimenti(
         # rende visibili i codici richiesti per i quali il file non esiste. La
         # differenza insiemistica individua esplicitamente queste assenze prima
         # che i file presenti vengano elaborati.
-        codici_presenti = {link.stem for link in links_disponibili}
+        codici_presenti = {link.stem for link in links_disponibili}       #nome_file senza .html
         codici_mancanti = sorted(codici_richiesti - codici_presenti)
 
         # Una riga distinta per codice rende il report operativo: oltre al

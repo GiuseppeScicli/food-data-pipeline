@@ -422,6 +422,9 @@ def importa_dati_alimenti(
     cartella_errori=None,
 ):
     """Importa e pubblica un batch solo quando tutti gli alimenti sono validi."""
+    codici_alimento = list(codici_alimento)
+    numero_alimenti = len(codici_alimento)
+
     cartella_destinazione = Path(cartella_destinazione)
     cartella_destinazione.parent.mkdir(parents=True, exist_ok=True)
 
@@ -437,7 +440,7 @@ def importa_dati_alimenti(
     errori = []
 
     try:
-        for codice_alimento in codici_alimento:
+        for contatore, codice_alimento in enumerate(codici_alimento, start=1):
             try:
                 importa_dati_alimento(codice_alimento, cartella_temporanea)
                 codici_elaborati.append(str(codice_alimento))
@@ -451,6 +454,11 @@ def importa_dati_alimenti(
                         "messaggio": str(errore),
                     }
                 )
+
+            print(
+                f"Importazione composizioni: {contatore}/{numero_alimenti} "
+                f"({contatore / numero_alimenti:.1%})"
+            )
 
         if not codici_elaborati and not errori:
             # Una sequenza di input vuota non rappresenta un nuovo dataset
@@ -525,8 +533,3 @@ def importa_dati_alimenti(
         "percorso_errori": percorso_errori,
     }
 
-"""
-"""
-# importa_dati_alimento("000020")
-
-#righe_versione_visibile = str(tabella.find_all("tr", class_ = re.compile(r"^corpo"))).encode("cp1252", errors="replace").decode("cp1252")
