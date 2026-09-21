@@ -15,7 +15,10 @@ from ...project_path import (
 from ..utils.utils import normalizza_spazi, salva_json
 
 
-CODICE_LANGUAL_PATTERN = re.compile(r"[A-Z]\d{4}", re.IGNORECASE)
+CODICE_LANGUAL_PATTERN = re.compile(
+    r"(?:[A-Z]\d{4}|A[A-Z0-9]{4})",
+    re.IGNORECASE,
+)
 
 
 def _estrai_codici_langual(soup, link, errori):
@@ -94,9 +97,9 @@ def _estrai_codici_langual(soup, link, errori):
             })
             continue
 
-        # I codici osservati nel catalogo CREA sono composti da una lettera e
-        # quattro cifre. Un testo diverso viene segnalato e non entra nel JSON,
-        # per evitare di scambiare etichette o markup anomalo per un codice.
+        # I descrittori LanguaL tradizionali usano una lettera e quattro cifre;
+        # i descrittori EFSA FoodEx2 presenti nel catalogo CREA iniziano con A
+        # e proseguono con quattro caratteri alfanumerici.
         if CODICE_LANGUAL_PATTERN.fullmatch(codice) is None:
             errori.append({
                 "link": str(link),
@@ -106,8 +109,8 @@ def _estrai_codici_langual(soup, link, errori):
                 "chiave": descrizione,
                 "valore_trovato": codice,
                 "messaggio": (
-                    "Il codice LanguaL non rispetta il formato atteso "
-                    "(una lettera e quattro cifre) ed e stato ignorato."
+                    "Il codice non rispetta i formati LanguaL o EFSA "
+                    "FoodEx2 attesi ed e stato ignorato."
                 ),
             })
             continue

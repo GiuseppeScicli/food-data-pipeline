@@ -251,6 +251,7 @@ def dati_anagrafica_alimenti(tmp_path):
             },
             "langual": {
                 "PRODOTTO A BASE DI CEREALI": "A0125",
+                "PASTA, RIPIENA, COTTA (EFSA FOODEX2)": "A040X",
             },
         },
         {
