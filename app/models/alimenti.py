@@ -13,6 +13,9 @@ class Angrafica_alimenti(Base):
     nome_scientifico = Column(String, nullable=False)
     nome_inglese = Column(String, nullable=True)
     Informazioni = Column(String, nullable=True)
+    categoria = Column(String, nullable=True)
+    parte_edibile = Column(Float, nullable=True)
+    numero_campioni = Column(Integer, nullable=True)
 
     corponutriente = relationship(
         "Corponutriente",
@@ -100,6 +103,8 @@ class Valore_macronutriente(Base):
     )
     id_tecnica = Column(Integer, ForeignKey("tecnica.id"), nullable=False)
     valore = Column(Float, nullable=True)
+    origine_dato = Column(String, nullable=True)
+    referenze = Column(String, nullable=True)
 
     corponutriente = relationship("Corponutriente", back_populates="valori")
     macronutriente = relationship("Macronutriente", back_populates="valori")
@@ -154,6 +159,8 @@ class Valore_minerale(Base):
     id_minerale = Column(Integer, ForeignKey("minerale.id"), nullable=False)
     id_tecnica = Column(Integer, ForeignKey("tecnica.id"), nullable=False)
     valore = Column(Float, nullable=True)
+    origine_dato = Column(String, nullable=True)
+    referenze = Column(String, nullable=True)
 
     corpominerale = relationship("Corpominerale", back_populates="valori")
     minerale = relationship("Minerale", back_populates="valori")
@@ -205,6 +212,8 @@ class Valore_vitamina(Base):
     id_vitamina = Column(Integer, ForeignKey("vitamina.id"), nullable=False)
     id_tecnica = Column(Integer, ForeignKey("tecnica.id"), nullable=False)
     valore = Column(Float, nullable=True)
+    origine_dato = Column(String, nullable=True)
+    referenze = Column(String, nullable=True)
 
     corpovitamine = relationship("Corpovitamine", back_populates="valori")
     vitamina = relationship("Vitamina", back_populates="valori")
@@ -258,6 +267,8 @@ class Valore_aminoacido(Base):
     id_aminoacido = Column(Integer, ForeignKey("aminoacido.id"), nullable=False)
     id_tecnica = Column(Integer, ForeignKey("tecnica.id"), nullable=False)
     valore = Column(Float, nullable=True)
+    origine_dato = Column(String, nullable=True)
+    referenze = Column(String, nullable=True)
 
     corpoaminoacidi = relationship("Corpoaminoacidi", back_populates="valori")
     aminoacido = relationship("Aminoacido", back_populates="valori")
@@ -309,6 +320,8 @@ class Valore_grasso(Base):
     id_grasso = Column(Integer, ForeignKey("grasso.id"), nullable=False)
     id_tecnica = Column(Integer, ForeignKey("tecnica.id"), nullable=False)
     valore = Column(Float, nullable=True)
+    origine_dato = Column(String, nullable=True)
+    referenze = Column(String, nullable=True)
 
     corpograssi = relationship("Corpograssi", back_populates="valori")
     grasso = relationship("Grasso", back_populates="valori")
@@ -360,6 +373,8 @@ class Valore_zucchero(Base):
     id_zucchero = Column(Integer, ForeignKey("zucchero.id"), nullable=False)
     id_tecnica = Column(Integer, ForeignKey("tecnica.id"), nullable=False)
     valore = Column(Float, nullable=True)
+    origine_dato = Column(String, nullable=True)
+    referenze = Column(String, nullable=True)
 
     corpozuccheri = relationship("Corpozuccheri", back_populates="valori")
     zucchero = relationship("Zucchero", back_populates="valori")
@@ -411,6 +426,8 @@ class Valore_altro(Base):
     id_altro = Column(Integer, ForeignKey("altro.id"), nullable=False)
     id_tecnica = Column(Integer, ForeignKey("tecnica.id"), nullable=False)
     valore = Column(Float, nullable=True)
+    origine_dato = Column(String, nullable=True)
+    referenze = Column(String, nullable=True)
 
     corpoaltri = relationship("Corpoaltri", back_populates="valori")
     altro = relationship("Altro", back_populates="valori")
