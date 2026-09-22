@@ -63,6 +63,7 @@ class Corponutriente(Base):
     )
     quantita_riferimento = Column(Float, default=100.0, nullable=False)
     quantita_porzione_standard = Column(Float, nullable=True)
+    unita_porzione_standard = Column(String(10), nullable=True)
     unita_riferimento = Column(String(10), default="g", nullable=False)
 
     alimento = relationship("Angrafica_alimenti", back_populates="corponutriente")
@@ -123,6 +124,7 @@ class Corpominerale(Base):
     )
     quantita_riferimento = Column(Float, default=100.0, nullable=False)
     quantita_porzione_standard = Column(Float, nullable=True)
+    unita_porzione_standard = Column(String(10), nullable=True)
     unita_riferimento = Column(String(10), default="g", nullable=False)
 
     alimento = relationship("Angrafica_alimenti", back_populates="corpominerale")
@@ -177,6 +179,7 @@ class Corpovitamine(Base):
     )
     quantita_riferimento = Column(Float, default=100.0, nullable=False)
     quantita_porzione_standard = Column(Float, nullable=True)
+    unita_porzione_standard = Column(String(10), nullable=True)
     unita_riferimento = Column(String(10), default="g", nullable=False)
 
     alimento = relationship("Angrafica_alimenti", back_populates="corpovitamine")
@@ -230,6 +233,7 @@ class Corpoaminoacidi(Base):
     )
     quantita_riferimento = Column(Float, default=100.0, nullable=False)
     quantita_porzione_standard = Column(Float, nullable=True)
+    unita_porzione_standard = Column(String(10), nullable=True)
     unita_riferimento = Column(String(10), default="g", nullable=False)
 
     alimento = relationship("Angrafica_alimenti", back_populates="corpoaminoacidi")
@@ -285,6 +289,7 @@ class Corpograssi(Base):
     )
     quantita_riferimento = Column(Float, default=100.0, nullable=False)
     quantita_porzione_standard = Column(Float, nullable=True)
+    unita_porzione_standard = Column(String(10), nullable=True)
     unita_riferimento = Column(String(10), default="g", nullable=False)
 
     alimento = relationship("Angrafica_alimenti", back_populates="corpograssi")
@@ -338,6 +343,7 @@ class Corpozuccheri(Base):
     )
     quantita_riferimento = Column(Float, default=100.0, nullable=False)
     quantita_porzione_standard = Column(Float, nullable=True)
+    unita_porzione_standard = Column(String(10), nullable=True)
     unita_riferimento = Column(String(10), default="g", nullable=False)
 
     alimento = relationship("Angrafica_alimenti", back_populates="corpozuccheri")
@@ -391,6 +397,7 @@ class Corpoaltri(Base):
     )
     quantita_riferimento = Column(Float, default=100.0, nullable=False)
     quantita_porzione_standard = Column(Float, nullable=True)
+    unita_porzione_standard = Column(String(10), nullable=True)
     unita_riferimento = Column(String(10), default="g", nullable=False)
 
     alimento = relationship("Angrafica_alimenti", back_populates="corpoaltri")
