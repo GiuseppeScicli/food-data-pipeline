@@ -1,3 +1,4 @@
+Alembic
 beautifulsoup4
 pandas
 psycopg[binary]

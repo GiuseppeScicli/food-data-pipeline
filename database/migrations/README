@@ -1,0 +1,7 @@
+Configurazione Alembic per le migrazioni del database.
+
+Generare una migrazione:
+    alembic revision --autogenerate -m "descrizione"
+
+Applicare le migrazioni:
+    alembic upgrade head
