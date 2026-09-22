@@ -10,10 +10,10 @@ class Angrafica_alimenti(Base):
     codice_alimento = Column(String(6), primary_key=True)
 
     nome_alimento = Column(String, nullable=False)
-    nome_scientifico = Column(String, nullable=False)
+    nome_scientifico = Column(String, nullable=True)
     nome_inglese = Column(String, nullable=True)
     Informazioni = Column(String, nullable=True)
-    categoria = Column(String, nullable=True)
+    categoria = Column(String, nullable=False)
     parte_edibile = Column(Float, nullable=True)
     numero_campioni = Column(Integer, nullable=True)
 
