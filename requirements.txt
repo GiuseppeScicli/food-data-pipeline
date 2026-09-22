@@ -1,5 +1,7 @@
 beautifulsoup4
 pandas
+psycopg[binary]
 python-dotenv
 pytest
 requests
+SQLAlchemy
