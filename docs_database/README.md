@@ -1,0 +1,45 @@
+# Documentazione del database alimentare
+
+Questa cartella descrive la progettazione, la creazione e il popolamento del
+database PostgreSQL usato dal progetto `food-data-pipeline`.
+
+La documentazione copre sia gli aspetti tecnici sia le decisioni qualitative
+adottate per trasformare i dati CREA in una struttura relazionale verificabile,
+rieseguibile e adatta a evoluzioni future.
+
+## Stato attuale
+
+- Database configurato: `nutrizione_db`.
+- Gestione dello schema: SQLAlchemy e Alembic.
+- Migrazioni applicate: quattro.
+- Anagrafiche importate: 900.
+- `Corponutriente` creati: 900, uno per alimento.
+- Cataloghi nutrizionali popolati: 123 elementi.
+- Tecniche popolate: 38.
+- Corpi facoltativi e valori nutrizionali: da importare nella fase successiva.
+
+## Indice
+
+1. [Architettura e configurazione](01_architettura_e_configurazione.md)
+2. [Modello relazionale](02_modello_relazionale.md)
+3. [Migrazioni](03_migrazioni.md)
+4. [Importazione dell'anagrafica](04_importazione_anagrafica.md)
+5. [Importazione dei cataloghi](05_importazione_cataloghi.md)
+6. [Qualità e decisioni sui dati](06_qualita_dati.md)
+7. [Sviluppi futuri](07_sviluppi_futuri.md)
+
+## Componenti principali
+
+```text
+app/core/config.py
+app/core/database.py
+app/models/alimenti.py
+database/migrations/
+database/seeds/import_anagrafica_crea.py
+database/seeds/import_cataloghi_crea.py
+data/raw/crea/
+```
+
+Le migrazioni gestiscono la struttura del database. Gli script in
+`database/seeds` gestiscono invece il caricamento dei dati già estratti e
+validati dalla pipeline CREA.

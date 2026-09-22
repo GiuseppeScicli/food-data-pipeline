@@ -1,0 +1,107 @@
+# Modello relazionale
+
+## Vista generale
+
+Il modello separa:
+
+- anagrafica dell'alimento;
+- corpi nutrizionali associati all'alimento;
+- cataloghi degli elementi misurabili;
+- valori riferiti a un alimento;
+- tecnica usata per ottenere il valore.
+
+```text
+ANAGRAFICA_ALIMENTI
+  ├── 1 ── 1    CORPONUTRIENTE
+  ├── 1 ── 0..1 CORPOMINERALE
+  ├── 1 ── 0..1 CORPOVITAMINE
+  ├── 1 ── 0..1 CORPOAMINOACIDI
+  ├── 1 ── 0..1 CORPOGRASSI
+  ├── 1 ── 0..1 CORPOZUCCHERI
+  └── 1 ── 0..1 CORPOALTRI
+
+CORPO 1 ── N VALORE_* N ── 1 ELEMENTO
+                       N ── 1 TECNICA
+```
+
+## Anagrafica degli alimenti
+
+La tabella `anagrafica_alimenti` usa `codice_alimento` come chiave primaria.
+Il codice è una stringa di sei caratteri per preservare identificativi come
+`000020`, oltre ai codici con prefisso `PC` e `PE`.
+
+Campi principali:
+
+| Campo | Obbligatorio | Significato |
+|---|---:|---|
+| `codice_alimento` | sì | Identificativo CREA |
+| `nome_alimento` | sì | Nome italiano |
+| `categoria` | sì | Categoria alimentare |
+| `nome_scientifico` | no | Nome scientifico, non sempre disponibile |
+| `nome_inglese` | no | Nome inglese |
+| `Informazioni` | no | Informazioni descrittive della fonte |
+| `parte_edibile` | no | Percentuale numerica della parte edibile |
+| `numero_campioni` | no | Numero campioni, solo quando convertibile |
+
+## Corpi nutrizionali
+
+Ogni corpo contiene:
+
+- chiave esterna verso l'alimento;
+- quantità e unità di riferimento, normalmente `100 g`;
+- quantità e unità della porzione standard.
+
+Il vincolo `UNIQUE` su `codice_alimento` impedisce che lo stesso alimento abbia
+più corpi della stessa classe. `nullable=False` sulla chiave esterna garantisce
+che un corpo non possa esistere senza alimento.
+
+La relazione obbligatoria alimento–`Corponutriente` è applicata dal processo di
+creazione/importazione. Un vincolo di chiave esterna, da solo, non può imporre
+che ogni riga padre abbia necessariamente una riga figlia.
+
+## Cataloghi
+
+I cataloghi contengono una sola riga per ogni elemento:
+
+| Corpo sorgente | Catalogo |
+|---|---|
+| `corponutriente` | `macronutriente` |
+| `corpominerali` | `minerale` |
+| `corpovitamine` | `vitamina` |
+| `corpoaminoacidi` | `aminoacido` |
+| `corpograssi` | `grasso` |
+| `corpozuccheri` | `zucchero` |
+| `corpoaltri` | `altro` |
+
+Ogni catalogo conserva nome univoco e unità di misura. La tabella `tecnica`
+conserva le metodiche univoche.
+
+## Tabelle dei valori
+
+Ogni tabella `Valore_*` collega:
+
+- il corpo dell'alimento;
+- l'elemento del catalogo;
+- la tecnica;
+- il valore numerico;
+- l'origine del dato;
+- le referenze.
+
+Un vincolo univoco sulla combinazione `corpo + elemento + tecnica` impedisce
+duplicati, ma permette più misurazioni dello stesso elemento quando ottenute
+con tecniche differenti.
+
+Il valore è attualmente nullable. Nella fase di importazione dovrà essere
+definita una regola esplicita:
+
+- `0` indica un valore conosciuto e nullo;
+- assenza della riga indica un dato non disponibile o non misurato;
+- `NULL` va usato soltanto se si decide di rappresentare una misurazione priva
+  di risultato.
+
+## Cancellazioni ORM
+
+Le relazioni dai corpi ai valori usano `cascade="all, delete-orphan"`.
+Eliminando un oggetto tramite la sessione SQLAlchemy vengono quindi rimossi
+anche i figli non più associati. Questo comportamento ORM è distinto da
+eventuali clausole SQL `ON DELETE CASCADE`, non configurate attualmente.

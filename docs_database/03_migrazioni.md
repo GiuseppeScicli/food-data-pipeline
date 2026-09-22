@@ -1,0 +1,96 @@
+# Migrazioni Alembic
+
+## Configurazione
+
+`alembic.ini` si trova nella root e usa:
+
+```ini
+script_location = database/migrations
+```
+
+`database/migrations/env.py`:
+
+- legge `DATABASE_URL` dalla configurazione applicativa;
+- importa i modelli alimentari;
+- espone `Base.metadata` ad Alembic;
+- abilita il confronto dei tipi;
+- supporta modalità online e offline.
+
+## Cronologia
+
+### `69a181bdc7ed` — Creazione tabelle alimenti
+
+Ha creato:
+
+- anagrafica;
+- sette corpi nutrizionali;
+- sette cataloghi;
+- sette tabelle dei valori;
+- tabella delle tecniche;
+- chiavi esterne e vincoli anti-duplicato.
+
+La migrazione ha inoltre rimosso tre vecchie tabelle utenti. L'ordine è stato
+corretto per eliminare prima le tabelle figlie e infine `users`. Anche il
+`downgrade` ricrea prima la tabella padre e poi le figlie.
+
+### `6b2b7c42b38a` — Aggiunta metadati CREA
+
+Ha aggiunto all'anagrafica:
+
+- `categoria`;
+- `parte_edibile`;
+- `numero_campioni`.
+
+Ha aggiunto a tutte le tabelle `Valore_*`:
+
+- `origine_dato`;
+- `referenze`.
+
+### `1f4f27aeb051` — Vincoli dell'anagrafica
+
+Ha reso:
+
+- `nome_scientifico` facoltativo;
+- `categoria` obbligatoria.
+
+La scelta riflette la qualità reale della fonte: la categoria è sempre
+presente, mentre il nome scientifico può mancare.
+
+### `1621b75ff1ec` — Unità della porzione standard
+
+Ha aggiunto `unita_porzione_standard` a tutti i corpi. Quantità della porzione
+e unità sono così conservate separatamente senza confonderle con il riferimento
+standard di `100 g`.
+
+## Comandi operativi
+
+Stato corrente:
+
+```powershell
+alembic current
+```
+
+Generazione di una nuova migrazione:
+
+```powershell
+alembic revision --autogenerate -m "descrizione"
+```
+
+Applicazione:
+
+```powershell
+alembic upgrade head
+```
+
+Rollback di una revisione:
+
+```powershell
+alembic downgrade -1
+```
+
+## Regola di sicurezza
+
+Ogni migrazione autogenerata deve essere revisionata prima dell'applicazione.
+Alembic confronta il database con i modelli caricati: una tabella esistente ma
+non importata nei metadata può essere interpretata come rimossa e generare un
+`drop_table` indesiderato.
