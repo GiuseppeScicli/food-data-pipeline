@@ -1,8 +1,8 @@
-# Sviluppi futuri
+# Stato conclusivo del popolamento
 
-Il caricamento applicativo è stato completato nello step 7. La verifica
-conclusiva indipendente dello step 8 completerà il confronto fra database
-e sorgenti e la documentazione dei controlli di qualità.
+Il caricamento applicativo e la verifica conclusiva sono stati completati.
+Tutti gli otto step sono conclusi: 900 alimenti, 2.607 corpi facoltativi e
+28.807 misurazioni sono stati confrontati con le sorgenti senza differenze.
 
 Le decisioni dello step 1 sono state definite in
 [Regole di importazione dei valori](08_regole_importazione_valori.md).
@@ -16,8 +16,9 @@ simulazione e verifiche automatiche. Nello step 5 è stato implementato anche
 testuali, limiti, valori per porzione e deduplicazione. Nello step 6 sono stati
 rafforzati [controlli e report](11_controlli_e_report.md). Nello step 7 è stato
 completato il [caricamento applicativo](12_caricamento_applicativo.md) nell'ordine
-corpi, poi valori, seguito dalle riesecuzioni senza modifiche. Il prossimo
-intervento è la verifica conclusiva dello step 8.
+corpi, poi valori, seguito dalle riesecuzioni senza modifiche. Nello step 8 è
+stata completata la [verifica finale indipendente](13_verifica_finale.md), con
+zero errori e tutti i confronti per tabella superati.
 
 ## 1. Creazione dei corpi e importazione dei valori
 
@@ -113,7 +114,7 @@ I report contengono:
 
 ### Controlli conclusivi
 
-La verifica indipendente dello step 8 dovrà documentare:
+La verifica indipendente dello step 8 ha confermato:
 
 - confronto tra i 900 alimenti sorgente e i 900 alimenti inseriti;
 - presenza di un `Corponutriente` per ogni alimento;
@@ -124,6 +125,7 @@ La verifica indipendente dello step 8 dovrà documentare:
 - corrispondenza dei conteggi tra sorgente, importatore e database;
 - elenco completo e motivato delle righe scartate.
 
-Questa seconda implementazione non è un controllo accessorio: costituisce la
-garanzia che il database popolato rappresenti effettivamente il dataset CREA
-validato e non soltanto un caricamento tecnicamente riuscito.
+Il report conclusivo documenta l'uguaglianza fra sorgenti, conteggi degli
+importatori e contenuti del database. Le 11 copie identiche sono le sole
+righe accorpate; nessuna misurazione è stata scartata per conversione.
+I 66 avvisi anagrafici e i 21 avvisi nutrizionali sono conservati nel report.

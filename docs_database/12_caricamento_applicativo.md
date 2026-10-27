@@ -128,5 +128,6 @@ rispettivo importatore. Per distinguere i record creati nel primo caricamento
 da quelli invariati alla riesecuzione occorre consultare l'archivio delle fasi
 o il riepilogo dello step 7.
 
-Resta da eseguire lo step 8: verifica conclusiva indipendente fra database e
-sorgenti e documentazione dei relativi controlli di qualità.
+La successiva [verifica conclusiva indipendente dello step 8](13_verifica_finale.md)
+è stata completata senza differenze fra database e sorgenti, con controlli
+di integrità superati e riconciliazione dei sei report di questo caricamento.

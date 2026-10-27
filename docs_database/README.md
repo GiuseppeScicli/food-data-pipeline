@@ -27,8 +27,10 @@ rieseguibile e adatta a evoluzioni future.
   step 7; riesecuzione verificata senza creazioni o aggiornamenti.
 - Controlli e report: rafforzati nello step 6, con verifica della persistenza
   prima del commit, riconciliazione dei conteggi e salvataggio JSON atomico.
-- Verifica conclusiva indipendente fra database e sorgenti: da eseguire nello
-  step 8.
+- Verifica conclusiva indipendente fra database e sorgenti: completata nello
+  step 8, con 23 confronti per tabella superati e zero errori.
+- Tutti gli otto step completati; 87 avvisi della fonte tracciati, di cui
+  66 anagrafici e 21 nutrizionali.
 
 ## Indice
 
@@ -38,12 +40,13 @@ rieseguibile e adatta a evoluzioni future.
 4. [Importazione dell'anagrafica](04_importazione_anagrafica.md)
 5. [Importazione dei cataloghi](05_importazione_cataloghi.md)
 6. [Qualità e decisioni sui dati](06_qualita_dati.md)
-7. [Sviluppi futuri](07_sviluppi_futuri.md)
+7. [Stato conclusivo del popolamento](07_sviluppi_futuri.md)
 8. [Regole di importazione dei valori](08_regole_importazione_valori.md)
 9. [Importazione dei corpi facoltativi](09_importazione_corpi.md)
 10. [Importazione dei valori](10_importazione_valori.md)
 11. [Controlli e report](11_controlli_e_report.md)
 12. [Caricamento applicativo](12_caricamento_applicativo.md)
+13. [Verifica finale](13_verifica_finale.md)
 
 ## Componenti principali
 
@@ -57,6 +60,7 @@ database/seeds/import_cataloghi_crea.py
 database/seeds/import_corpi_crea.py
 database/seeds/import_valori_crea.py
 database/seeds/report_importazione.py
+database/checks/verifica_dataset_crea.py
 data/raw/crea/
 ```
 

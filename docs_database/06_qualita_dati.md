@@ -71,3 +71,12 @@ di distinguere:
   risultati fuori dai limiti disponibili con avviso: sei con
   entrambi i limiti dichiarati e uno con il solo massimo. Il dettaglio è
   riportato nelle regole di importazione.
+
+## Verifica conclusiva
+
+La [verifica finale indipendente](13_verifica_finale.md) ha confrontato tutti
+i campi del dataset con i CSV, senza richiamare i convertitori dei seed.
+Sono stati superati i 23 confronti per tabella e i controlli su duplicati,
+collegamenti, corpi facoltativi vuoti e rappresentazione dei risultati.
+I 66 avvisi anagrafici e i 21 nutrizionali sono stati confermati e tracciati,
+senza correzioni arbitrarie della fonte.
