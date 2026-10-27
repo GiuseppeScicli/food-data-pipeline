@@ -23,7 +23,9 @@ rieseguibile e adatta a evoluzioni future.
   risultati per porzione; migrazione applicata e schema allineato ai modelli.
 - Importatore dei corpi facoltativi: implementato e verificato in simulazione
   su 900 alimenti, con 2.607 corpi previsti; caricamento da eseguire nello step 7.
-- Importatore dei valori: da realizzare nello step 5.
+- Importatore dei valori: implementato e verificato nello step 5 su una copia
+  isolata, con 28.807 misurazioni uniche; caricamento applicativo da eseguire
+  nello step 7 dopo la verifica dei controlli e dei report.
 
 ## Indice
 
@@ -36,6 +38,7 @@ rieseguibile e adatta a evoluzioni future.
 7. [Sviluppi futuri](07_sviluppi_futuri.md)
 8. [Regole di importazione dei valori](08_regole_importazione_valori.md)
 9. [Importazione dei corpi facoltativi](09_importazione_corpi.md)
+10. [Importazione dei valori](10_importazione_valori.md)
 
 ## Componenti principali
 
@@ -47,6 +50,7 @@ database/migrations/
 database/seeds/import_anagrafica_crea.py
 database/seeds/import_cataloghi_crea.py
 database/seeds/import_corpi_crea.py
+database/seeds/import_valori_crea.py
 data/raw/crea/
 ```
 

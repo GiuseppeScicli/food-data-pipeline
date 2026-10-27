@@ -63,10 +63,12 @@ di distinguere:
 - Le unità mancanti sono marcate come `Non specificata`, non dedotte.
 - I campi testuali per ammettere `tr` e l'aminoacido limitante, anche nei
   risultati per porzione, sono presenti nei modelli e nel database dopo la
-  migrazione `9c4a2f0d7e61`; l'importazione è ancora da implementare.
+  migrazione `9c4a2f0d7e61`; l'importatore è implementato nello step 5 e il
+  caricamento rimane da eseguire.
 - I campi `min`, `max` e `valore_porzione` sono presenti nelle sette tabelle
   `valore_*`, ma non sono ancora popolati. L'importazione conserverà il valore
   per porzione fornito dalla fonte senza ricalcolarlo.
-- Il dataset verificato contiene 11 copie identiche da accorpare e sei
-  risultati fuori dall'intervallo dichiarato da conservare con avviso. Il
-  dettaglio è riportato nelle regole di importazione.
+- Il dataset verificato contiene 11 copie identiche da accorpare e sette
+  risultati fuori dai limiti disponibili da conservare con avviso: sei con
+  entrambi i limiti dichiarati e uno con il solo massimo. Il dettaglio è
+  riportato nelle regole di importazione.

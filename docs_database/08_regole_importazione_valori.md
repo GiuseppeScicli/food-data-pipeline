@@ -7,7 +7,8 @@ Decisioni definite nello step 1 e verificate sui 900 CSV presenti in
 il contratto per i successivi importatori. Nello step 2 sono state aggiunte ai
 sette modelli SQLAlchemy le colonne previste; la migrazione e l'aggiornamento
 del database sono stati completati nello step 3 con la revisione
-`9c4a2f0d7e61`. I successivi importatori devono applicare queste regole.
+`9c4a2f0d7e61`. Le regole sono state implementate negli importatori dei corpi
+(step 4) e dei valori (step 5); il caricamento applicativo resta nello step 7.
 
 Sono interessate le sette tabelle `valore_*` e i rispettivi corpi nutrizionali.
 Le classificazioni di `food_langual.json` sono escluse da questo intervento.
@@ -191,3 +192,9 @@ dall'intervallo dichiarato. Devono essere importati fedelmente con avviso:
 | Riboflavina (mg) | 0.04 | 0.05 | 0.05 |
 | Vitamina C (mg) | 56 | 0.037 | 0.053 |
 | Vitamina A retinolo equivalente (μg) | 319 | 0.049 | 0.062 |
+
+Il controllo dei limiti singoli introdotto nello step 5 rileva anche
+`Riboflavina (mg)` in `alimento_008006.csv`, riga 17: valore `0.06`, minimo
+assente, massimo `0.05`. Anche questo dato deve essere conservato con avviso.
+I risultati fuori da almeno uno dei limiti disponibili sono quindi sette:
+sei con entrambi i limiti dichiarati e uno con il solo massimo.
