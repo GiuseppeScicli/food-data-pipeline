@@ -91,9 +91,10 @@ Un vincolo univoco sulla combinazione `corpo + elemento + tecnica` impedisce
 duplicati, ma permette più misurazioni dello stesso elemento quando ottenute
 con tecniche differenti.
 
-Il valore è attualmente numerico e nullable. Le
-[regole di importazione definite](08_regole_importazione_valori.md) prevedono
-un'estensione delle sette tabelle dei valori, ancora da implementare:
+Il database conserva attualmente il solo risultato numerico nullable. I sette
+modelli SQLAlchemy sono stati estesi secondo le
+[regole di importazione definite](08_regole_importazione_valori.md); le nuove
+colonne devono ancora essere applicate al database con una migrazione:
 
 - `valore` conserva il risultato numerico per 100 g, compreso lo zero;
 - `valore_testuale` conserva `tr` e i nomi degli aminoacidi limitanti;

@@ -4,8 +4,9 @@
 
 Decisioni definite nello step 1 e verificate sui 900 CSV presenti in
 `data/raw/crea/composition/data` il 27 ottobre 2026. Queste regole costituiscono
-il contratto per i successivi importatori; le nuove colonne e le relative
-migrazioni non sono ancora implementate.
+il contratto per i successivi importatori. Nello step 2 sono state aggiunte ai
+sette modelli SQLAlchemy le colonne previste; la migrazione e l'aggiornamento
+del database rimangono da eseguire nello step 3.
 
 Sono interessate le sette tabelle `valore_*` e i rispettivi corpi nutrizionali.
 Le classificazioni di `food_langual.json` sono escluse da questo intervento.
@@ -36,7 +37,7 @@ La conversione si applica separatamente a `valore_100g` e `valore_porzione`.
 | Cella vuota | `NULL` | `NULL` | Rappresentare il dato non disponibile |
 | Altro testo in una riga quantitativa | Nessuna scrittura | Nessuna scrittura | Segnalare un errore di conversione |
 
-Destinazioni da introdurre nello schema:
+Destinazioni definite nei modelli, da applicare al database con la migrazione:
 
 | Colonna sorgente | Campo numerico | Campo testuale |
 |---|---|---|

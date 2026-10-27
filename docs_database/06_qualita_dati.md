@@ -61,12 +61,14 @@ di distinguere:
 - I numeri di campioni descrittivi non sono conservati integralmente nel
   database: rimangono disponibili nella fonte e nel report.
 - Le unità mancanti sono marcate come `Non specificata`, non dedotte.
-- Lo schema attuale non conserva ancora i risultati testuali. È stata decisa
-  l'aggiunta dei campi testuali per ammettere `tr` e l'aminoacido limitante,
-  anche nei risultati per porzione.
+- Il database attuale non conserva ancora i risultati testuali. Nei modelli
+  sono stati aggiunti i campi testuali per ammettere `tr` e l'aminoacido
+  limitante, anche nei risultati per porzione; la migrazione è ancora da
+  applicare.
 - I campi `min`, `max` e `valore_porzione` non sono attualmente persistiti.
-  È stata decisa la loro conservazione nelle sette tabelle `valore_*`, senza
-  ricalcolare il valore per porzione.
+  I campi sono stati aggiunti ai sette modelli `valore_*`, senza prevedere il
+  ricalcolo del valore per porzione; migrazione e importazione sono ancora da
+  eseguire.
 - Il dataset verificato contiene 11 copie identiche da accorpare e sei
   risultati fuori dall'intervallo dichiarato da conservare con avviso. Il
   dettaglio è riportato nelle regole di importazione.

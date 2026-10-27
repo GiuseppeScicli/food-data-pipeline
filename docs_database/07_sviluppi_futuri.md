@@ -5,8 +5,9 @@ verificabile in modo sistematico.
 
 Le decisioni dello step 1 sono state definite in
 [Regole di importazione dei valori](08_regole_importazione_valori.md).
-Prima degli importatori occorre estendere modelli e schema delle sette tabelle
-`valore_*` con i campi testuali, `min`, `max` e i risultati per porzione.
+I modelli delle sette tabelle `valore_*` sono stati estesi nello step 2 con i
+campi testuali, `min`, `max` e i risultati per porzione. Prima degli importatori
+occorre creare e applicare la migrazione corrispondente (step 3).
 
 ## 1. Creazione dei corpi e importazione dei valori
 
@@ -47,7 +48,7 @@ corpoaltri       → Corpoaltri       → Valore_altro
 9. accorpare i duplicati identici, bloccare i conflitti nel batch e segnalare
    le anomalie senza scartare tracce o risultati qualitativi ammessi.
 
-### Decisioni definite, da implementare
+### Decisioni definite, da applicare nell'importazione
 
 - ammettere `tr` e `Aminoacido limitante = Lisina` tramite campi testuali;
 - conservare `min`, `max` e il risultato per porzione nelle tabelle dei valori;

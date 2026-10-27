@@ -18,7 +18,9 @@ rieseguibile e adatta a evoluzioni future.
 - Tecniche popolate: 38.
 - Corpi facoltativi e valori nutrizionali: da importare nella fase successiva.
 - Regole di conversione e deduplicazione dei valori: definite e verificate
-  sui dati sorgente; estensione dello schema e importatori ancora da realizzare.
+  sui dati sorgente.
+- Modelli delle sette tabelle `valore_*`: estesi con campi testuali, limiti e
+  risultati per porzione; migrazione del database e importatori da realizzare.
 
 ## Indice
 
