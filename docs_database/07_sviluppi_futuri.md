@@ -6,8 +6,9 @@ verificabile in modo sistematico.
 Le decisioni dello step 1 sono state definite in
 [Regole di importazione dei valori](08_regole_importazione_valori.md).
 I modelli delle sette tabelle `valore_*` sono stati estesi nello step 2 con i
-campi testuali, `min`, `max` e i risultati per porzione. Prima degli importatori
-occorre creare e applicare la migrazione corrispondente (step 3).
+campi testuali, `min`, `max` e i risultati per porzione. Nello step 3 è stata
+applicata la migrazione `9c4a2f0d7e61`: lo schema è allineato ai modelli.
+Il prossimo intervento è la creazione dell'importatore dei corpi facoltativi.
 
 ## 1. Creazione dei corpi e importazione dei valori
 

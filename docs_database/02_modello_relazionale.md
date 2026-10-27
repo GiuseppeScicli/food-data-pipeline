@@ -91,10 +91,9 @@ Un vincolo univoco sulla combinazione `corpo + elemento + tecnica` impedisce
 duplicati, ma permette più misurazioni dello stesso elemento quando ottenute
 con tecniche differenti.
 
-Il database conserva attualmente il solo risultato numerico nullable. I sette
-modelli SQLAlchemy sono stati estesi secondo le
-[regole di importazione definite](08_regole_importazione_valori.md); le nuove
-colonne devono ancora essere applicate al database con una migrazione:
+I sette modelli SQLAlchemy e le corrispondenti tabelle del database sono stati
+estesi secondo le [regole di importazione definite](08_regole_importazione_valori.md).
+La migrazione `9c4a2f0d7e61` ha aggiunto le nuove colonne nullable:
 
 - `valore` conserva il risultato numerico per 100 g, compreso lo zero;
 - `valore_testuale` conserva `tr` e i nomi degli aminoacidi limitanti;

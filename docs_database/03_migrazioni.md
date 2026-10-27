@@ -62,6 +62,44 @@ Ha aggiunto `unita_porzione_standard` a tutti i corpi. Quantità della porzione
 e unità sono così conservate separatamente senza confonderle con il riferimento
 standard di `100 g`.
 
+### `9c4a2f0d7e61` — Risultati testuali, limiti e valori per porzione
+
+Applicata il 27 ottobre 2026, dopo la revisione `1621b75ff1ec`.
+Ha aggiunto cinque colonne nullable a ciascuna delle sette tabelle `valore_*`,
+per un totale di 35 colonne:
+
+| Colonna | Tipo SQLAlchemy | Significato |
+|---|---|---|
+| `valore_testuale` | `String` | Tracce e risultati qualitativi per 100 g |
+| `min` | `Float` | Minimo nutrizionale dichiarato dalla fonte |
+| `max` | `Float` | Massimo nutrizionale dichiarato dalla fonte |
+| `valore_porzione` | `Float` | Risultato numerico per porzione |
+| `valore_porzione_testuale` | `String` | Risultato testuale per porzione |
+
+L'upgrade aggiunge esclusivamente le colonne, senza modificare valori
+preesistenti, chiavi esterne o vincoli univoci. Il downgrade rimuove le cinque
+colonne da ogni tabella, in ordine inverso; eventuali dati successivamente
+inseriti in queste colonne vengono rimossi insieme ad esse.
+
+Verifiche eseguite:
+
+- SQL PostgreSQL offline: 35 aggiunte nell'upgrade e 35 rimozioni nel downgrade,
+  senza operazioni di rimozione delle tabelle;
+- upgrade e downgrade su una copia isolata dello schema PostgreSQL, comprensiva
+  dei dati esistenti e di una misurazione di prova per ciascuna classe;
+- scrittura e lettura dei nuovi risultati numerici e testuali sulla copia;
+- conservazione dei dati preesistenti, delle chiavi esterne e dei vincoli
+  univoci dopo il ciclo upgrade/downgrade;
+- rimozione della copia di verifica tramite rollback della transazione;
+- applicazione al database `nutrizione_db` e confronto finale con i modelli:
+  nessuna differenza di schema residua;
+- confronto di conteggi e contenuti delle colonne preesistenti, prima e dopo
+  l'applicazione: dati identici in tutte le 23 tabelle applicative.
+
+Restano presenti 900 anagrafiche, 900 `corponutriente`, 123 elementi nei
+cataloghi e 38 tecniche. Questa migrazione prepara lo schema; il caricamento
+dei corpi facoltativi e dei valori appartiene agli step successivi.
+
 ## Comandi operativi
 
 Stato corrente:

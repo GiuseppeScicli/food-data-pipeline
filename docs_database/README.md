@@ -11,7 +11,7 @@ rieseguibile e adatta a evoluzioni future.
 
 - Database configurato: `nutrizione_db`.
 - Gestione dello schema: SQLAlchemy e Alembic.
-- Migrazioni applicate: quattro.
+- Migrazioni applicate: cinque; revisione corrente `9c4a2f0d7e61`.
 - Anagrafiche importate: 900.
 - `Corponutriente` creati: 900, uno per alimento.
 - Cataloghi nutrizionali popolati: 123 elementi.
@@ -20,7 +20,8 @@ rieseguibile e adatta a evoluzioni future.
 - Regole di conversione e deduplicazione dei valori: definite e verificate
   sui dati sorgente.
 - Modelli delle sette tabelle `valore_*`: estesi con campi testuali, limiti e
-  risultati per porzione; migrazione del database e importatori da realizzare.
+  risultati per porzione; migrazione applicata e schema allineato ai modelli.
+- Importatori dei corpi facoltativi e dei valori: da realizzare.
 
 ## Indice
 
