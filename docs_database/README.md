@@ -21,7 +21,9 @@ rieseguibile e adatta a evoluzioni future.
   sui dati sorgente.
 - Modelli delle sette tabelle `valore_*`: estesi con campi testuali, limiti e
   risultati per porzione; migrazione applicata e schema allineato ai modelli.
-- Importatori dei corpi facoltativi e dei valori: da realizzare.
+- Importatore dei corpi facoltativi: implementato e verificato in simulazione
+  su 900 alimenti, con 2.607 corpi previsti; caricamento da eseguire nello step 7.
+- Importatore dei valori: da realizzare nello step 5.
 
 ## Indice
 
@@ -33,6 +35,7 @@ rieseguibile e adatta a evoluzioni future.
 6. [Qualità e decisioni sui dati](06_qualita_dati.md)
 7. [Sviluppi futuri](07_sviluppi_futuri.md)
 8. [Regole di importazione dei valori](08_regole_importazione_valori.md)
+9. [Importazione dei corpi facoltativi](09_importazione_corpi.md)
 
 ## Componenti principali
 
@@ -43,6 +46,7 @@ app/models/alimenti.py
 database/migrations/
 database/seeds/import_anagrafica_crea.py
 database/seeds/import_cataloghi_crea.py
+database/seeds/import_corpi_crea.py
 data/raw/crea/
 ```
 

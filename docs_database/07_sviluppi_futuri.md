@@ -1,14 +1,17 @@
 # Sviluppi futuri
 
-Le prossime due implementazioni completano il popolamento e rendono il processo
-verificabile in modo sistematico.
+Il completamento degli importatori e i controlli finali renderanno il
+popolamento completo e verificabile in modo sistematico.
 
 Le decisioni dello step 1 sono state definite in
 [Regole di importazione dei valori](08_regole_importazione_valori.md).
 I modelli delle sette tabelle `valore_*` sono stati estesi nello step 2 con i
 campi testuali, `min`, `max` e i risultati per porzione. Nello step 3 è stata
 applicata la migrazione `9c4a2f0d7e61`: lo schema è allineato ai modelli.
-Il prossimo intervento è la creazione dell'importatore dei corpi facoltativi.
+Nello step 4 è stato implementato
+[l'importatore dei corpi facoltativi](09_importazione_corpi.md), con report,
+simulazione e verifiche automatiche. Il caricamento resta previsto nello
+step 7. Il prossimo intervento è l'importatore dei valori (step 5).
 
 ## 1. Creazione dei corpi e importazione dei valori
 
@@ -59,9 +62,10 @@ corpoaltri       → Corpoaltri       → Valore_altro
 - conservare con avviso i risultati fuori dall'intervallo dichiarato;
 - escludere le classificazioni LanguaL dall'intervento attuale.
 
-Gli script previsti sono `database/seeds/import_corpi_crea.py`, per i sei corpi
-facoltativi, e `database/seeds/import_valori_crea.py`, per le sette tabelle dei
-valori, da eseguire in questo ordine.
+Lo script `database/seeds/import_corpi_crea.py` è disponibile per i sei corpi
+facoltativi. Resta da implementare `database/seeds/import_valori_crea.py`, per
+le sette tabelle dei valori. Il caricamento dovrà eseguire i due script in
+questo ordine.
 
 ## 2. Sicurezza e verifica dell'importazione completa
 
