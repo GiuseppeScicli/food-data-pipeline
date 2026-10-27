@@ -34,6 +34,11 @@ Gli importatori verificano l'esistenza dei record prima di crearli:
 - cataloghi e tecniche vengono confrontati tramite il nome univoco.
 
 Una seconda esecuzione non deve aumentare il numero di record.
+Per i futuri importatori dei valori, la chiave sarà corpo + elemento + tecnica:
+le copie identiche nello stesso batch verranno accorpate, i conflitti nello
+stesso batch bloccheranno l'importazione e le variazioni tra batch successivi
+aggiorneranno i record esistenti. Le regole complete sono definite in
+[Regole di importazione dei valori](08_regole_importazione_valori.md).
 
 ## Atomicità
 
@@ -56,9 +61,12 @@ di distinguere:
 - I numeri di campioni descrittivi non sono conservati integralmente nel
   database: rimangono disponibili nella fonte e nel report.
 - Le unità mancanti sono marcate come `Non specificata`, non dedotte.
-- Alcune righe delle composizioni possono contenere valori testuali, per
-  esempio l'aminoacido limitante. La futura importazione dei valori dovrà
-  decidere se scartarle, modellarle separatamente o estendere lo schema.
+- Lo schema attuale non conserva ancora i risultati testuali. È stata decisa
+  l'aggiunta dei campi testuali per ammettere `tr` e l'aminoacido limitante,
+  anche nei risultati per porzione.
 - I campi `min`, `max` e `valore_porzione` non sono attualmente persistiti.
-  `valore_porzione` è calcolabile; `min` e `max` richiedono una decisione di
-  dominio prima dell'importazione definitiva.
+  È stata decisa la loro conservazione nelle sette tabelle `valore_*`, senza
+  ricalcolare il valore per porzione.
+- Il dataset verificato contiene 11 copie identiche da accorpare e sei
+  risultati fuori dall'intervallo dichiarato da conservare con avviso. Il
+  dettaglio è riportato nelle regole di importazione.

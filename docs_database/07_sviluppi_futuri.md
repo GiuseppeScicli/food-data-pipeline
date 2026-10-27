@@ -3,6 +3,11 @@
 Le prossime due implementazioni completano il popolamento e rendono il processo
 verificabile in modo sistematico.
 
+Le decisioni dello step 1 sono state definite in
+[Regole di importazione dei valori](08_regole_importazione_valori.md).
+Prima degli importatori occorre estendere modelli e schema delle sette tabelle
+`valore_*` con i campi testuali, `min`, `max` e i risultati per porzione.
+
 ## 1. Creazione dei corpi e importazione dei valori
 
 ### Regole funzionali
@@ -35,18 +40,26 @@ corpoaltri       → Corpoaltri       → Valore_altro
 3. raggruppare le righe per `tipo_nutriente`;
 4. creare i soli corpi facoltativi presenti;
 5. risolvere gli ID di elemento e tecnica dai cataloghi già popolati;
-6. convertire `valore_100g` in numero;
+6. convertire i risultati numerici e conservare quelli testuali ammessi,
+   includendo limiti e risultati per porzione;
 7. inserire o aggiornare la combinazione corpo–elemento–tecnica;
 8. conservare origine e referenze;
-9. segnalare separatamente valori testuali o non convertibili.
+9. accorpare i duplicati identici, bloccare i conflitti nel batch e segnalare
+   le anomalie senza scartare tracce o risultati qualitativi ammessi.
 
-### Decisioni ancora necessarie
+### Decisioni definite, da implementare
 
-- trattamento delle righe testuali come `Aminoacido limitante = Lisina`;
-- eventuale persistenza di `min` e `max`;
-- regola definitiva per valori vuoti;
-- comportamento quando la stessa combinazione elemento–tecnica cambia valore
-  tra due versioni della fonte.
+- ammettere `tr` e `Aminoacido limitante = Lisina` tramite campi testuali;
+- conservare `min`, `max` e il risultato per porzione nelle tabelle dei valori;
+- convertire le celle vuote in `NULL`, senza dedurre o ricalcolare risultati;
+- aggiornare i record esistenti quando una nuova versione della fonte cambia
+  il contenuto della stessa combinazione corpo–elemento–tecnica;
+- conservare con avviso i risultati fuori dall'intervallo dichiarato;
+- escludere le classificazioni LanguaL dall'intervento attuale.
+
+Gli script previsti sono `database/seeds/import_corpi_crea.py`, per i sei corpi
+facoltativi, e `database/seeds/import_valori_crea.py`, per le sette tabelle dei
+valori, da eseguire in questo ordine.
 
 ## 2. Sicurezza e verifica dell'importazione completa
 

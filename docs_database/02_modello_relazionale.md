@@ -91,13 +91,21 @@ Un vincolo univoco sulla combinazione `corpo + elemento + tecnica` impedisce
 duplicati, ma permette più misurazioni dello stesso elemento quando ottenute
 con tecniche differenti.
 
-Il valore è attualmente nullable. Nella fase di importazione dovrà essere
-definita una regola esplicita:
+Il valore è attualmente numerico e nullable. Le
+[regole di importazione definite](08_regole_importazione_valori.md) prevedono
+un'estensione delle sette tabelle dei valori, ancora da implementare:
 
-- `0` indica un valore conosciuto e nullo;
-- assenza della riga indica un dato non disponibile o non misurato;
-- `NULL` va usato soltanto se si decide di rappresentare una misurazione priva
-  di risultato.
+- `valore` conserva il risultato numerico per 100 g, compreso lo zero;
+- `valore_testuale` conserva `tr` e i nomi degli aminoacidi limitanti;
+- `min` e `max` conservano i limiti nutrizionali riportati dalla fonte;
+- `valore_porzione` e `valore_porzione_testuale` conservano il risultato per
+  porzione senza ricalcolarlo;
+- per ogni coppia numerico/testuale una cella vuota corrisponde a entrambi i
+  campi `NULL`; un risultato presente valorizza un solo campo;
+- una riga sorgente valida viene conservata anche quando un risultato manca,
+  preservando gli altri campi disponibili.
+
+Quantità e unità della porzione rimangono nel corpo nutrizionale.
 
 ## Cancellazioni ORM
 

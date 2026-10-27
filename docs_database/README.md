@@ -17,6 +17,8 @@ rieseguibile e adatta a evoluzioni future.
 - Cataloghi nutrizionali popolati: 123 elementi.
 - Tecniche popolate: 38.
 - Corpi facoltativi e valori nutrizionali: da importare nella fase successiva.
+- Regole di conversione e deduplicazione dei valori: definite e verificate
+  sui dati sorgente; estensione dello schema e importatori ancora da realizzare.
 
 ## Indice
 
@@ -27,6 +29,7 @@ rieseguibile e adatta a evoluzioni future.
 5. [Importazione dei cataloghi](05_importazione_cataloghi.md)
 6. [Qualità e decisioni sui dati](06_qualita_dati.md)
 7. [Sviluppi futuri](07_sviluppi_futuri.md)
+8. [Regole di importazione dei valori](08_regole_importazione_valori.md)
 
 ## Componenti principali
 
