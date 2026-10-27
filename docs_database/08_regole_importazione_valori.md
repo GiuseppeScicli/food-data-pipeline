@@ -8,7 +8,8 @@ il contratto per i successivi importatori. Nello step 2 sono state aggiunte ai
 sette modelli SQLAlchemy le colonne previste; la migrazione e l'aggiornamento
 del database sono stati completati nello step 3 con la revisione
 `9c4a2f0d7e61`. Le regole sono state implementate negli importatori dei corpi
-(step 4) e dei valori (step 5); il caricamento applicativo resta nello step 7.
+(step 4) e dei valori (step 5). Il caricamento applicativo è stato eseguito
+nello step 7, come descritto in [Caricamento applicativo](12_caricamento_applicativo.md).
 
 Sono interessate le sette tabelle `valore_*` e i rispettivi corpi nutrizionali.
 Le classificazioni di `food_langual.json` sono escluse da questo intervento.

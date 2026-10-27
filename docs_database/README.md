@@ -16,18 +16,19 @@ rieseguibile e adatta a evoluzioni future.
 - `Corponutriente` creati: 900, uno per alimento.
 - Cataloghi nutrizionali popolati: 123 elementi.
 - Tecniche popolate: 38.
-- Corpi facoltativi e valori nutrizionali: da importare nella fase successiva.
+- Corpi facoltativi importati: 2.607.
+- Misurazioni nutrizionali importate: 28.807, dopo l'accorpamento di 11 copie
+  identiche presenti nelle sorgenti.
 - Regole di conversione e deduplicazione dei valori: definite e verificate
   sui dati sorgente.
 - Modelli delle sette tabelle `valore_*`: estesi con campi testuali, limiti e
   risultati per porzione; migrazione applicata e schema allineato ai modelli.
-- Importatore dei corpi facoltativi: implementato e verificato in simulazione
-  su 900 alimenti, con 2.607 corpi previsti; caricamento da eseguire nello step 7.
-- Importatore dei valori: implementato e verificato nello step 5 su una copia
-  isolata, con 28.807 misurazioni uniche; caricamento applicativo da eseguire
-  nello step 7.
+- Importatori dei corpi e dei valori: eseguiti sul database applicativo nello
+  step 7; riesecuzione verificata senza creazioni o aggiornamenti.
 - Controlli e report: rafforzati nello step 6, con verifica della persistenza
   prima del commit, riconciliazione dei conteggi e salvataggio JSON atomico.
+- Verifica conclusiva indipendente fra database e sorgenti: da eseguire nello
+  step 8.
 
 ## Indice
 
@@ -42,6 +43,7 @@ rieseguibile e adatta a evoluzioni future.
 9. [Importazione dei corpi facoltativi](09_importazione_corpi.md)
 10. [Importazione dei valori](10_importazione_valori.md)
 11. [Controlli e report](11_controlli_e_report.md)
+12. [Caricamento applicativo](12_caricamento_applicativo.md)
 
 ## Componenti principali
 

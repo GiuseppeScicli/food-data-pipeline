@@ -155,6 +155,6 @@ Il report completo distingue esplicitamente questo contesto di prova:
 data/raw/crea/summary/database_step6_verifica_controlli.json
 ```
 
-Il prossimo intervento resta il caricamento applicativo dello step 7:
-simulazione e importazione dei corpi, poi simulazione e importazione dei
-valori, seguite dalla riesecuzione per verificarne l'idempotenza.
+Il successivo [caricamento applicativo dello step 7](12_caricamento_applicativo.md)
+è stato completato: simulazione e importazione dei corpi, poi dei valori,
+seguite dalle riesecuzioni che ne hanno confermato l'idempotenza.

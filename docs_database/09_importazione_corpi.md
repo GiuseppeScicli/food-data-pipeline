@@ -3,9 +3,9 @@
 ## Obiettivo e stato
 
 Lo script `database/seeds/import_corpi_crea.py` realizza lo step 4: prepara i
-corpi nutrizionali necessari alle successive misurazioni. Lo script è stato
-implementato; il caricamento effettivo nel database applicativo è previsto
-nello step 7, dopo la preparazione dell'importatore dei valori.
+corpi nutrizionali necessari alle successive misurazioni. Il caricamento
+effettivo dei 2.607 corpi è stato eseguito nello step 7, come descritto in
+[Caricamento applicativo](12_caricamento_applicativo.md).
 
 Nello step 6 sono stati aggiunti riconciliazione dei piani, verifica dei dati
 persistiti prima del commit e report atomici. Il dettaglio è descritto in
@@ -17,7 +17,7 @@ Non vengono importati valori nutrizionali o classificazioni LanguaL.
 
 ## Tabelle interessate
 
-| Classe CREA | Tabella | Corpi previsti sui 900 alimenti attuali |
+| Classe CREA | Tabella | Corpi importati per i 900 alimenti attuali |
 |---|---|---:|
 | `corpominerali` | `corpominerale` | 765 |
 | `corpovitamine` | `corpovitamine` | 809 |
@@ -40,8 +40,9 @@ versioni future.
 - `estrazione_dati_alimento()` rilegge la composizione dagli HTML locali
   usando la stessa estrazione validata dell'importatore dei cataloghi, senza
   riscrivere i CSV della pipeline.
-- `SessionLocal`, `salva_json` e i percorsi centralizzati mantengono la stessa
-  impostazione degli altri script in `database/seeds`.
+- `SessionLocal` e i percorsi centralizzati mantengono la stessa impostazione
+  degli altri script in `database/seeds`; i report usano il salvataggio
+  atomico condiviso introdotto nello step 6.
 
 Lo script richiede quindi anagrafica e HTML già disponibili localmente e
 l'anagrafica già importata nel database. Non effettua download.
@@ -90,7 +91,7 @@ Simulazione dei primi dieci alimenti nell'ordine di `foods.csv`:
 python -m database.seeds.import_corpi_crea --dry-run --limite 10
 ```
 
-Caricamento effettivo, previsto nello step 7:
+Caricamento effettivo, eseguito nello step 7:
 
 ```powershell
 python -m database.seeds.import_corpi_crea
@@ -152,4 +153,4 @@ connessione PostgreSQL in sola lettura:
 Il confronto dei contenuti delle 23 tabelle applicative e della revisione
 Alembic, prima e dopo il dry-run, ha confermato che il database è rimasto
 invariato. Il report è stato salvato nel percorso indicato sopra. Il
-caricamento effettivo dei corpi resta da eseguire nello step 7.
+caricamento applicativo successivo è documentato nello step 7.

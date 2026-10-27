@@ -1,7 +1,8 @@
 # Sviluppi futuri
 
-Il completamento degli importatori e i controlli finali renderanno il
-popolamento completo e verificabile in modo sistematico.
+Il caricamento applicativo è stato completato nello step 7. La verifica
+conclusiva indipendente dello step 8 completerà il confronto fra database
+e sorgenti e la documentazione dei controlli di qualità.
 
 Le decisioni dello step 1 sono state definite in
 [Regole di importazione dei valori](08_regole_importazione_valori.md).
@@ -10,12 +11,13 @@ campi testuali, `min`, `max` e i risultati per porzione. Nello step 3 è stata
 applicata la migrazione `9c4a2f0d7e61`: lo schema è allineato ai modelli.
 Nello step 4 è stato implementato
 [l'importatore dei corpi facoltativi](09_importazione_corpi.md), con report,
-simulazione e verifiche automatiche. Il caricamento resta previsto nello
-step 7. Nello step 5 è stato implementato anche
+simulazione e verifiche automatiche. Nello step 5 è stato implementato anche
 [l'importatore dei valori](10_importazione_valori.md), con supporto a risultati
 testuali, limiti, valori per porzione e deduplicazione. Nello step 6 sono stati
-rafforzati [controlli e report](11_controlli_e_report.md). Il prossimo intervento
-è il caricamento applicativo nell'ordine corpi, poi valori (step 7).
+rafforzati [controlli e report](11_controlli_e_report.md). Nello step 7 è stato
+completato il [caricamento applicativo](12_caricamento_applicativo.md) nell'ordine
+corpi, poi valori, seguito dalle riesecuzioni senza modifiche. Il prossimo
+intervento è la verifica conclusiva dello step 8.
 
 ## 1. Creazione dei corpi e importazione dei valori
 
@@ -30,7 +32,7 @@ rafforzati [controlli e report](11_controlli_e_report.md). Il prossimo intervent
 - Una metodica vuota deve riferirsi alla tecnica convenzionale
   `Non specificata`, già presente nel catalogo.
 
-### Mappatura prevista
+### Mappatura utilizzata
 
 ```text
 corponutriente   → Corponutriente   → Valore_macronutriente
@@ -56,7 +58,7 @@ corpoaltri       → Corpoaltri       → Valore_altro
 9. accorpare i duplicati identici, bloccare i conflitti nel batch e segnalare
    le anomalie senza scartare tracce o risultati qualitativi ammessi.
 
-### Decisioni definite, da applicare nell'importazione
+### Decisioni applicate nell'importazione
 
 - ammettere `tr` e `Aminoacido limitante = Lisina` tramite campi testuali;
 - conservare `min`, `max` e il risultato per porzione nelle tabelle dei valori;
@@ -68,7 +70,7 @@ corpoaltri       → Corpoaltri       → Valore_altro
 
 Sono disponibili `database/seeds/import_corpi_crea.py`, per i sei corpi
 facoltativi, e `database/seeds/import_valori_crea.py`, per le sette tabelle dei
-valori. Il caricamento dovrà eseguire i due script in questo ordine.
+valori. Il caricamento dello step 7 ha eseguito i due script in questo ordine.
 
 ## 2. Controlli implementati e verifica conclusiva
 
@@ -111,7 +113,7 @@ I report contengono:
 
 ### Controlli conclusivi
 
-Al termine occorrerà verificare:
+La verifica indipendente dello step 8 dovrà documentare:
 
 - confronto tra i 900 alimenti sorgente e i 900 alimenti inseriti;
 - presenza di un `Corponutriente` per ogni alimento;

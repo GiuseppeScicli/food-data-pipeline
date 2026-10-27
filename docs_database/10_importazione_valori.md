@@ -18,7 +18,9 @@ L'esecuzione richiede:
 
 Anche il dry-run verifica questi riferimenti e li segnala come errori se
 mancano. L'importatore dei valori non crea alimenti, elementi, tecniche o
-corpi. Il caricamento nel database applicativo resta previsto nello step 7.
+corpi. Il caricamento delle 28.807 misurazioni nel database applicativo è
+stato eseguito nello step 7, come descritto in
+[Caricamento applicativo](12_caricamento_applicativo.md).
 Nello step 6 sono stati rafforzati [controlli e report](11_controlli_e_report.md),
 con riconciliazione dei piani, verifica della persistenza e report atomici.
 
@@ -95,7 +97,7 @@ Simulazione dei primi dieci alimenti nell'ordine dell'anagrafica:
 python -m database.seeds.import_valori_crea --dry-run --limite 10
 ```
 
-Caricamento effettivo, previsto nello step 7:
+Caricamento effettivo, eseguito nello step 7:
 
 ```powershell
 python -m database.seeds.import_valori_crea
@@ -177,4 +179,5 @@ Il report distingue esplicitamente le operazioni sulla copia isolata:
 data/raw/crea/summary/database_valori_step5_verifica_isolata.json
 ```
 
-Questa verifica non costituisce il caricamento applicativo dello step 7.
+Questa verifica isolata dello step 5 ha preceduto il caricamento applicativo
+eseguito nello step 7.
