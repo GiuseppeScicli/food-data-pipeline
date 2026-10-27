@@ -7,6 +7,10 @@ corpi nutrizionali necessari alle successive misurazioni. Lo script è stato
 implementato; il caricamento effettivo nel database applicativo è previsto
 nello step 7, dopo la preparazione dell'importatore dei valori.
 
+Nello step 6 sono stati aggiunti riconciliazione dei piani, verifica dei dati
+persistiti prima del commit e report atomici. Il dettaglio è descritto in
+[Controlli e report](11_controlli_e_report.md).
+
 `Corponutriente` è già stato creato dall'importazione dell'anagrafica: questo
 script ne controlla la presenza e la coerenza, senza crearlo o modificarlo.
 Non vengono importati valori nutrizionali o classificazioni LanguaL.
@@ -119,12 +123,15 @@ importatori.
 
 ## Verifiche automatiche
 
-I 28 casi in `tests/database/seeds/test_import_corpi_crea.py` verificano su
+I 33 casi in `tests/database/seeds/test_import_corpi_crea.py` verificano su
 SQLite isolato creazione selettiva, metadati, idempotenza, aggiornamenti,
 simulazione senza istruzioni di scrittura, rollback dopo insert già eseguiti,
 riferimenti mancanti o discordanti, porzioni assenti o non valide, limite e
 composizioni incomplete e messaggi CLI. I test non si collegano al PostgreSQL
 applicativo.
+
+Comprendono anche controlli con trigger, errori di salvataggio del report,
+porzioni numeriche non finite e record preesistenti fuori sorgente.
 
 ```powershell
 python -m pytest tests/database/seeds/test_import_corpi_crea.py -q

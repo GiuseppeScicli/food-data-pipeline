@@ -13,6 +13,7 @@ from app.core.database import Base
 from app.models.alimenti import Angrafica_alimenti, Corponutriente
 from database.seeds import import_corpi_crea as modulo
 from database.seeds.import_anagrafica_crea import leggi_anagrafica
+from database.seeds import report_importazione
 
 
 @pytest.fixture
@@ -111,6 +112,9 @@ def test_dry_run_prevede_il_caricamento_senza_eseguire_scritture(scenario):
     simulazione = modulo.importa_corpi(dry_run=True)
     assert simulazione["stato"] == "validato" and not simulazione["commit_eseguito"]
     assert simulazione["rollback_eseguito"]
+    assert simulazione["esito_transazione"] == "sola_lettura"
+    assert simulazione["controlli"]["ripartizione_piano"]["esito"] == "superato"
+    assert simulazione["controlli"]["persistenza"]["esito"] == "non_eseguito"
     assert not scritture
     assert set(conteggi(scenario["sessioni"]).values()) == {0}
     assert sum(simulazione["corpi_creati"].values()) == 0
@@ -194,7 +198,12 @@ def test_sorgenti_non_valide_non_creano_corpi(scenario, campo, valore, messaggio
     with pytest.raises(ValueError, match=messaggio):
         modulo.importa_corpi()
     assert set(conteggi(scenario["sessioni"]).values()) == {0}
-    assert json.loads(modulo.REPORT_FILE.read_text(encoding="utf-8"))["stato"] == "errore"
+    report = json.loads(modulo.REPORT_FILE.read_text(encoding="utf-8"))
+    assert report["stato"] == "errore"
+    assert report["fase"] == "validazione_sorgente"
+    assert report["errori"][0]["codice_alimento"] == "000001"
+    assert report["errori"][0]["numero_riga_csv"] == 2
+    assert campo in report["errori"][0]["valori_sorgente"]
 
 
 @pytest.mark.parametrize("discordanza", ["tra_righe", "anagrafica"])
@@ -261,3 +270,71 @@ def test_cli_distingue_operazioni_previste_e_confermate(scenario, monkeypatch, c
     assert "1 alimenti" in output
     assert ("6 corpi da creare" if dry_run else "6 corpi creati") in output
     assert set(conteggi(scenario["sessioni"]).values()) == ({0} if dry_run else {1})
+
+
+def test_trigger_che_altera_i_metadati_viene_rilevato_prima_del_commit(scenario):
+    with scenario["motore"].begin() as connessione:
+        connessione.exec_driver_sql("""
+            CREATE TRIGGER altera_corpo AFTER INSERT ON corpominerale
+            BEGIN
+                UPDATE corpominerale SET quantita_porzione_standard = 999 WHERE id = NEW.id;
+            END
+        """)
+    with pytest.raises(ValueError, match="Corpi persistiti diversi"):
+        modulo.importa_corpi()
+    assert set(conteggi(scenario["sessioni"]).values()) == {0}
+    report = json.loads(modulo.REPORT_FILE.read_text(encoding="utf-8"))
+    assert report["fase"] == "verifica_persistenza" and report["esito_transazione"] == "rollback"
+    assert report["controlli"]["persistenza"]["esito"] == "fallito"
+    differenza = report["controlli"]["persistenza"]["differenze"][0]
+    assert differenza["atteso"]["quantita_porzione_standard"] == 80
+    assert differenza["trovato"]["quantita_porzione_standard"] == 999
+
+
+def test_errore_report_dopo_commit_non_viene_presentato_come_rollback(scenario, monkeypatch):
+    modulo.REPORT_FILE.write_text('{"precedente": true}', encoding="utf-8")
+
+    def fallisci(*args):
+        raise PermissionError("Report occupato")
+
+    monkeypatch.setattr(report_importazione.os, "replace", fallisci)
+    with pytest.raises(report_importazione.ErroreScritturaReport) as catturato:
+        modulo.importa_corpi()
+    assert set(conteggi(scenario["sessioni"]).values()) == {1}
+    assert catturato.value.riepilogo["esito_transazione"] == "commit"
+    assert not catturato.value.riepilogo["rollback_eseguito"]
+    assert json.loads(modulo.REPORT_FILE.read_text(encoding="utf-8")) == {"precedente": True}
+
+
+def test_errore_sorgente_non_viene_nascosto_se_fallisce_il_report(scenario, monkeypatch):
+    scenario["composizioni"]["000001"].loc[0, "tipo_nutriente"] = "non_supportata"
+
+    def fallisci(*args):
+        raise PermissionError("Report occupato")
+
+    monkeypatch.setattr(report_importazione.os, "replace", fallisci)
+    with pytest.raises(modulo.ErroreCorpi, match="non supportata") as catturato:
+        modulo.importa_corpi()
+    assert any("Report non salvato" in nota for nota in catturato.value.__notes__)
+    assert set(conteggi(scenario["sessioni"]).values()) == {0}
+
+
+def test_nan_numerico_nella_porzione_non_viene_trattato_come_cella_vuota(scenario):
+    scenario["righe"][0]["Porzione"] = ""
+    scenario["scrivi_anagrafica"]()
+    scenario["composizioni"]["000001"]["porzione_quantita"] = float("nan")
+    scenario["composizioni"]["000001"]["porzione_unita"] = pd.NA
+    with pytest.raises(ValueError):
+        modulo.importa_corpi()
+    assert set(conteggi(scenario["sessioni"]).values()) == {0}
+
+
+def test_corpi_fuori_dalla_sorgente_selezionata_vengono_segnalati_e_conservati(scenario):
+    modello = modulo.CORPI_FACOLTATIVI["corpominerali"]
+    with scenario["sessioni"].begin() as sessione:
+        sessione.add(modello(codice_alimento="PC0001", quantita_porzione_standard=80,
+                            unita_porzione_standard="g"))
+    report = modulo.importa_corpi()
+    assert report["controlli"]["persistenza"]["esito"] == "superato"
+    assert report["controlli"]["persistenza"]["tabelle"]["corpominerale"]["fuori_sorgente"] == 1
+    assert conteggi(scenario["sessioni"])["corpominerale"] == 2

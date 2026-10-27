@@ -20,10 +20,13 @@ from database.seeds.import_cataloghi_crea import (
     CATALOGHI, TECNICA_NON_SPECIFICATA, UNITA_NON_SPECIFICATA,
 )
 from database.seeds.import_corpi_crea import CORPI_FACOLTATIVI, _porzione
+from database.seeds.report_importazione import (
+    metadati_report, salva_report, verifica_ripartizione,
+)
 from data_extraction.Crea_data.extraction_phases.import_composizione_alimenti import (
     estrazione_dati_alimento,
 )
-from data_extraction.Crea_data.utils.utils import normalizza_spazi, salva_json
+from data_extraction.Crea_data.utils.utils import normalizza_spazi
 from data_extraction.project_path import COMPOSITION_DATA_DIR, HTML_FOODS_DIR, RAW_DATA_DIR
 
 
@@ -118,6 +121,11 @@ def _posizione(codice, numero_riga=None, riga=None):
     return posizione
 
 
+def _contatori_sorgente():
+    return {campo: dict.fromkeys(("numerici", "tracce", "qualitativi", "vuoti"), 0)
+            for campo in ("valore_100g", "valore_porzione", "min", "max")}
+
+
 def estrai_valori(limite=None):
     """Converte e deduplica le composizioni senza accedere al database."""
     if limite is not None and limite <= 0:
@@ -126,9 +134,7 @@ def estrai_valori(limite=None):
     estrazione = {
         "codici": [alimento.codice_alimento for alimento in alimenti],
         "misurazioni": [], "righe_sorgente": 0, "righe_senza_risultati": 0,
-        "risultati_sorgente": {campo: dict.fromkeys(
-            ("numerici", "tracce", "qualitativi", "vuoti"), 0
-        ) for campo in ("valore_100g", "valore_porzione", "min", "max")},
+        "risultati_sorgente": _contatori_sorgente(),
         "duplicati_identici": [], "conflitti": [], "avvisi": [], "errori": [],
     }
     uniche = {}
@@ -270,9 +276,26 @@ def _pianifica(sessione, estrazione, riepilogo):
             ).where(corpo.codice_alimento.in_(codici)))
         }
     corpi_controllati = {}
+    porzioni = {dati.codice_alimento: dati.porzione for dati in estrazione["misurazioni"]}
+    # Il corpo obbligatorio va verificato anche se la sorgente selezionata
+    # contiene soltanto righe di classi facoltative.
+    for codice in codici:
+        nutriente = corpi["corponutriente"].get(codice)
+        errore = None
+        if nutriente is None:
+            errore = "Corponutriente assente; eseguire prima l'importazione dell'anagrafica."
+        elif (nutriente.quantita_riferimento, nutriente.unita_riferimento,
+              nutriente.quantita_porzione_standard, nutriente.unita_porzione_standard) != (100.0, "g", *porzioni[codice]):
+            errore = "Metadati Corponutriente discordanti con la sorgente."
+        corpi_controllati[codice, "corponutriente"] = errore is None
+        if errore:
+            riepilogo["errori"].append({**_posizione(codice), "messaggio": errore})
+        else:
+            riepilogo["corpi_verificati"]["corponutriente"] += 1
     elementi_risolti = {tipo: set() for tipo in MODELLI_VALORI}
     tecniche_risolte = set()
     operazioni = []
+    attesi = {modello.__tablename__: {} for modello in MODELLI_VALORI.values()}
     for dati in estrazione["misurazioni"]:
         tipo = dati.tipo_nutriente
         modello = MODELLI_VALORI[tipo]
@@ -311,7 +334,9 @@ def _pianifica(sessione, estrazione, riepilogo):
             continue
         elementi_risolti[tipo].add(elemento.id)
         tecniche_risolte.add(tecnica.id)
-        record = esistenti[tipo].get((corpo.id, elemento.id, tecnica.id))
+        chiave = corpo.id, elemento.id, tecnica.id
+        attesi[tabella][chiave] = dati.contenuto
+        record = esistenti[tipo].get(chiave)
         if record is None:
             riepilogo["valori_da_creare"][tabella] += 1
         elif any(getattr(record, campo) != valore for campo, valore in dati.contenuto.items()):
@@ -328,15 +353,69 @@ def _pianifica(sessione, estrazione, riepilogo):
         CATALOGHI[tipo].modello.__tablename__: len(ids) for tipo, ids in elementi_risolti.items()
     }
     riepilogo["tecniche_risolte"] = len(tecniche_risolte)
-    return operazioni
+    return operazioni, attesi
+
+
+def _verifica_conteggi_sorgente(riepilogo):
+    righe = riepilogo["righe_sorgente"]
+    differenze = {}
+    riconciliate = riepilogo["misurazioni_uniche"] + len(riepilogo["duplicati_identici"])
+    if righe != riconciliate:
+        differenze["righe"] = {"sorgente": righe, "riconciliate": riconciliate}
+    for campo, categorie in riepilogo["risultati_sorgente"].items():
+        if sum(categorie.values()) != righe:
+            differenze[campo] = {"sorgente": righe, "classificate": sum(categorie.values())}
+    riepilogo["controlli"]["conteggi_sorgente"] = {
+        "esito": "fallito" if differenze else "superato", "differenze": differenze,
+    }
+    if differenze:
+        raise ValueError("Conteggi delle righe sorgente non riconciliati.")
+
+
+def _verifica_persistenza(sessione, codici, attesi, riepilogo):
+    controllo = {"esito": "superato", "tabelle": {}, "differenze": []}
+    riepilogo["controlli"]["persistenza"] = controllo
+    for tipo, modello in MODELLI_VALORI.items():
+        corpo = MODELLI_CORPI[tipo]
+        tabella = modello.__tablename__
+        campi_chiave = (
+            f"id_{corpo.__tablename__}",
+            f"id_{CATALOGHI[tipo].modello.__tablename__}", "id_tecnica",
+        )
+        righe = sessione.execute(select(
+            *(getattr(modello, campo) for campo in (*campi_chiave, *CAMPI_VALORE)),
+        ).join(corpo, getattr(modello, campi_chiave[0]) == corpo.id).where(
+            corpo.codice_alimento.in_(codici),
+        )).mappings()
+        presenti = {tuple(riga[campo] for campo in campi_chiave):
+                    {campo: riga[campo] for campo in CAMPI_VALORE} for riga in righe}
+        for chiave, contenuto in attesi[tabella].items():
+            if presenti.get(chiave) != contenuto:
+                controllo["differenze"].append({
+                    "tabella": tabella, "chiave": dict(zip(campi_chiave, chiave)),
+                    "atteso": contenuto, "trovato": presenti.get(chiave),
+                })
+        controllo["tabelle"][tabella] = {
+            "attesi": len(attesi[tabella]),
+            "fuori_sorgente": len(set(presenti) - set(attesi[tabella])),
+        }
+    if controllo["differenze"]:
+        controllo["esito"] = "fallito"
+        raise ValueError("Valori persistiti diversi dal piano; importazione annullata.")
 
 
 def importa_valori(limite=None, dry_run=False):
     """Valida e importa le sette classi di valori in una sola transazione."""
     tabelle = [modello.__tablename__ for modello in MODELLI_VALORI.values()]
     riepilogo = {
+        **metadati_report("valori_crea", limite, dry_run),
         "stato": "in_corso", "dry_run": dry_run, "limite_alimenti": limite,
         "alimenti_analizzati": 0, "alimenti_trovati": 0,
+        "righe_sorgente": 0, "misurazioni_uniche": 0, "righe_senza_risultati": 0,
+        "risultati_sorgente": _contatori_sorgente(),
+        "duplicati_identici": [], "conflitti": [],
+        "elementi_risolti": {catalogo.modello.__tablename__: 0 for catalogo in CATALOGHI.values()},
+        "tecniche_risolte": 0,
         "corpi_verificati": {modello.__tablename__: 0 for modello in MODELLI_CORPI.values()},
         **{chiave: dict.fromkeys(tabelle, 0) for chiave in (
             "valori_previsti", "valori_da_creare", "valori_da_aggiornare",
@@ -356,26 +435,38 @@ def importa_valori(limite=None, dry_run=False):
             riepilogo["valori_previsti"][MODELLI_VALORI[dati.tipo_nutriente].__tablename__] += 1
         if riepilogo["errori"]:
             raise ValueError("Validazione sorgente fallita; consultare il report.")
+        _verifica_conteggi_sorgente(riepilogo)
+        riepilogo["fase"] = "verifica_database"
         sessione = SessionLocal()
-        operazioni = _pianifica(sessione, estrazione, riepilogo)
+        operazioni, attesi = _pianifica(sessione, estrazione, riepilogo)
         if riepilogo["errori"]:
             raise ValueError("Riferimenti nel database non validi; consultare il report.")
+        riepilogo["controlli"]["riferimenti_database"] = {"esito": "superato"}
+        riepilogo["fase"] = "verifica_piano"
+        verifica_ripartizione(riepilogo, "valori")
         if dry_run:
+            riepilogo["controlli"]["persistenza"] = {"esito": "non_eseguito", "motivo": "simulazione"}
             sessione.rollback()
             riepilogo["rollback_eseguito"] = True
             riepilogo["stato"] = "validato"
         else:
+            riepilogo["fase"] = "scrittura"
             for modello, record, contenuto in operazioni:
                 if record is None:
                     sessione.add(modello(**contenuto))
                 else:
                     for campo, valore in contenuto.items():
                         setattr(record, campo, valore)
+            sessione.flush()
+            riepilogo["fase"] = "verifica_persistenza"
+            _verifica_persistenza(sessione, estrazione["codici"], attesi, riepilogo)
+            riepilogo["fase"] = "commit"
             sessione.commit()
             riepilogo["stato"] = "importato"
             riepilogo["commit_eseguito"] = True
             riepilogo["valori_creati"] = riepilogo["valori_da_creare"].copy()
             riepilogo["valori_aggiornati"] = riepilogo["valori_da_aggiornare"].copy()
+        riepilogo["fase"] = "completato"
     except Exception as errore:
         if sessione is not None:
             sessione.rollback()
@@ -383,12 +474,12 @@ def importa_valori(limite=None, dry_run=False):
         riepilogo["stato"] = "errore"
         if not riepilogo["errori"]:
             riepilogo["errori"].append({"tipo": type(errore).__name__, "messaggio": str(errore)})
-        salva_json(riepilogo, REPORT_FILE)
+        salva_report(riepilogo, REPORT_FILE, errore_originale=errore)
         raise
     finally:
         if sessione is not None:
             sessione.close()
-    salva_json(riepilogo, REPORT_FILE)
+    salva_report(riepilogo, REPORT_FILE)
     return riepilogo
 
 

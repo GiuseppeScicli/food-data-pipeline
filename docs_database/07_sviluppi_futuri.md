@@ -13,8 +13,9 @@ Nello step 4 è stato implementato
 simulazione e verifiche automatiche. Il caricamento resta previsto nello
 step 7. Nello step 5 è stato implementato anche
 [l'importatore dei valori](10_importazione_valori.md), con supporto a risultati
-testuali, limiti, valori per porzione e deduplicazione. Il prossimo intervento
-è la revisione conclusiva dei controlli e dei report (step 6).
+testuali, limiti, valori per porzione e deduplicazione. Nello step 6 sono stati
+rafforzati [controlli e report](11_controlli_e_report.md). Il prossimo intervento
+è il caricamento applicativo nell'ordine corpi, poi valori (step 7).
 
 ## 1. Creazione dei corpi e importazione dei valori
 
@@ -69,9 +70,9 @@ Sono disponibili `database/seeds/import_corpi_crea.py`, per i sei corpi
 facoltativi, e `database/seeds/import_valori_crea.py`, per le sette tabelle dei
 valori. Il caricamento dovrà eseguire i due script in questo ordine.
 
-## 2. Sicurezza e verifica dell'importazione completa
+## 2. Controlli implementati e verifica conclusiva
 
-L'importatore finale dovrà offrire:
+Gli importatori offrono già le seguenti funzionalità, rafforzate nello step 6:
 
 ### Modalità `--dry-run`
 
@@ -96,7 +97,7 @@ crearli nuovamente.
 
 ### Report JSON finale
 
-Il report dovrà contenere almeno:
+I report contengono:
 
 - numero di alimenti sorgente;
 - numero di alimenti trovati nel database;

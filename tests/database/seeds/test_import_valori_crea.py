@@ -13,6 +13,7 @@ from app.core.database import Base
 from app.models.alimenti import Angrafica_alimenti, Corponutriente, Tecnica
 from database.seeds import import_valori_crea as modulo
 from database.seeds.import_anagrafica_crea import leggi_anagrafica
+from database.seeds import report_importazione
 
 
 def riga(codice="000001", tipo="corponutriente", descrizione="Proteine (g)", **campi):
@@ -166,6 +167,9 @@ def test_dry_run_non_scrive_e_prevede_gli_stessi_conteggi(scenario):
     simulazione = modulo.importa_valori(dry_run=True)
     assert simulazione["stato"] == "validato" and not simulazione["commit_eseguito"]
     assert simulazione["rollback_eseguito"] and not scritture
+    assert simulazione["esito_transazione"] == "sola_lettura"
+    assert simulazione["controlli"]["conteggi_sorgente"]["esito"] == "superato"
+    assert simulazione["controlli"]["persistenza"]["esito"] == "non_eseguito"
     assert sum(conteggi(scenario["sessioni"]).values()) == 0
     reale = modulo.importa_valori()
     assert simulazione["valori_da_creare"] == reale["valori_creati"]
@@ -211,8 +215,9 @@ def test_misurazioni_assenti_nella_nuova_sorgente_non_vengono_cancellate(scenari
     modulo.importa_valori()
     scenario["composizioni"]["000001"] = [r for r in scenario["composizioni"]["000001"]
                                               if r["tipo_nutriente"] != "corpograssi"]
-    modulo.importa_valori()
+    report = modulo.importa_valori()
     assert conteggi(scenario["sessioni"])["valore_grasso"] == 1
+    assert report["controlli"]["persistenza"]["tabelle"]["valore_grasso"]["fuori_sorgente"] == 1
 
 
 def test_tecniche_diverse_per_lo_stesso_elemento_restano_distinte(scenario):
@@ -364,6 +369,10 @@ def test_limite_non_positivo_viene_rifiutato(scenario, limite):
     with pytest.raises(ValueError, match="maggiore di zero"):
         modulo.importa_valori(limite=limite)
     assert not scenario["letture"]
+    report = json.loads(modulo.REPORT_FILE.read_text(encoding="utf-8"))
+    assert report["esito_transazione"] == "non_avviata"
+    assert report["duplicati_identici"] == report["conflitti"] == []
+    assert report["misurazioni_uniche"] == report["righe_sorgente"] == 0
 
 
 @pytest.mark.parametrize("dry_run", [False, True])
@@ -388,3 +397,83 @@ def test_composizioni_incomplete_vengono_segnalate(scenario, monkeypatch, proble
         modulo.importa_valori()
     assert sum(conteggi(scenario["sessioni"]).values()) == 0
     assert json.loads(modulo.REPORT_FILE.read_text(encoding="utf-8"))["errori"]
+
+
+def test_trigger_che_altera_un_valore_viene_rilevato_prima_del_commit(scenario):
+    with scenario["motore"].begin() as connessione:
+        connessione.exec_driver_sql("""
+            CREATE TRIGGER altera_valore AFTER INSERT ON valore_macronutriente
+            BEGIN
+                UPDATE valore_macronutriente SET valore = 999 WHERE id = NEW.id;
+            END
+        """)
+    with pytest.raises(ValueError, match="Valori persistiti diversi"):
+        modulo.importa_valori()
+    assert sum(conteggi(scenario["sessioni"]).values()) == 0
+    report = json.loads(modulo.REPORT_FILE.read_text(encoding="utf-8"))
+    assert report["fase"] == "verifica_persistenza" and report["esito_transazione"] == "rollback"
+    assert report["controlli"]["persistenza"]["esito"] == "fallito"
+
+
+def test_errore_report_dopo_commit_conserva_i_valori_e_dichiara_il_commit(scenario, monkeypatch):
+    modulo.REPORT_FILE.write_text('{"precedente": true}', encoding="utf-8")
+
+    def fallisci(*args):
+        raise PermissionError("Report occupato")
+
+    monkeypatch.setattr(report_importazione.os, "replace", fallisci)
+    with pytest.raises(report_importazione.ErroreScritturaReport) as catturato:
+        modulo.importa_valori()
+    assert sum(conteggi(scenario["sessioni"]).values()) == 9
+    assert catturato.value.riepilogo["esito_transazione"] == "commit"
+    assert catturato.value.riepilogo["controlli"]["persistenza"]["esito"] == "superato"
+    assert json.loads(modulo.REPORT_FILE.read_text(encoding="utf-8")) == {"precedente": True}
+
+
+def test_errore_sorgente_non_viene_nascosto_dal_report_non_scrivibile(scenario, monkeypatch):
+    scenario["composizioni"]["000001"][0]["valore_100g"] = "non valido"
+
+    def fallisci(*args):
+        raise PermissionError("Report occupato")
+
+    monkeypatch.setattr(report_importazione.os, "replace", fallisci)
+    with pytest.raises(ValueError, match="Validazione sorgente") as catturato:
+        modulo.importa_valori()
+    assert any("Esito transazione: non_avviata" in nota for nota in catturato.value.__notes__)
+    assert sum(conteggi(scenario["sessioni"]).values()) == 0
+
+
+def test_corponutriente_richiesto_anche_senza_righe_macro_nella_sorgente(scenario):
+    scenario["composizioni"]["000001"] = [r for r in scenario["composizioni"]["000001"]
+                                              if r["tipo_nutriente"] != "corponutriente"]
+    with scenario["sessioni"].begin() as sessione:
+        sessione.delete(sessione.get(Angrafica_alimenti, "000001").corponutriente)
+    with pytest.raises(ValueError, match="Riferimenti nel database"):
+        modulo.importa_valori()
+    report = json.loads(modulo.REPORT_FILE.read_text(encoding="utf-8"))
+    assert any("Corponutriente assente" in errore["messaggio"] for errore in report["errori"])
+    assert sum(conteggi(scenario["sessioni"]).values()) == 0
+
+
+def test_commit_fallito_annulla_anche_gli_aggiornamenti_gia_inviati(scenario):
+    modulo.importa_valori()
+    scenario["composizioni"]["000001"][0]["valore_100g"] = "14.7"
+
+    def interrompi(sessione):
+        raise RuntimeError("Commit non riuscito")
+
+    classe_sessione = scenario["sessioni"].class_
+    event.listen(classe_sessione, "before_commit", interrompi)
+    try:
+        with pytest.raises(RuntimeError, match="Commit non riuscito"):
+            modulo.importa_valori()
+    finally:
+        event.remove(classe_sessione, "before_commit", interrompi)
+    with scenario["sessioni"]() as sessione:
+        valori = sessione.scalars(select(modulo.Valore_macronutriente).join(Corponutriente).where(
+            Corponutriente.codice_alimento == "000001",
+        )).one()
+        assert valori.valore == 14.6
+    report = json.loads(modulo.REPORT_FILE.read_text(encoding="utf-8"))
+    assert report["fase"] == "commit" and report["esito_transazione"] == "rollback"
+    assert sum(report["valori_aggiornati"].values()) == 0

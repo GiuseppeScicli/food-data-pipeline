@@ -18,8 +18,9 @@ L'esecuzione richiede:
 
 Anche il dry-run verifica questi riferimenti e li segnala come errori se
 mancano. L'importatore dei valori non crea alimenti, elementi, tecniche o
-corpi. Il caricamento nel database applicativo resta previsto nello step 7,
-dopo la revisione dei controlli e dei report dello step 6.
+corpi. Il caricamento nel database applicativo resta previsto nello step 7.
+Nello step 6 sono stati rafforzati [controlli e report](11_controlli_e_report.md),
+con riconciliazione dei piani, verifica della persistenza e report atomici.
 
 ## Tabelle e conteggi attesi
 
@@ -129,7 +130,7 @@ classificate come scarti.
 
 ## Verifiche automatiche
 
-I 55 test in `tests/database/seeds/test_import_valori_crea.py` usano un database
+I 60 test in `tests/database/seeds/test_import_valori_crea.py` usano un database
 SQLite isolato e verificano conversione e persistenza delle sette classi,
 campi vuoti, risultati qualitativi, metadati, duplicati, aggiornamenti,
 idempotenza, dry-run senza scritture, riferimenti non validi e rollback dopo
@@ -140,8 +141,8 @@ metadati, composizioni incomplete, limite e CLI.
 python -m pytest tests/database/seeds/test_import_valori_crea.py -q
 ```
 
-Sono stati eseguiti anche i test dell'importatore dei corpi: 83 test superati
-complessivamente in `tests/database/seeds`.
+Sono stati eseguiti anche i test dei corpi e dei report: 100 test superati
+complessivamente in `tests/database/seeds` dopo lo step 6.
 
 ## Verifica completa sui dati reali
 
