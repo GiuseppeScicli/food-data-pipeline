@@ -11,6 +11,9 @@ from app.core.database import Base
 from database.checks import verifica_dataset_crea as modulo
 
 
+pytestmark = pytest.mark.integration
+
+
 def scrivi_csv(percorso, righe):
     with percorso.open("w", encoding="utf-8", newline="") as file:
         scrittore = csv.DictWriter(file, fieldnames=list(righe[0]))

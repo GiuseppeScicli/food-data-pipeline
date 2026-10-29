@@ -9,6 +9,9 @@ import pytest
 from database.seeds import report_importazione as modulo
 
 
+pytestmark = pytest.mark.unit
+
+
 def report(dry_run=False, commit=False, rollback=False, stato="errore"):
     return {
         **modulo.metadati_report("verifica", 10, dry_run),

@@ -182,3 +182,9 @@ cython_debug/
 
 # Generated pipeline data
 /data/
+
+# Telemetria locale dei test (vedi test-metrics/README.md)
+/test-metrics/history.jsonl
+/test-metrics/estimates.json
+/test-metrics/.history.lock
+/test-metrics/*.tmp

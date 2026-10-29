@@ -1,6 +1,11 @@
 """Test dell'interfaccia a riga di comando della pipeline CREA."""
 
+import pytest
+
 from data_extraction import main as modulo
+
+
+pytestmark = pytest.mark.unit
 
 
 def test_main_propaga_il_limite_alla_pipeline(

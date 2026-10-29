@@ -8,6 +8,9 @@ import requests
 from data_extraction.Crea_data.extraction_phases import import_html_alimenti as modulo
 
 
+pytestmark = pytest.mark.unit
+
+
 def test_carica_link_locali_rigidi_accetta_catalogo_valido(
     tmp_path, dati_caricamento_link_locali
 ):

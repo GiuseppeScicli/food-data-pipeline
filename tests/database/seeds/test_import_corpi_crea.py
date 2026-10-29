@@ -16,6 +16,9 @@ from database.seeds.import_anagrafica_crea import leggi_anagrafica
 from database.seeds import report_importazione
 
 
+pytestmark = pytest.mark.integration
+
+
 @pytest.fixture
 def scenario(monkeypatch, tmp_path):
     motore = create_engine("sqlite+pysqlite:///:memory:")

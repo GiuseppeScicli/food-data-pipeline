@@ -16,6 +16,9 @@ from database.seeds.import_anagrafica_crea import leggi_anagrafica
 from database.seeds import report_importazione
 
 
+pytestmark = pytest.mark.integration
+
+
 def riga(codice="000001", tipo="corponutriente", descrizione="Proteine (g)", **campi):
     return {
         "codice_alimento": codice, "tipo_nutriente": tipo, "descrizione": descrizione,

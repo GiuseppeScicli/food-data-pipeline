@@ -21,6 +21,9 @@ from data_extraction.Crea_data.extraction_phases.version_comparison import (
 )
 
 
+pytestmark = pytest.mark.unit
+
+
 def test_codice_da_link_gestisce_slash_finale(dati_link_versioni):
     assert _codice_da_link(dati_link_versioni["validi"][0]) == "000001"
     assert _codice_da_link(dati_link_versioni["validi"][1]) == "PC2"

@@ -16,6 +16,9 @@ from data_extraction.Crea_data.extraction_procedure.pipeline import (
 )
 
 
+pytestmark = pytest.mark.unit
+
+
 def test_carica_codici_link_restituisce_i_codici_nell_ordine_del_catalogo(
     monkeypatch,
     cataloghi_pipeline,

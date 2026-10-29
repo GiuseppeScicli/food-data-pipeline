@@ -19,6 +19,9 @@ from data_extraction.Crea_data.extraction_phases.import_composizione_alimenti im
 )
 
 
+pytestmark = pytest.mark.unit
+
+
 def test_estrai_metadati_porzione_normalizza_quantita_decimale(
     dati_metadati_porzione,
 ):

@@ -1,11 +1,16 @@
 """Test della fase di estrazione delle anagrafiche CREA."""
 
+import pytest
+
 from bs4 import BeautifulSoup
 
 from data_extraction.Crea_data.extraction_phases.import_anagrafica_alimenti import (
     _estrai_codici_langual,
     importazione_alimenti,
 )
+
+
+pytestmark = pytest.mark.unit
 
 
 FUNZIONI_DA_TESTARE = (
