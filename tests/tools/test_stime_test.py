@@ -72,6 +72,18 @@ def test_ambienti_e_selezioni_diverse_non_vengono_mescolati():
     assert gruppi == {("ci", "tests"): 50.0, ("local", "tests"): 1.0, ("local", "tests/app"): 7.0}
 
 
+def test_sessioni_con_copertura_sono_stimate_separatamente():
+    con_copertura = record(9.0)
+    con_copertura["invocation"]["selection"]["coverage"] = True
+
+    stime = modulo.genera_stime([record(1.0), con_copertura])
+
+    assert {s["selection"]: s["wall_clock_seconds"]["p50"] for s in stime["suites"]} == {
+        "tests": 1.0,
+        "tests --cov": 9.0,
+    }
+
+
 def test_test_saltati_o_in_errore_non_entrano_nelle_durate():
     stime = modulo.genera_stime([record(2.0, test=[
         misura("t.py::a", 0.5),

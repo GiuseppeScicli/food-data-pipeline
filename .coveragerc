@@ -1,0 +1,17 @@
+# Configurazione di coverage.py, usata da `python -m pytest tests --cov`.
+[run]
+branch = True
+source =
+    app
+    data_extraction
+    database
+    tools
+
+[report]
+show_missing = True
+skip_empty = True
+exclude_also =
+    if __name__ == .__main__.:
+
+[html]
+directory = htmlcov

@@ -147,6 +147,8 @@ class Telemetria:
             "last_failed": bool(getattr(opzioni, "lf", False)),
             "failed_first": bool(getattr(opzioni, "failedfirst", False)),
             "maxfail": getattr(opzioni, "maxfail", 0) or 0,
+            # La misura della copertura rallenta i test: va stimata separatamente.
+            "coverage": bool(getattr(opzioni, "cov_source", None)) and not getattr(opzioni, "no_cov", False),
         }
 
     @pytest.hookimpl

@@ -57,6 +57,8 @@ def chiave_selezione(record):
         parti.append("--ff")
     if selezione.get("maxfail"):
         parti.append(f"--maxfail={selezione['maxfail']}")
+    if selezione.get("coverage"):
+        parti.append("--cov")
     return " ".join(parti)
 
 

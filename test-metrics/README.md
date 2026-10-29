@@ -45,7 +45,7 @@ Tutte le durate sono in **secondi**, i timestamp sono UTC in formato ISO 8601.
 | `git.commit`, `git.dirty` | Commit corrente e presenza di modifiche non committate ai file tracciati. |
 | `environment` | `python`, `pytest`, `platform`, `context` (`local`/`ci`), `db_profile`. |
 | `invocation.args` | Argomenti pytest, con eventuali credenziali negli URL rimosse. |
-| `invocation.selection` | Selezione normalizzata: percorsi relativi, `-m`, `-k`, `--lf`, `--ff`, `--maxfail`. |
+| `invocation.selection` | Selezione normalizzata: percorsi relativi, `-m`, `-k`, `--lf`, `--ff`, `--maxfail` e `coverage` (sessione con `--cov`, stimata a parte perché più lenta). |
 | `categories` | Marker funzionali dei test eseguiti. |
 | `wall_clock_seconds` | Durata reale della sessione: raccolta, setup, esecuzione e teardown. |
 | `session_status`, `exit_code` | `passed`, `failed`, `interrupted`, `collection_error`, `internal_error`, `usage_error`, `no_tests_collected`. |

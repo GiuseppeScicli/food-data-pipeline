@@ -1,4 +1,22 @@
-# Documentazione
+# food-data-pipeline
+
+Pipeline in Python che estrae, valida e salva in un database i dati nutrizionali
+degli alimenti, con un'applicazione leggera per gestirli.
+
+## Ambiente
+
+Il progetto usa l'ambiente conda `food_data_pipeline_project`:
+
+```bash
+conda activate food_data_pipeline_project
+python -m pip install -r requirements-dev.txt
+python -m pytest tests -q
+```
+
+`requirements.txt` contiene le dipendenze del progetto; `requirements-dev.txt` aggiunge
+gli strumenti di test (pytest, pytest-cov).
+
+## Documentazione
 
 - [Estrazione dei dati CREA](data_extraction/README.md)
 - [Database alimentare](database/README.md)

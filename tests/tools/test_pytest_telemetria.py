@@ -135,6 +135,20 @@ def test_dopo():
     assert "test_dopo" not in esiti
 
 
+def test_sessione_con_copertura_viene_distinta(pytester, metriche, monkeypatch):
+    pytest.importorskip("pytest_cov")
+    monkeypatch.setenv("PYTHONPATH", str(modulo.RADICE))
+    pytester.makepyfile(test_semplice="def test_ok():\n    pass\n")
+
+    # In un sottoprocesso, per non interferire con un'eventuale misura di copertura esterna.
+    pytester.runpytest_subprocess("-p", "tools.pytest_telemetria", "--cov=.", "--cov-report=")
+    pytester.runpytest_subprocess("-p", "tools.pytest_telemetria", "-p", "no:cov")
+
+    con_copertura, senza_copertura = leggi_storico(metriche)
+    assert con_copertura["invocation"]["selection"]["coverage"] is True
+    assert senza_copertura["invocation"]["selection"]["coverage"] is False
+
+
 def test_errore_di_raccolta_viene_registrato(pytester, metriche):
     pytester.makepyfile(test_rotto="import modulo_inesistente_xyz\n")
 
