@@ -20,4 +20,5 @@ gli strumenti di test (pytest, pytest-cov).
 
 - [Estrazione dei dati CREA](data_extraction/README.md)
 - [Database alimentare](database/README.md)
+- [Playbackground: prototipi del motore logico](playbackground/README.md)
 - [Telemetria dei test](../test-metrics/README.md)
