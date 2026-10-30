@@ -51,12 +51,36 @@ def composizione_fabbisogno_kcal_daily(obiettivo, peso_kg, target_energetico) ->
 
 
 
+frazione_kcal_pasti = {"colazione": 0.25,
+                    "pranzo" : 0.40,
+                    "cena" : 0.35
+                    }
+
+
+def calcolo_quote_kcal_pasti(target_energetico):
+
+    colazione = target_energetico*frazione_kcal_pasti["colazione"]
+    pranzo = target_energetico*frazione_kcal_pasti["pranzo"]
+    cena = target_energetico*frazione_kcal_pasti["cena"]
+
+    totale = int(colazione + pranzo + cena )
+    
+    quote_kcal_pasti = {"colazione" : int(colazione),
+                        "pranzo" : int(pranzo),
+                        "cena" : int(cena)
+                        }
+
+    if totale == target_energetico:
+        return quote_kcal_pasti
+    else:
+        raise ValueError(f"target energetico {target_energetico} deve coincidere con {totale}")
+
 ####################
 
 
 #prova: eseguita solo lanciando il file direttamente, non quando viene importato
 if __name__ == "__main__":
-    from fabbisogno_daily import calcolo_target_energetico_daily
+    from target_energetico_daily import calcolo_target_energetico_daily
     #utente di prova
     utente_metabolimoBasale_prova = {"sesso": "maschio",
                                 "eta": 26,
@@ -76,9 +100,11 @@ if __name__ == "__main__":
 
     target_energetico_daily_calcolato = calcolo_target_energetico_daily(sesso_prova, eta_prova, peso_kg_prova, altezza_cm_prova, sforzo_fisico_weekly_prova, obiettivo_prova)
     composizione_fabbisogno_kcal_daily_calcolato = composizione_fabbisogno_kcal_daily(obiettivo_prova, peso_kg_prova, target_energetico_daily_calcolato)
+    quote_kcal_pasti_calcolato = calcolo_quote_kcal_pasti(target_energetico_daily_calcolato)
     print(target_energetico_daily_calcolato)
     print("##########################################################################################################")
     print(calcolo_fabbisogno_proteico_gr_daily(obiettivo_prova, peso_kg_prova ))
     print("##########################################################################################################")
-    print(calcolo_fabbisogno_proteico_gr_daily(obiettivo_prova, peso_kg_prova ))
     print(composizione_fabbisogno_kcal_daily_calcolato)
+    print("##########################################################################################################")
+    print(quote_kcal_pasti_calcolato)
