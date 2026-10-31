@@ -75,6 +75,61 @@ def calcolo_quote_kcal_pasti(target_energetico):
     else:
         raise ValueError(f"target energetico {target_energetico} deve coincidere con {totale}")
 
+
+colazione_fattore_apporto = {
+    "apporto proteico": 0.20,
+    "apporto lipidico": 0.20,
+    "apporto glucidico": 0.20
+}
+
+pranzo_fattore_apporto = {
+    "apporto proteico": 0.40,
+    "apporto lipidico": 0.40,
+    "apporto glucidico": 0.40
+}
+
+
+cena_fattore_apporto = {
+    "apporto proteico": 0.40,
+    "apporto lipidico": 0.40,
+    "apporto glucidico": 0.40
+}
+
+
+
+def ripartizione_macro_pasti(apporto_macro):
+
+    apporto_proteico = apporto_macro["apporto proteico"][1]
+    apporto_lipidico = apporto_macro["apporto lipidico"][1]
+    apporto_glucidico = apporto_macro["apporto glucidico"][1]
+
+    apporto_proteico_colazione = int(apporto_proteico*colazione_fattore_apporto["apporto proteico"])
+    apporto_lipidico_colazione = int(apporto_lipidico*colazione_fattore_apporto["apporto lipidico"])
+    apporto_glucidico_colazione = int(apporto_glucidico*colazione_fattore_apporto["apporto glucidico"])
+
+    apporto_proteico_pranzo = int(apporto_proteico*pranzo_fattore_apporto["apporto proteico"])
+    apporto_lipidico_pranzo = int(apporto_lipidico*pranzo_fattore_apporto["apporto lipidico"])
+    apporto_glucidico_pranzo  = int(apporto_glucidico*pranzo_fattore_apporto["apporto glucidico"])
+
+    apporto_proteico_cena = int(apporto_proteico*cena_fattore_apporto["apporto proteico"])
+    apporto_lipidico_cena = int(apporto_lipidico*cena_fattore_apporto["apporto lipidico"])
+    apporto_glucidico_cena  = int(apporto_glucidico*cena_fattore_apporto["apporto glucidico"])
+
+    ripartizione_macro_pasti = {"colazione": [("apporto proteico", apporto_proteico_colazione),
+                                              ("apporto lipidico", apporto_lipidico_colazione),
+                                              ("apporto glucidico", apporto_glucidico_colazione)],
+                                "pranzo": [("apporto proteico", apporto_proteico_pranzo),
+                                              ("apporto lipidico", apporto_lipidico_pranzo),
+                                              ("apporto glucidico", apporto_glucidico_pranzo)],
+                                "cena": [("apporto proteico", apporto_proteico_cena),
+                                              ("apporto lipidico", apporto_lipidico_cena),
+                                              ("apporto glucidico", apporto_glucidico_cena)]}
+
+    return ripartizione_macro_pasti
+
+
+
+
 ####################
 
 
@@ -101,6 +156,7 @@ if __name__ == "__main__":
     target_energetico_daily_calcolato = calcolo_target_energetico_daily(sesso_prova, eta_prova, peso_kg_prova, altezza_cm_prova, sforzo_fisico_weekly_prova, obiettivo_prova)
     composizione_fabbisogno_kcal_daily_calcolato = composizione_fabbisogno_kcal_daily(obiettivo_prova, peso_kg_prova, target_energetico_daily_calcolato)
     quote_kcal_pasti_calcolato = calcolo_quote_kcal_pasti(target_energetico_daily_calcolato)
+    apporto_pasti_macro_calcolato = ripartizione_macro_pasti(composizione_fabbisogno_kcal_daily_calcolato)
     print(target_energetico_daily_calcolato)
     print("##########################################################################################################")
     print(calcolo_fabbisogno_proteico_gr_daily(obiettivo_prova, peso_kg_prova ))
@@ -108,3 +164,5 @@ if __name__ == "__main__":
     print(composizione_fabbisogno_kcal_daily_calcolato)
     print("##########################################################################################################")
     print(quote_kcal_pasti_calcolato)
+    print("##########################################################################################################")
+    print(apporto_pasti_macro_calcolato)
