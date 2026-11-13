@@ -39,7 +39,7 @@ def composizione_fabbisogno_kcal_daily(obiettivo, peso_kg, target_energetico) ->
     calcolo_fabbisogno_lipidico_gr = int(calcolo_fabbisogno_lipidico_kcal/kcal_macro_gr["lipidi"])
     
     calcolo_fabbisogno_carbo_kcal = int(target_energetico - calcolo_fabbisogno_proteico_kcal - calcolo_fabbisogno_lipidico_kcal)
-    calcolo_fabbisogno_carbo_gr = int(calcolo_fabbisogno_lipidico_gr/kcal_macro_gr["carbo"])
+    calcolo_fabbisogno_carbo_gr = int(calcolo_fabbisogno_carbo_kcal/kcal_macro_gr["carbo"])
 
     target_energetico_somma = calcolo_fabbisogno_proteico_kcal + calcolo_fabbisogno_lipidico_kcal + calcolo_fabbisogno_carbo_kcal
 
@@ -115,6 +115,10 @@ def ripartizione_macro_pasti(apporto_macro):
     apporto_lipidico_cena = int(apporto_lipidico*cena_fattore_apporto["apporto lipidico"])
     apporto_glucidico_cena  = int(apporto_glucidico*cena_fattore_apporto["apporto glucidico"])
 
+    apporto_proteico_giornaliero = apporto_proteico_colazione + apporto_proteico_pranzo + apporto_proteico_cena
+    apporto_lipidico_giornaliero = apporto_lipidico_colazione + apporto_lipidico_pranzo + apporto_lipidico_cena 
+    apporto_glucidico_giornaliero = apporto_glucidico_colazione + apporto_glucidico_pranzo + apporto_glucidico_cena 
+
     ripartizione_macro_pasti = {"colazione": [("apporto proteico", apporto_proteico_colazione),
                                               ("apporto lipidico", apporto_lipidico_colazione),
                                               ("apporto glucidico", apporto_glucidico_colazione)],
@@ -123,7 +127,11 @@ def ripartizione_macro_pasti(apporto_macro):
                                               ("apporto glucidico", apporto_glucidico_pranzo)],
                                 "cena": [("apporto proteico", apporto_proteico_cena),
                                               ("apporto lipidico", apporto_lipidico_cena),
-                                              ("apporto glucidico", apporto_glucidico_cena)]}
+                                              ("apporto glucidico", apporto_glucidico_cena)],
+                                "apporto_proteico_giornaliero": apporto_proteico_giornaliero,
+                                "apporto_lipidico_giornaliero": apporto_lipidico_giornaliero,
+                                "apporto_glucidico_giornaliero": apporto_glucidico_giornaliero
+                                }
 
     return ripartizione_macro_pasti
 
