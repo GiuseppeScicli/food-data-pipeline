@@ -81,6 +81,10 @@ def test_produce_tutti_gli_output(tmp_path):
     assert componenti["percentuale_varianza_spiegata"].sum() == pytest.approx(100.0)
     for percorso in percorsi["grafici"].values():
         assert percorso.stat().st_size > 0
+    assert riepilogo["biplot_3d"]["creato"] is True
+    assert riepilogo["biplot_3d"]["fattore_scala_frecce"] > 0
+    html = percorsi["grafici"]["biplot_3d"].read_text(encoding="utf-8")
+    assert "scatter3d" in html and "Alimento 0" in html
 
     salvato = json.loads(percorsi["json_riepilogo"].read_text(encoding="utf-8"))
     assert salvato["stato"] == "completato"
@@ -104,6 +108,20 @@ def test_categoria_senza_fibra_osservata_registra_stato_fallito(tmp_path):
     assert salvato["stato"] == "fallito"
     assert "MedianaNonCalcolabileError" in salvato["motivo"]
     assert not percorsi["csv_punteggi"].exists()
+
+
+def test_con_due_variabili_il_biplot_3d_e_saltato(tmp_path):
+    dati = _dati()
+    dati.valori = dati.valori[
+        ["codice_alimento", "nome_alimento", "categoria", "Lipidi (g)", "Carboidrati disponibili (g)"]
+    ]
+    dati.da_imputare = []
+    riepilogo = modulo.esegui_analisi_pca(dati, tmp_path)
+    percorsi = modulo.percorsi_output(tmp_path)
+    assert riepilogo["stato"] == "completato"
+    assert riepilogo["biplot_3d"] == {"creato": False, "motivo": "meno di tre componenti principali"}
+    assert not percorsi["grafici"]["biplot_3d"].exists()
+    assert percorsi["grafici"]["biplot"].is_file()
 
 
 def test_riga_di_comando_usa_la_cartella_indicata(tmp_path, monkeypatch, capsys):

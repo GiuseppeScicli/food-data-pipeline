@@ -82,6 +82,36 @@ rappresentato nel piano, vicina a 0 se varia soprattutto lungo le altre
 componenti. Gli alimenti nella direzione di una freccia ne contengono più della
 media.
 
+## Biplot 3D PC1–PC2–PC3
+
+PC3 rappresenta quasi solo le proteine e porta la varianza spiegata dall'89 %
+al 98 %; nel piano PC1–PC2 le proteine sono quasi invisibili. Il biplot 3D
+aggiunge questa terza direzione. È un file HTML interattivo, creato con
+Plotly (`plotly.graph_objects`), che contiene la libreria e funziona senza
+connessione.
+
+- **Punti**: punteggi su PC1, PC2 e PC3, con gli stessi colori per categoria
+  del biplot 2D. Gli alimenti con fibra imputata hanno il **simbolo a rombo**
+  invece del cerchio (nei grafici 3D di Plotly il bordo dei punti non è
+  affidabile).
+- **Passaggio del mouse**: nome, categoria, i cinque valori usati in g (la fibra
+  imputata è indicata) e i punteggi PC1–PC3. Non ci sono etichette fisse: in 3D
+  si sovrapporrebbero a ogni rotazione.
+- **Frecce**: linea più cono sulla punta, loadings su PC1–PC3 × un fattore
+  unico, con la stessa regola dell'80 % calcolata nello spazio a tre
+  dimensioni (`fattore_scala_frecce` del `biplot_3d` in `riepilogo.json`). Le
+  frecce con lunghezza inferiore al 20 % della più lunga (alcool e fibra) non
+  hanno il nome sul grafico, che altrimenti si sovrapporrebbe vicino
+  all'origine: sono elencate nella nota sotto il grafico. Il passaggio del
+  mouse sul nome di una freccia mostra i tre loadings.
+- **Assi**: stessa scala sui tre assi (`aspectmode="data"`), così le distanze
+  sono in grammi; l'asse PC3 appare più corto perché la sua varianza è minore.
+- **Legenda**: un clic nasconde una categoria, un doppio clic la isola; la voce
+  "Loadings" nasconde tutte le frecce.
+
+Il biplot 3D è creato solo se la PCA ha almeno tre componenti; altrimenti
+`riepilogo.json` riporta `biplot_3d.creato = false` con il motivo.
+
 ---
 
 [Indice della PCA](README.md)

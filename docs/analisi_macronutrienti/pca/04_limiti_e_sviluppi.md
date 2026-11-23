@@ -19,12 +19,13 @@
 - **PCA lineare e sensibile agli estremi.** Le componenti massimizzano la
   varianza, quindi alimenti molto estremi (oli, zucchero) pesano molto.
 - **Etichette parziali.** Il biplot nomina solo pochi punti estremi; per gli
-  altri si usa `punteggi.csv`.
+  altri si usa `punteggi.csv` o il passaggio del mouse nel biplot 3D.
+- **Biplot 3D solo interattivo.** Non esiste un'immagine statica del grafico
+  3D; il file HTML pesa circa 5 MB perché contiene la libreria Plotly.
 
 ## Possibili estensioni
 
-- Biplot di altre coppie di componenti (PC1–PC3 per le proteine) o
-  rappresentazione delle prime tre componenti in 3D, rimandati per ora.
+- Biplot statico di PC1–PC3, se serve un'immagine per un documento.
 - Imputazione più fine della fibra (per sottocategoria o con alimenti simili),
   o un confronto di sensibilità con l'esclusione dei 24 alimenti.
 - PCA sulle proporzioni (profilo) o sulla ripartizione dell'energia, per
@@ -36,7 +37,8 @@
 
 | Versione | Variabili | Alimenti | Imputazione | Note |
 |---|---|---:|---|---|
-| 1 (attuale) | Proteine, Lipidi, Carboidrati disponibili, Alcool, Fibra totale | 779 non cotti, bevande alcoliche comprese | Fibra: mediana della categoria (24 valori) | Prima versione. Grafici: biplot PC1–PC2 e varianza spiegata. |
+| 1 | Proteine, Lipidi, Carboidrati disponibili, Alcool, Fibra totale | 779 non cotti, bevande alcoliche comprese | Fibra: mediana della categoria (24 valori) | Prima versione. Grafici: biplot PC1–PC2 e varianza spiegata. |
+| 2 (attuale) | Come la versione 1 | Come la versione 1 | Come la versione 1 | Aggiunto il biplot 3D interattivo PC1–PC2–PC3 (Plotly). Risultati numerici invariati. |
 
 ---
 

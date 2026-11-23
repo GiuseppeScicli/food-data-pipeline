@@ -11,7 +11,8 @@ Produce nella cartella di output (default ``data/analysis/macronutrienti/pca``):
 - ``componenti.csv``: per componente varianza spiegata e loadings;
 - ``errori.json``: alimenti esclusi con il motivo, per nutriente;
 - ``riepilogo.json``: parametri, conteggi, imputazioni, risultati, stato finale;
-- ``grafici/biplot_pc1_pc2.png`` e ``grafici/varianza_spiegata.png``.
+- ``grafici/biplot_pc1_pc2.png`` e ``grafici/varianza_spiegata.png``;
+- ``grafici/biplot_3d_pc1_pc2_pc3.html``: biplot 3D interattivo (con almeno tre componenti).
 
 Le scelte statistiche sono descritte in docs/analisi_macronutrienti/pca/.
 """
@@ -45,6 +46,7 @@ from analisi.macro.pca.caricamento import (
     carica_dati_pca,
 )
 from analisi.macro.pca.grafici import biplot, grafico_varianza_spiegata
+from analisi.macro.pca.grafici_interattivi import biplot_3d
 
 
 RADICE_PROGETTO = Path(__file__).resolve().parents[3]
@@ -62,6 +64,7 @@ def percorsi_output(cartella) -> dict[str, Path]:
         "grafici": {
             "biplot": cartella / "grafici" / "biplot_pc1_pc2.png",
             "varianza": cartella / "grafici" / "varianza_spiegata.png",
+            "biplot_3d": cartella / "grafici" / "biplot_3d_pc1_pc2_pc3.html",
         },
     }
 
@@ -259,6 +262,30 @@ def esegui_analisi_pca(dati: DatiPCA, cartella_output) -> dict:
             for etichettato, alimenti in zip(etichettati, riepilogo["biplot"]["gruppi_etichettati"])
         ]
         grafico_varianza_spiegata(risultato.rapporto_varianza_spiegata, percorsi["grafici"]["varianza"])
+
+        if risultato.punteggi.shape[1] >= 3:
+            fattore_3d = fattore_scala_frecce(risultato.punteggi, risultato.componenti, assi=(0, 1, 2))
+            biplot_3d(
+                risultato.punteggi, risultato.componenti, risultato.rapporto_varianza_spiegata,
+                nutrienti, valori["categoria"].tolist(), valori["nome_alimento"].tolist(),
+                valori[nutrienti].to_numpy(dtype=float), imputati, percorsi["grafici"]["biplot_3d"],
+                fattore_frecce=fattore_3d, titolo="PCA dei macronutrienti: biplot 3D PC1–PC2–PC3",
+            )
+            riepilogo["biplot_3d"] = {
+                "creato": True,
+                "componenti": ["PC1", "PC2", "PC3"],
+                "fattore_scala_frecce": fattore_3d,
+                "regola_fattore": (
+                    f"la freccia più lunga è il {QUOTA_FRECCE:.0%} della distanza dall'origine "
+                    "dell'alimento più lontano, nello spazio PC1–PC2–PC3"
+                ),
+                "percorso": str(percorsi["grafici"]["biplot_3d"]),
+            }
+        else:
+            riepilogo["biplot_3d"] = {
+                "creato": False,
+                "motivo": "meno di tre componenti principali",
+            }
     except Exception as errore:
         chiudi("fallito", f"{type(errore).__name__}: {errore}")
         raise

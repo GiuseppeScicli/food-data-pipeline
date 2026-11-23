@@ -64,6 +64,23 @@ sia grassi. Gli alimenti più estremi su PC3, quindi poco visibili nel piano,
 sono quelli molto proteici, come l'isolato proteico di soia, lo stoccafisso e
 l'uovo in polvere.
 
+## Lettura del biplot 3D
+
+La terza dimensione separa gli alimenti per contenuto proteico, a parità di
+carboidrati e lipidi:
+
+- **verso l'alto** (proteine): isolato proteico di soia (PC3 ≈ 75), stoccafisso
+  secco (≈ 68), uovo in polvere (≈ 38), ciccioli e bottarga (≈ 30). Nel piano
+  PC1–PC2 sono vicini al vertice o al braccio dei grassi, qui si staccano;
+- per categoria, i punteggi medi su PC3 più alti sono di carni conservate
+  (≈ 10), legumi (≈ 9), carni fresche (≈ 8), formaggi (≈ 8) e pesce (≈ 7);
+- **verso il basso**: oli e grassi (≈ −15), bevande alcoliche (≈ −12), frutta
+  e verdura (≈ −9), cioè alimenti con poche proteine.
+
+Il braccio sinistro della V del biplot 2D (carni conservate, formaggi, uova) si
+solleva quindi lungo PC3: questi alimenti sono ricchi sia di grassi sia di
+proteine. Il fattore delle frecce in 3D è 72,4 (71,9 nel piano).
+
 ## Imputazioni
 
 | Categoria | Mediana della fibra (g) | Valori osservati | Valori imputati |
