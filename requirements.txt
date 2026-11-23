@@ -7,3 +7,6 @@ pytest
 requests
 SQLAlchemy
 openpyxl
+numpy
+scipy
+matplotlib
