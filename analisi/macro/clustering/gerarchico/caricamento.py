@@ -1,6 +1,6 @@
 """Lettura in sola lettura dei macronutrienti degli alimenti dal database.
 
-Regole applicate (motivate in docs/analisi_macronutrienti/README.md):
+Regole applicate (motivate in docs/analisi_macronutrienti/clustering_gerarchico/01_obiettivo_e_dati.md):
 - si usano solo gli alimenti non cotti (``cottura_alimento.stato_cottura = false``);
   se un alimento non ha la riga di cottura l'esecuzione si blocca;
 - si escludono gli alimenti delle categorie in ``CATEGORIE_ESCLUSE``; se una

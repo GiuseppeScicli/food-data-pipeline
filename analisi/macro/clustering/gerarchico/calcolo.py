@@ -1,6 +1,6 @@
 """Calcoli del clustering gerarchico: fusioni, varianze e bilanciamento delle partizioni.
 
-Le formule sono documentate in docs/analisi_macronutrienti/README.md. Con n
+Le formule sono documentate in docs/analisi_macronutrienti/clustering_gerarchico/03_indicatori.md. Con n
 osservazioni, per una partizione in cluster C_1..C_K:
 
 - varianza intracluster  W = (1/n) · Σ_k Σ_{i∈C_k} ||x_i − c_k||²

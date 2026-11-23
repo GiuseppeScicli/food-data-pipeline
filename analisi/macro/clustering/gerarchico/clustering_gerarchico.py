@@ -14,7 +14,7 @@ Produce nella cartella di output (default
 - ``grafici/indicatori_{distanze,varianza,bilanciamento}.png``;
 - ``dendrogrammi/dendrogramma_{K}_cluster.png`` per K = 2..65.
 
-Le scelte statistiche sono descritte in docs/analisi_macronutrienti/README.md.
+Le scelte statistiche sono descritte in docs/analisi_macronutrienti/clustering_gerarchico/.
 """
 
 from __future__ import annotations
