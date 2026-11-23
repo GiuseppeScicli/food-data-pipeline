@@ -53,17 +53,28 @@ GRUPPI_INDICATORI = {
 
 
 
-def grafici_indicatori(fusioni: pd.DataFrame, percorsi: dict[str, Path]) -> dict[str, Path]:
-    """Salva i tre grafici (distanze, varianza, bilanciamento) per K da 1 a 65.
+def grafici_indicatori(
+    fusioni: pd.DataFrame, percorsi: dict[str, Path], *,
+    gruppi=GRUPPI_INDICATORI, k_massimo=K_MASSIMO,
+) -> dict[str, Path]:
+    """Salva un grafico per gruppo di indicatori, con K da 1 a ``k_massimo``.
 
-    ``percorsi`` associa a ogni gruppo di GRUPPI_INDICATORI il file di destinazione.
+    Con i valori predefiniti produce i tre grafici del clustering gerarchico
+    (distanze, varianza, bilanciamento) per K da 1 a 65. ``gruppi`` ha la forma
+    di GRUPPI_INDICATORI e permette di riusare lo stesso stile con un
+    sottoinsieme di gruppi (per esempio nel k-means). ``percorsi`` associa a
+    ogni gruppo il file di destinazione.
     """
-    if set(percorsi) != set(GRUPPI_INDICATORI):
-        raise ValueError("Servono i percorsi di: " + ", ".join(GRUPPI_INDICATORI))
+    if not gruppi:
+        raise ValueError("Serve almeno un gruppo di indicatori.")
+    if isinstance(k_massimo, bool) or not isinstance(k_massimo, int) or k_massimo < 1:
+        raise ValueError("k_massimo deve essere un intero positivo.")
+    if set(percorsi) != set(gruppi):
+        raise ValueError("Servono i percorsi di: " + ", ".join(gruppi))
     if fusioni.empty:
         raise ValueError("Il DataFrame delle fusioni è vuoto.")
     colonne = ["numero_cluster"] + [
-        nome for _, variabili in GRUPPI_INDICATORI.values() for nome, _ in variabili
+        nome for _, variabili in gruppi.values() for nome, _ in variabili
     ]
     mancanti = [c for c in colonne if c not in fusioni.columns]
     if mancanti:
@@ -72,10 +83,10 @@ def grafici_indicatori(fusioni: pd.DataFrame, percorsi: dict[str, Path]) -> dict
     if not np.isfinite(dati.to_numpy(dtype=float)).all():
         raise ValueError("Gli indicatori dei grafici devono essere numerici e finiti.")
     dati = dati.sort_values("numero_cluster")
-    dati = dati.loc[dati["numero_cluster"] <= K_MASSIMO]
+    dati = dati.loc[dati["numero_cluster"] <= k_massimo]
 
     salvati = {}
-    for nome, (titolo, variabili) in GRUPPI_INDICATORI.items():
+    for nome, (titolo, variabili) in gruppi.items():
         colonne_figura = 2 if len(variabili) == 4 else 1
         righe_figura = len(variabili) // colonne_figura
         figura, assi = plt.subplots(
@@ -101,8 +112,8 @@ def grafici_indicatori(fusioni: pd.DataFrame, percorsi: dict[str, Path]) -> dict
                     "Percentuale (%)" if colonna.startswith("variazione_percentuale") else "Valore",
                     fontsize=11,
                 )
-                asse.set_xlim(1, K_MASSIMO)
-                asse.set_xticks(range(1, K_MASSIMO + 1))
+                asse.set_xlim(1, k_massimo)
+                asse.set_xticks(range(1, k_massimo + 1))
                 asse.tick_params(axis="x", labelrotation=45, labelsize=8)
                 asse.tick_params(axis="y", labelsize=9)
                 asse.grid(True, linestyle="--", linewidth=0.7, alpha=0.4)

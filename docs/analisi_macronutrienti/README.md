@@ -11,3 +11,4 @@ macronutrienti, con i dati letti dal database in sola lettura. Il codice è in
 |---|---|---|
 | Clustering gerarchico su proteine, lipidi e carboidrati disponibili | Eseguito (versione 2) | [clustering_gerarchico/](clustering_gerarchico/README.md) |
 | PCA su proteine, lipidi, carboidrati disponibili, alcool e fibra totale | Eseguita (versione 2) | [pca/](pca/README.md) |
+| Clustering k-means su proteine, lipidi e carboidrati disponibili (K = 2..16) | Eseguito (versione 1) | [kmeans/](kmeans/README.md) |

@@ -1,0 +1,45 @@
+# Excel delle partizioni
+
+File: `data/analysis/macronutrienti/clustering_kmeans/partizioni/composizione_cluster_K2_K16.xlsx`.
+
+Ha la stessa struttura dell'Excel del gerarchico
+(`clustering_gerarchico/complete/fusioni_clustering/composizione_cluster_K2_K16.xlsx`,
+vedi [Excel delle divisioni](../clustering_gerarchico/07_excel_divisioni.md)) per
+il confronto diretto. È di sola visualizzazione, generato dal codice e
+sovrascritto a ogni esecuzione.
+
+## Fogli
+
+- **Riepilogo** (al posto di "Storia"): una riga per K con `K`, `W prima`
+  (K − 1 cluster), `W dopo` (K cluster), `Riduzione di W` e `R²`. Le colonne
+  del gerarchico legate alle divisioni (cluster diviso, distanza) non hanno
+  equivalente nel k-means.
+- **K=2 … K=16**: come nel gerarchico.
+  - righe 1–3: titolo, numero di alimenti che cambiano cluster rispetto a K − 1,
+    variazione di W e R²;
+  - colonne A–F: elenco degli alimenti ordinato per cluster (numero colorato),
+    codice, nome e i tre macronutrienti;
+  - a destra: riepilogo per cluster con numerosità, medie dei nutrienti e
+    "Origine": `invariato` se il cluster coincide con quello di K − 1 con lo
+    stesso numero, altrimenti il cluster di K − 1 da cui proviene in prevalenza
+    (alimenti in comune su numerosità); il cluster K è indicato come `nuovo`.
+
+## Controlli prima della scrittura
+
+Il comando ricalcola le partizioni con gli stessi parametri dello script
+principale e non scrive nulla se una verifica fallisce:
+
+1. a ogni K ci sono K cluster non vuoti e ogni alimento compare una sola volta;
+2. la numerazione rispetta la regola: l'abbinamento "cluster j di K ↔ cluster j
+   di K − 1" ha la massima sovrapposizione possibile;
+3. le composizioni coincidono con `partizioni_kmeans.csv`; se il CSV manca il
+   file viene scritto e la mancanza segnalata.
+
+```bash
+python -m analisi.macro.clustering.kmeans.excel_cluster
+python -m analisi.macro.clustering.kmeans.excel_cluster --k-min 2 --k-max 16 --cartella <cartella>
+```
+
+---
+
+[Indice del k-means](README.md)

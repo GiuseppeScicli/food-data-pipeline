@@ -21,7 +21,7 @@ file della stessa cartella.
 |---|---|
 | `caricamento.py` | Query in sola lettura, esclusione dei cotti e delle categorie in `CATEGORIE_ESCLUSE`, tracce, esclusioni con motivo. Restituisce `DatiMacronutrienti`. |
 | `calcolo.py` | Linkage, varianze W/B/T e controllo di coerenza, numerosità, ricostruzione delle fusioni, numerazione dei cluster, storia delle divisioni (lettura dall'alto), nomi. |
-| `grafici.py` | Grafici degli indicatori e dendrogrammi colorati. |
+| `grafici.py` | Grafici degli indicatori e dendrogrammi colorati. `grafici_indicatori` accetta i parametri facoltativi `gruppi` e `k_massimo` (predefiniti: i tre gruppi e K = 65), usati dal [k-means](../kmeans/README.md) per avere grafici identici. |
 | `clustering_gerarchico.py` | Orchestrazione, scrittura di CSV e JSON, riga di comando. |
 | `excel_cluster.py` | Excel di sola visualizzazione delle divisioni da K = 2 a 16 ([Excel delle divisioni](07_excel_divisioni.md)). |
 | `palette.py` | Colori dei cluster, comuni a dendrogrammi ed Excel. |
