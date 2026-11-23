@@ -1,8 +1,10 @@
-"""Lettura in sola lettura dei cinque macronutrienti degli alimenti dal database.
+"""Lettura in sola lettura dei macronutrienti degli alimenti dal database.
 
 Regole applicate (motivate in docs/analisi_macronutrienti/README.md):
 - si usano solo gli alimenti non cotti (``cottura_alimento.stato_cottura = false``);
   se un alimento non ha la riga di cottura l'esecuzione si blocca;
+- si escludono gli alimenti delle categorie in ``CATEGORIE_ESCLUSE``; se una
+  categoria indicata non esiste nell'anagrafica l'esecuzione si blocca;
 - i valori sono quelli per 100 g di parte edibile;
 - le tracce (``valore`` assente e ``valore_testuale = 'tr'``) valgono ``VALORE_TRACCE``;
 - un alimento con un valore mancante, non numerico o non finito, o senza la riga
@@ -22,9 +24,8 @@ MACRONUTRIENTI = (
     "Proteine (g)",
     "Lipidi (g)",
     "Carboidrati disponibili (g)",
-    "Alcool (g)",
-    "Fibra totale (g)",
 )
+CATEGORIE_ESCLUSE = ("Bevande alcoliche",)
 VALORE_TRACCE = 0.0001
 TESTO_TRACCE = "tr"
 
@@ -46,7 +47,7 @@ QUERY_NUTRIENTI = sa.text(
 ).bindparams(sa.bindparam("nomi", expanding=True))
 
 QUERY_ALIMENTI = sa.text(
-    "SELECT a.codice_alimento, a.nome_alimento, k.stato_cottura "
+    "SELECT a.codice_alimento, a.nome_alimento, a.categoria, k.stato_cottura "
     "FROM anagrafica_alimenti a "
     "LEFT JOIN cottura_alimento k ON k.codice_alimento = a.codice_alimento"
 )
@@ -75,6 +76,8 @@ class DatiMacronutrienti:
     numero_alimenti_anagrafica: int = 0
     numero_alimenti_cotti: int = 0
     numero_tracce: dict[str, int] = field(default_factory=dict)
+    esclusi_per_categoria: dict[str, int] = field(default_factory=dict)
+    """Alimenti non cotti esclusi per scelta di categoria (non sono errori di dati)."""
 
     @property
     def codici_esclusi(self) -> list[str]:
@@ -109,14 +112,19 @@ def _converti(valore, valore_testuale):
     return numero, None, False
 
 
-def carica_macronutrienti(motore=None, nutrienti=MACRONUTRIENTI) -> DatiMacronutrienti:
-    """Legge i macronutrienti degli alimenti non cotti e costruisce la matrice di analisi."""
+def carica_macronutrienti(
+    motore=None, nutrienti=MACRONUTRIENTI, categorie_escluse=CATEGORIE_ESCLUSE,
+) -> DatiMacronutrienti:
+    """Legge i macronutrienti degli alimenti non cotti e non esclusi per categoria."""
     if motore is None:
         from app.core.database import engine as motore
 
     nutrienti = tuple(nutrienti)
     if not nutrienti or len(set(nutrienti)) != len(nutrienti):
         raise ValueError("nutrienti deve contenere nomi non duplicati.")
+    if isinstance(categorie_escluse, str):
+        raise TypeError("categorie_escluse deve essere una sequenza di nomi, non una stringa.")
+    categorie_escluse = tuple(categorie_escluse)
 
     presenti, alimenti, righe_valori = _leggi(motore, nutrienti)
 
@@ -126,7 +134,7 @@ def carica_macronutrienti(motore=None, nutrienti=MACRONUTRIENTI) -> DatiMacronut
             "Macronutrienti assenti dalla tabella macronutriente: " + ", ".join(assenti)
         )
 
-    senza_cottura = sorted(codice for codice, _, stato in alimenti if stato is None)
+    senza_cottura = sorted(codice for codice, _, _, stato in alimenti if stato is None)
     if senza_cottura:
         raise DatiNonCoerentiError(
             f"{len(senza_cottura)} alimenti senza riga in cottura_alimento: "
@@ -134,8 +142,20 @@ def carica_macronutrienti(motore=None, nutrienti=MACRONUTRIENTI) -> DatiMacronut
             + (" ..." if len(senza_cottura) > 20 else "")
         )
 
-    nomi = {codice: nome for codice, nome, _ in alimenti}
-    crudi = sorted(codice for codice, _, stato in alimenti if not stato)
+    categorie_presenti = {categoria for _, _, categoria, _ in alimenti}
+    categorie_inesistenti = [c for c in categorie_escluse if c not in categorie_presenti]
+    if categorie_inesistenti:
+        raise DatiNonCoerentiError(
+            "Categorie da escludere assenti dall'anagrafica: " + ", ".join(categorie_inesistenti)
+        )
+
+    nomi = {codice: nome for codice, nome, _, _ in alimenti}
+    non_cotti = [(codice, categoria) for codice, _, categoria, stato in alimenti if not stato]
+    esclusi_per_categoria = {
+        categoria: sum(1 for _, c in non_cotti if c == categoria)
+        for categoria in categorie_escluse
+    }
+    crudi = sorted(codice for codice, categoria in non_cotti if categoria not in categorie_escluse)
 
     per_alimento: dict[str, dict[str, tuple]] = {}
     for codice, nutriente, valore, valore_testuale in righe_valori:
@@ -190,6 +210,7 @@ def carica_macronutrienti(motore=None, nutrienti=MACRONUTRIENTI) -> DatiMacronut
         valori=matrice,
         esclusi=esclusi,
         numero_alimenti_anagrafica=len(alimenti),
-        numero_alimenti_cotti=len(alimenti) - len(crudi),
+        numero_alimenti_cotti=len(alimenti) - len(non_cotti),
         numero_tracce=tracce,
+        esclusi_per_categoria=esclusi_per_categoria,
     )

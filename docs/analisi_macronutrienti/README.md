@@ -1,7 +1,8 @@
 # Clustering gerarchico sui macronutrienti
 
 Questa analisi raggruppa gli alimenti dell'anagrafica CREA in base alla loro
-composizione in cinque macronutrienti, con un clustering gerarchico
+composizione in tre macronutrienti (proteine, lipidi, carboidrati disponibili),
+con un clustering gerarchico
 agglomerativo. Il documento descrive le **scelte statistiche** con le loro
 motivazioni e i loro limiti, come leggere gli **indicatori** prodotti e, in
 fondo, l'**uso tecnico** del modulo.
@@ -39,6 +40,18 @@ Il crudo di riferimento resta incluso.
 Se un alimento non ha la riga in `cottura_alimento` l'esecuzione si **blocca**:
 non si può decidere se includerlo senza introdurre un'ipotesi non verificata.
 
+**Esclusione per categoria: bevande alcoliche.** Sono esclusi anche gli alimenti
+della categoria `Bevande alcoliche` (13 alimenti). Sono caratterizzati soprattutto
+dall'alcool, una componente assente in tutti gli altri alimenti (tranne il babà
+al rum), e non sono di interesse per i raggruppamenti cercati. Tenerli senza la
+variabile alcool li collocherebbe, per lo più, tra gli alimenti ricchi d'acqua in
+base a una composizione che non li descrive. L'esclusione è una **scelta di perimetro**, non
+un problema dei dati: è conteggiata a parte nel riepilogo
+(`numero_alimenti_esclusi_per_categoria`) e non compare in `errori.json`.
+L'elenco delle categorie è un parametro (`CATEGORIE_ESCLUSE` in
+`caricamento.py`); se una categoria indicata non esiste nell'anagrafica
+l'esecuzione si blocca, così un nome scritto male non passa inosservato.
+
 ### 2.2 Variabili
 
 | Variabile (nome nel database) | Unità |
@@ -46,16 +59,23 @@ non si può decidere se includerlo senza introdurre un'ipotesi non verificata.
 | `Proteine (g)` | g per 100 g di parte edibile (azoto × 6,25) |
 | `Lipidi (g)` | g per 100 g di parte edibile |
 | `Carboidrati disponibili (g)` | g per 100 g di parte edibile |
-| `Alcool (g)` | g per 100 g di parte edibile |
-| `Fibra totale (g)` | g per 100 g di parte edibile |
 
-I valori sono quelli **per 100 g** così come sono nel database. La fibra totale
-non è compresa nei carboidrati disponibili, quindi le cinque variabili non si
-sovrappongono.
+I valori sono quelli **per 100 g** così come sono nel database.
 
-**Conseguenza da tenere presente: l'effetto diluizione dell'acqua.** Le cinque
-variabili, insieme ad acqua e ceneri, sommano a circa 100 g. Un alimento ricco
-d'acqua (verdura, frutta, bevande) ha tutti i valori bassi e si trova vicino
+**Variabili escluse.**
+
+- **Alcool (g).** Una volta escluse le bevande alcoliche, è zero in tutti gli
+  alimenti tranne il babà al rum (8 g): una variabile quasi costante non porta
+  informazione sulla somiglianza e servirebbe solo a spostare quel dolce.
+- **Fibra totale (g).** È esclusa per scelta. Ha un peso trascurabile nella
+  distanza (circa l'1 % della varianza totale nella prima versione a cinque
+  variabili) e la sua mancanza nel database escludeva 24 alimenti, quasi tutti
+  prodotti industriali, introducendo una sottorappresentazione non casuale.
+  Senza la fibra nessun alimento è escluso per dati mancanti.
+
+**Conseguenza da tenere presente: l'effetto diluizione dell'acqua.** Le tre
+variabili, insieme a fibra, acqua e ceneri, sommano a circa 100 g. Un alimento ricco
+d'acqua (verdura, frutta, bevande analcoliche) ha tutti i valori bassi e si trova vicino
 all'origine dello spazio, a prescindere da come i macronutrienti si ripartiscono
 tra loro. Per esempio latte intero e latte in polvere hanno un profilo simile ma
 sono lontani in grammi. I gruppi vanno quindi letti come gruppi di **contenuto**
@@ -79,7 +99,7 @@ non si usano. Il numero di tracce per nutriente è riportato nel riepilogo.
 ### 2.4 Dati mancanti
 
 Il clustering gerarchico richiede tutte le distanze tra coppie di alimenti,
-quindi ogni alimento deve avere tutti e cinque i valori. Si applica
+quindi ogni alimento deve avere tutti e tre i valori. Si applica
 l'**analisi dei casi completi** (esclusione per riga): un alimento è escluso se
 anche un solo nutriente
 
@@ -97,8 +117,9 @@ misurare la somiglianza, il rischio è maggiore del beneficio.
 
 **Limite.** L'esclusione è priva di distorsioni solo se i dati mancano in modo
 indipendente dalla composizione. Se mancano soprattutto per un certo tipo di
-alimento, quel tipo è sottorappresentato. L'elenco degli esclusi (sezione 6)
-permette di valutarlo.
+alimento, quel tipo è sottorappresentato. Nell'esecuzione attuale nessun
+alimento è escluso per dati mancanti (sezione 6), quindi il problema non si pone;
+la regola resta per esecuzioni future su dati aggiornati.
 
 ## 3. Metodo
 
@@ -111,21 +132,22 @@ Motivazioni:
 - sono tutte nella stessa unità (grammi per 100 g), quindi le differenze sono
   direttamente confrontabili: 1 g di lipidi e 1 g di proteine sono la stessa
   quantità di massa;
-- la standardizzazione (z-score) darebbe a ogni variabile lo stesso peso. Per
-  l'alcool, nullo in quasi tutti gli alimenti e alto in pochissimi, questo
-  vorrebbe dire valori standardizzati enormi per le bevande alcoliche, che
-  finirebbero per dominare la gerarchia.
+- la standardizzazione (z-score) darebbe a ogni variabile lo stesso peso
+  indipendentemente dalla quantità: una differenza di 10 g di proteine
+  conterebbe più di una differenza di 10 g di carboidrati solo perché le
+  proteine variano meno. Si perderebbe il significato fisico della distanza
+  (grammi di differenza di composizione).
 
 Conseguenza: il peso di ogni variabile nella distanza è proporzionale alla sua
 varianza. Le variabili con valori più alti e più variabili (carboidrati e
-lipidi) guidano i raggruppamenti; alcool e fibra contano poco. La
+lipidi) guidano i raggruppamenti; le proteine contano meno. La
 `quota_varianza_totale` di ogni nutriente in `riepilogo.json` misura questo
 peso (le quote sommano a 1).
 
 ### 3.2 Distanza euclidea
 
 La dissimilarità tra due alimenti x e y è la distanza euclidea nello spazio
-dei cinque nutrienti:
+dei tre nutrienti:
 
 d(x, y) = √( Σ_j (x_j − y_j)² )
 
@@ -147,10 +169,10 @@ Proprietà rilevanti:
   catena del linkage singolo (cluster allungati uniti da anelli intermedi);
 - è **monotono**: le distanze di fusione non diminuiscono mai, quindi il
   dendrogramma non ha inversioni e tagliarlo a K cluster è sempre ben definito;
-- è **sensibile ai valori estremi**: un alimento molto diverso dagli altri (per
-  esempio un olio, quasi 100 g di lipidi) resta isolato fino alle ultime
-  fusioni. Nei grafici del bilanciamento questo si vede come un numero minimo di
-  alimenti per cluster pari a 1 anche per K piccoli;
+- è **sensibile ai valori estremi**: alimenti molto diversi da tutti gli altri
+  restano isolati in piccoli cluster fino alle ultime fusioni. Nei grafici del
+  bilanciamento questo si vede come un numero minimo di alimenti per cluster
+  molto basso anche per K piccoli (sezione 6.3);
 - a differenza del metodo di Ward, non minimizza la varianza intracluster:
   la curva della varianza è una conseguenza delle fusioni, non il criterio che
   le guida.
@@ -232,8 +254,11 @@ dendrogrammi, e le colonne `composizione_cluster` e
 ## 5. Limiti e possibili estensioni
 
 - **Contenuto, non profilo**: i gruppi risentono dell'acqua (sezione 2.2).
-- **Peso delle variabili**: senza standardizzazione alcool e fibra incidono poco
-  (sezione 3.1).
+- **Peso delle variabili**: senza standardizzazione le proteine incidono meno
+  di carboidrati e lipidi (sezione 3.1).
+- **Variabili ridotte**: fibra e alcool non partecipano; alimenti che differiscono
+  soprattutto per la fibra (per esempio legumi secchi e cereali integrali rispetto
+  ai raffinati) possono risultare più vicini di quanto lo siano davvero.
 - **Valori puntuali**: si usa il valore medio CREA; la variabilità tra campioni
   (minimo e massimo) non è considerata.
 - **Nessuna validazione della partizione**: correlazione cofenetica (quanto il
@@ -245,8 +270,10 @@ dendrogrammi, e le colonne `composizione_cluster` e
 
 ## 6. Risultati dell'esecuzione
 
-Esecuzione del 23 novembre 2026 su `nutrizione_db`, metodo `complete`, output in
-`data/analysis/macronutrienti/clustering_gerarchico/complete/`.
+Esecuzione del 23 novembre 2026 su `nutrizione_db`, metodo `complete`, tre
+variabili, bevande alcoliche escluse. Output in
+`data/analysis/macronutrienti/clustering_gerarchico/complete/` (ha sostituito la
+prima esecuzione a cinque variabili).
 
 ### 6.1 Alimenti
 
@@ -255,76 +282,81 @@ Esecuzione del 23 novembre 2026 su `nutrizione_db`, metodo `complete`, output in
 | Alimenti in anagrafica | 900 |
 | Alimenti cotti esclusi | 121 |
 | Alimenti non cotti | 779 |
-| Esclusi per dati mancanti | 24 |
-| **Alimenti usati nel clustering** | **755** |
+| Esclusi per categoria (`Bevande alcoliche`) | 13 |
+| Esclusi per dati mancanti | 0 |
+| **Alimenti usati nel clustering** | **766** |
 
-Tutte le 24 esclusioni hanno lo stesso motivo: manca la riga di `Fibra totale (g)`
-(`riga_nutriente_assente`); non ci sono valori vuoti, non finiti o negativi.
+Nessun alimento è escluso per dati mancanti: proteine, lipidi e carboidrati
+disponibili sono presenti per tutti i 766 alimenti. `errori.json` è vuoto.
 
-**Le esclusioni non sono casuali.** Riguardano quasi solo prodotti industriali o
-trasformati: gelati confezionati, crostate e cannoli industriali, barrette e
-wafer, creme di nocciole, minestre in scatola, minestrone liofilizzato, dado da
-brodo, fecola, cacao, caffè, tè in foglie, yogurt di soia, vegetali misti
-surgelati. Questi tipi di alimento sono quindi sottorappresentati nei gruppi
-(sezione 2.4). L'elenco completo è in `errori.json`.
-
-### 6.2 Statistiche descrittive (755 alimenti, g per 100 g)
+### 6.2 Statistiche descrittive (766 alimenti, g per 100 g)
 
 | Nutriente | Media | Dev. std. | Min | Max | Quota della varianza totale | Valori zero | Tracce |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Proteine | 11,13 | 10,11 | 0 | 86,5 | 9,7 % | 19 | 14 |
-| Lipidi | 11,44 | 19,28 | 0 | 99,9 | 35,4 % | 28 | 24 |
-| Carboidrati disponibili | 15,25 | 23,55 | 0 | 104,5 | 52,8 % | 119 | 18 |
-| Alcool | 0,33 | 2,76 | 0 | 35,0 | 0,7 % | 741 | 0 |
-| Fibra totale | 1,97 | 3,76 | 0 | 42,4 | 1,3 % | 365 | 11 |
+| Proteine | 11,17 | 10,01 | 0 | 86,5 | 9,6 % | 19 | 2 |
+| Lipidi | 11,68 | 19,17 | 0 | 99,9 | 35,2 % | 17 | 23 |
+| Carboidrati disponibili | 15,96 | 24,03 | 0 | 104,5 | 55,2 % | 119 | 13 |
 
-Carboidrati e lipidi spiegano insieme l'88 % della varianza totale e quindi
-guidano la gerarchia; alcool e fibra insieme ne spiegano il 2 %, come previsto
-dalla scelta di non standardizzare (sezione 3.1). L'alcool è zero in 741 alimenti
-su 755. Il massimo dei carboidrati supera 100 g perché le tabelle CREA li
-esprimono in equivalenti di monosaccaridi.
+Carboidrati e lipidi spiegano insieme il 90 % della varianza totale e quindi
+guidano la gerarchia; le proteine ne spiegano il 10 %, come previsto dalla
+scelta di non standardizzare (sezione 3.1). Il massimo dei carboidrati supera
+100 g perché le tabelle CREA li esprimono in equivalenti di monosaccaridi.
 
 ### 6.3 Controllo di coerenza e indicatori
 
-- Varianza totale T = 1050,51 g².
-- Scomposizione T = W + B verificata a tutte le 754 fusioni; scarto massimo
-  1,8 · 10⁻¹², cioè solo arrotondamento numerico.
-- Prodotti il CSV delle fusioni (754 righe), i 3 grafici degli indicatori e 64
+- Varianza totale T = 1045,48 g².
+- Scomposizione T = W + B verificata a tutte le 765 fusioni; scarto massimo
+  1,4 · 10⁻¹², cioè solo arrotondamento numerico.
+- Prodotti il CSV delle fusioni (765 righe), i 3 grafici degli indicatori e 64
   dendrogrammi (K = 2..65).
 
-Indicatori per K da 1 a 12 (R² = B / T):
+Indicatori per K da 1 a 13 (R² = B / T; ΔW = aumento di W nella fusione che porta
+a K cluster, cioè la riduzione di W passando da K a K + 1):
 
-| K | Distanza di fusione | W | R² | Min | Max | CV numerosità |
-|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 144,57 | 1050,51 | 0,00 | 755 | 755 | 0,00 |
-| 2 | 131,69 | 743,17 | 0,29 | 59 | 696 | 0,84 |
-| 3 | 107,20 | 497,32 | 0,53 | 53 | 643 | 1,10 |
-| 4 | 86,01 | 483,30 | 0,54 | 2 | 641 | 1,39 |
-| 5 | 79,19 | 435,84 | 0,59 | 2 | 641 | 1,63 |
-| 6 | 62,89 | 254,84 | 0,76 | 2 | 511 | 1,41 |
-| 7 | 62,81 | 217,19 | 0,79 | 2 | 511 | 1,54 |
-| 8 | 62,29 | 210,08 | 0,80 | 2 | 506 | 1,67 |
-| 9 | 53,04 | 201,96 | 0,81 | 2 | 506 | 1,80 |
-| 10 | 49,20 | 143,85 | 0,86 | 2 | 419 | 1,56 |
-| 11 | 47,44 | 136,77 | 0,87 | 2 | 419 | 1,66 |
-| 12 | 44,45 | 131,93 | 0,87 | 2 | 419 | 1,76 |
+| K | Distanza di fusione | W | ΔW | R² | Min | Max | CV numerosità |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 144,57 | 1045,48 | 464,28 | 0,00 | 766 | 766 | 0,00 |
+| 2 | 131,69 | 581,21 | 225,26 | 0,44 | 116 | 650 | 0,70 |
+| 3 | 94,78 | 355,95 | 14,07 | 0,66 | 94 | 556 | 0,83 |
+| 4 | 86,01 | 341,88 | 88,08 | 0,67 | 2 | 554 | 1,12 |
+| 5 | 67,37 | 253,80 | 11,37 | 0,76 | 2 | 554 | 1,33 |
+| 6 | 63,44 | 242,43 | 70,69 | 0,77 | 2 | 554 | 1,52 |
+| 7 | 61,78 | 171,75 | 16,58 | 0,84 | 2 | 479 | 1,41 |
+| 8 | 49,94 | 155,17 | 4,55 | 0,85 | 2 | 479 | 1,55 |
+| 9 | 49,20 | 150,62 | 9,84 | 0,86 | 2 | 479 | 1,67 |
+| 10 | 45,24 | 140,78 | 19,52 | 0,87 | 2 | 479 | 1,78 |
+| 11 | 41,74 | 121,26 | 7,44 | 0,88 | 2 | 448 | 1,75 |
+| 12 | 39,35 | 113,82 | 47,41 | 0,89 | 2 | 448 | 1,85 |
+| 13 | 38,20 | 66,41 | 3,47 | 0,94 | 2 | 242 | 1,25 |
+
+Medie dei cluster a K = 6 (g per 100 g, nella numerazione dei dendrogrammi):
+
+| Cluster | Alimenti | Proteine | Lipidi | Carboidrati |
+|---:|---:|---:|---:|---:|
+| 1 | 554 | 10,0 | 5,9 | 7,8 |
+| 2 | 97 | 10,2 | 9,0 | 63,3 |
+| 3 | 73 | 24,0 | 37,7 | 1,9 |
+| 4 | 2 | 83,3 | 2,1 | 2,8 |
+| 5 | 21 | 0,2 | 97,4 | 0,1 |
+| 6 | 19 | 4,7 | 1,1 | 84,6 |
 
 Osservazioni descrittive, non una scelta di K:
 
-- le riduzioni più marcate di W si hanno passando da 2 a 3 cluster, da 5 a 6,
-  da 9 a 10 e da 14 a 15 (nel grafico la variazione di W riportata a K è quella
-  della fusione che porta a K cluster: +181 a K = 5, +58 a K = 9, +49 a K = 14);
-  tra questi punti e oltre K = 15 la curva è più piatta;
-- da K = 4 compare un cluster di 2 soli alimenti, l'isolato proteico di soia e
-  lo stoccafisso secco (circa 83 g di proteine): sono alimenti estremi che il
-  linkage completo tiene separati;
-- la partizione resta sbilanciata: anche con 10 o più cluster uno solo contiene
-  più della metà degli alimenti (419 su 755 a K = 10). Le sue medie sono basse
-  per tutti i nutrienti (proteine 10,2 g, lipidi 3,2 g, carboidrati 3,9 g): è
-  l'effetto diluizione dell'acqua descritto nella sezione 2.2;
-- a K = 10 le bevande alcoliche formano un cluster a sé (5 alimenti, alcool
-  medio 28,9 g): l'alcool, pur pesando poco sulla varianza totale, separa gli
-  alimenti in cui è molto alto.
+- i guadagni più netti di omogeneità (ΔW alti) si hanno passando da 1 a 2 e da 2
+  a 3 cluster, poi da 4 a 5, da 6 a 7 e da 12 a 13; tra questi passaggi la
+  riduzione di W è piccola. In particolare il passaggio da 12 a 13 dimezza quasi
+  il cluster più grande (da 448 a 242 alimenti) e porta R² da 0,89 a 0,94;
+- a K = 6 i gruppi hanno una lettura immediata: alimenti con tutti i valori
+  bassi, ricchi di carboidrati (circa 63 g), ricchi di proteine e grassi,
+  grassi quasi puri (circa 97 g di lipidi), zuccheri quasi puri (circa 85 g di
+  carboidrati) e un gruppo di 2 alimenti estremi;
+- quel gruppo di 2, presente da K = 4, è formato dall'isolato proteico di soia e
+  dallo stoccafisso secco (circa 83 g di proteine): il linkage completo li tiene
+  separati da tutti gli altri;
+- la partizione resta sbilanciata fino a K = 12: un solo cluster contiene più
+  della metà degli alimenti (554 a K = 6, 448 a K = 12). Le sue medie sono basse
+  per tutti i nutrienti: è l'effetto diluizione dell'acqua descritto nella
+  sezione 2.2.
 
 ## 7. Uso tecnico
 
@@ -361,7 +393,7 @@ database: si può usare e testare con qualsiasi tabella alimenti × nutrienti.
 |---|---|
 | `fusioni_clustering.csv` | Una riga per fusione (n − 1 righe). |
 | `errori.json` | Alimenti esclusi per dati, con conteggio per motivo e descrizione dei motivi. |
-| `riepilogo.json` | `stato` (`completato`, `non_eseguito`, `fallito`) e `motivo`, parametri, conteggi, statistiche descrittive per nutriente, varianza totale, scarto massimo della scomposizione, percorsi. Scritto anche in caso di errore. |
+| `riepilogo.json` | `stato` (`completato`, `non_eseguito`, `fallito`) e `motivo`, parametri, conteggi (cotti, esclusi per categoria, esclusi per dati), statistiche descrittive per nutriente, varianza totale, scarto massimo della scomposizione, percorsi. Scritto anche in caso di errore. |
 | `grafici/indicatori_distanze.png` | Distanza di fusione e sue variazioni, K = 1..65. |
 | `grafici/indicatori_varianza.png` | Varianza intracluster e sue variazioni, K = 1..65. |
 | `grafici/indicatori_bilanciamento.png` | Coefficiente di variazione, numerosità media, minima e massima. |
@@ -392,7 +424,7 @@ python -m pytest tests/analisi -q
 | File | Marker | Cosa verifica |
 |---|---|---|
 | `test_calcolo_macronutrienti.py` | `unit` | Varianze su casi calcolati a mano, T = W + B e suo fallimento, numerosità, fusioni e numerazione dei cluster, nomi. |
-| `test_caricamento_macronutrienti.py` | `integration` | Su SQLite in memoria: esclusione dei cotti, tracce, motivi di esclusione, blocco per riga di cottura mancante o nutriente assente dal catalogo. |
+| `test_caricamento_macronutrienti.py` | `integration` | Su SQLite in memoria: esclusione dei cotti e delle bevande alcoliche (contate a parte, non come errori), nutrienti non selezionati ignorati, tracce, motivi di esclusione, blocco per riga di cottura mancante, categoria inesistente o nutriente assente dal catalogo. |
 | `test_clustering_macronutrienti.py` | `smoke` | Esecuzione completa su dati sintetici in una cartella temporanea, stati `non_eseguito` e `fallito`, riga di comando. |
 
 Nessun test si collega a PostgreSQL: SQLite verifica le query, non il

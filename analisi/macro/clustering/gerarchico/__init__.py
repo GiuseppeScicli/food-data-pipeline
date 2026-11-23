@@ -1,1 +1,1 @@
-"""Clustering gerarchico degli alimenti sui cinque macronutrienti principali."""
+"""Clustering gerarchico degli alimenti su proteine, lipidi e carboidrati disponibili."""

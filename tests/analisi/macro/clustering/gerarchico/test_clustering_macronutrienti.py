@@ -21,8 +21,6 @@ def _dati(numero_alimenti=8):
             "Proteine (g)": float(i % 3) * 10,
             "Lipidi (g)": float(i % 2) * 20,
             "Carboidrati disponibili (g)": float(i) * 5,
-            "Alcool (g)": 0.0,
-            "Fibra totale (g)": float(i % 4),
         })
     valori = pd.DataFrame(righe, columns=["codice_alimento", "nome_alimento", *MACRONUTRIENTI])
     esclusi = [{
@@ -32,6 +30,7 @@ def _dati(numero_alimenti=8):
     return DatiMacronutrienti(
         valori=valori, esclusi=esclusi, numero_alimenti_anagrafica=12,
         numero_alimenti_cotti=3, numero_tracce=dict.fromkeys(MACRONUTRIENTI, 0),
+        esclusi_per_categoria={"Bevande alcoliche": 2},
     )
 
 
@@ -43,6 +42,9 @@ def test_produce_tutti_gli_output(tmp_path):
     assert riepilogo["standardizzato"] is False
     assert riepilogo["numero_alimenti_utilizzati"] == 8
     assert riepilogo["numero_alimenti_esclusi_per_dati"] == 1
+    assert riepilogo["categorie_escluse"] == ["Bevande alcoliche"]
+    assert riepilogo["numero_alimenti_esclusi_per_categoria"] == {"Bevande alcoliche": 2}
+    assert riepilogo["nutrienti"] == list(MACRONUTRIENTI)
     assert riepilogo["scomposizione_varianza_verificata"] is True
     assert riepilogo["numero_dendrogrammi"] == 7  # K = 2..8
     quote = [s["quota_varianza_totale"] for s in riepilogo["statistiche_descrittive"].values()]

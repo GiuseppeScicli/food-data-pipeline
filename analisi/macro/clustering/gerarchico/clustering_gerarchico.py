@@ -1,4 +1,4 @@
-"""Clustering gerarchico degli alimenti non cotti sui cinque macronutrienti principali.
+"""Clustering gerarchico degli alimenti non cotti su proteine, lipidi e carboidrati disponibili.
 
 Uso (dalla radice del repository, legge il database in sola lettura):
 
@@ -132,6 +132,8 @@ def esegui_clustering(dati: DatiMacronutrienti, cartella_output, *, metodo=METOD
         "numero_alimenti_anagrafica": dati.numero_alimenti_anagrafica,
         "numero_alimenti_cotti_esclusi": dati.numero_alimenti_cotti,
         "numero_alimenti_non_cotti": dati.numero_alimenti_anagrafica - dati.numero_alimenti_cotti,
+        "categorie_escluse": list(dati.esclusi_per_categoria),
+        "numero_alimenti_esclusi_per_categoria": dati.esclusi_per_categoria,
         "numero_alimenti_esclusi_per_dati": len(dati.codici_esclusi),
         "numero_alimenti_utilizzati": len(codici),
         "esclusi_per_motivo": dict(Counter(v["motivo"] for v in dati.esclusi)),
@@ -198,7 +200,9 @@ def main(argv=None) -> int:
     print(
         f"Clustering completato: {riepilogo['numero_alimenti_utilizzati']} alimenti, "
         f"{riepilogo['numero_alimenti_esclusi_per_dati']} esclusi per dati, "
-        f"{riepilogo['numero_alimenti_cotti_esclusi']} cotti esclusi. Output in {cartella}"
+        f"{riepilogo['numero_alimenti_cotti_esclusi']} cotti esclusi, "
+        f"{sum(riepilogo['numero_alimenti_esclusi_per_categoria'].values())} esclusi per categoria. "
+        f"Output in {cartella}"
     )
     return 0
 
