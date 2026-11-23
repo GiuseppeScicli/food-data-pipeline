@@ -12,6 +12,10 @@ dei codici alimento e confrontate con:
   uno dei cluster dei due metodi che massimizza gli alimenti in comune
   (assegnazione ungherese sulla tabella di contingenza), diviso per n.
 
+Le stesse coppie abbinate, con gli alimenti in comune e solo di un metodo e
+l'indice di Jaccard, alimentano l'Excel degli abbinamenti e il grafico 3D
+(``abbinamenti_per_k``).
+
 Le formule e la loro interpretazione sono in
 docs/analisi_macronutrienti/confronto_kmeans_gerarchico/02_metodo.md.
 """
@@ -33,6 +37,9 @@ SOGLIE_INTERPRETAZIONE = (
     (0.2, "moderato"),
 )
 INTERPRETAZIONE_MINIMA = "scarso"
+
+# Una coppia abbinata con Jaccard (in comune / unione) sotto questa soglia è segnalata come debole.
+SOGLIA_JACCARD_DEBOLE = 0.2
 
 
 class PartizioniNonConfrontabiliError(ValueError):
@@ -160,6 +167,53 @@ def confronta_per_k(partizioni_kmeans: dict, partizioni_gerarchico: dict) -> lis
             "numerosita_gerarchico": tabella.sum(axis=0).tolist(),
         })
     return voci
+
+
+def jaccard(insieme_a, insieme_b) -> float:
+    """Alimenti in comune diviso alimenti nell'unione (0 se entrambi vuoti)."""
+    a, b = set(insieme_a), set(insieme_b)
+    unione = len(a | b)
+    return len(a & b) / unione if unione else 0.0
+
+
+def abbinamenti_per_k(partizioni_kmeans: dict, partizioni_gerarchico: dict, valori) -> dict[int, list[dict]]:
+    """Per ogni K, le coppie di cluster abbinate uno a uno con l'assegnazione ungherese.
+
+    Ogni coppia contiene i numeri dei cluster (da 1, numerazione degli Excel dei
+    due metodi), le numerosità, gli alimenti in comune, l'indice di Jaccard, il
+    segnale ``debole`` (Jaccard < SOGLIA_JACCARD_DEBOLE), i centroidi dei due
+    cluster e gli indici (posizioni nell'ordine dei codici) degli alimenti in
+    comune, solo k-means e solo gerarchico. Le coppie sono ordinate per cluster k-means.
+    """
+    matrice = np.asarray(valori, dtype=float)
+    risultato = {}
+    for k in _verifica_partizioni_per_k(partizioni_kmeans, partizioni_gerarchico):
+        km = np.asarray(partizioni_kmeans[k], dtype=int)
+        ge = np.asarray(partizioni_gerarchico[k], dtype=int)
+        if matrice.ndim != 2 or len(matrice) != len(km) or len(ge) != len(km):
+            raise PartizioniNonConfrontabiliError("valori deve avere una riga per ogni alimento delle partizioni.")
+        coppie = []
+        for cluster_km, cluster_ge, comuni in abbinamento_cluster(tabella_contingenza(km, ge)):
+            membri_km = set(np.flatnonzero(km == cluster_km - 1).tolist())
+            membri_ge = set(np.flatnonzero(ge == cluster_ge - 1).tolist())
+            indice_jaccard = jaccard(membri_km, membri_ge)
+            coppie.append({
+                "k": k,
+                "cluster_kmeans": cluster_km,
+                "cluster_gerarchico": cluster_ge,
+                "numerosita_kmeans": len(membri_km),
+                "numerosita_gerarchico": len(membri_ge),
+                "in_comune": comuni,
+                "jaccard": indice_jaccard,
+                "debole": indice_jaccard < SOGLIA_JACCARD_DEBOLE,
+                "centroide_kmeans": matrice[sorted(membri_km)].mean(axis=0).tolist(),
+                "centroide_gerarchico": matrice[sorted(membri_ge)].mean(axis=0).tolist(),
+                "indici_comuni": sorted(membri_km & membri_ge),
+                "indici_solo_kmeans": sorted(membri_km - membri_ge),
+                "indici_solo_gerarchico": sorted(membri_ge - membri_km),
+            })
+        risultato[k] = coppie
+    return risultato
 
 
 def matrice_indice(partizioni_kmeans: dict, partizioni_gerarchico: dict, funzione) -> pd.DataFrame:

@@ -60,6 +60,19 @@ def test_produce_excel_grafico_e_riepilogo(dati, tmp_path):
     salvato = json.loads(percorsi["json_riepilogo"].read_text(encoding="utf-8"))
     assert salvato["stato"] == "completato" and salvato["numero_fogli_excel"] == 5
 
+    # Abbinamenti: un foglio di riepilogo più uno per K, e la pagina 3D.
+    assert percorsi["excel_abbinamenti"].name == "abbinamenti_cluster_K2_K5.xlsx"
+    assert salvato["numero_fogli_excel_abbinamenti"] == 1 + 4
+    assert load_workbook(percorsi["excel_abbinamenti"]).sheetnames == [
+        "Riepilogo abbinamenti", "K=2", "K=3", "K=4", "K=5",
+    ]
+    assert percorsi["html_3d"].name == "confronto_3d_K2_K5.html" and percorsi["html_3d"].is_file()
+    per_k = {v["k"]: v for v in salvato["abbinamenti_per_k"]}
+    assert [len(per_k[k]["coppie"]) for k in (2, 3, 4, 5)] == [2, 3, 4, 5]
+    # A K = 3 i tre gruppi coincidono: ogni coppia ha Jaccard 1.
+    assert all(c["jaccard"] == pytest.approx(1.0) for c in per_k[3]["coppie"])
+    assert per_k[3]["numero_coppie_deboli"] == 0
+
 
 @pytest.mark.integration
 def test_struttura_e_valori_dell_excel(dati, tmp_path):
@@ -123,7 +136,8 @@ def test_csv_diverso_blocca_senza_scrivere_excel(dati, tmp_path, quale):
     with pytest.raises(RuntimeError, match="composizioni diverse"):
         _esegui(dati, tmp_path / "out", csv_kmeans=csv_kmeans, csv_gerarchico=csv_gerarchico)
     percorsi = modulo.percorsi_output(tmp_path / "out", 2, K_MAX)
-    assert not percorsi["excel"].exists() and not percorsi["grafico"].exists()
+    for nome in ("excel", "grafico", "excel_abbinamenti", "html_3d"):
+        assert not percorsi[nome].exists()
     salvato = json.loads(percorsi["json_riepilogo"].read_text(encoding="utf-8"))
     assert salvato["stato"] == "fallito" and "composizioni diverse" in salvato["motivo"]
 

@@ -18,7 +18,9 @@ essere verificate sui CSV salvati ([Obiettivo e dati](01_obiettivo_e_dati.md#con
 L'output predefinito è `data/analysis/macronutrienti/clustering_confronto/`,
 esclusa da Git come tutta la cartella `data/`. Una nuova esecuzione sovrascrive
 i file. Tempo indicativo: circa 11 s (quasi tutto per ricalcolare il k-means con
-`n_init = 50`).
+`n_init = 50`). Se uno dei due Excel è aperto, Windows ne blocca la scrittura e
+l'esecuzione si chiude con stato `fallito` (`PermissionError`): chiudere il file
+e rilanciare.
 
 `k_min` e `k_max` devono rispettare 2 ≤ `k_min` ≤ `k_max` ≤ 65 (colori della
 palette) e `k_max` < numero di alimenti; altrimenti lo stato è `non_eseguito`.
@@ -30,6 +32,9 @@ palette) e `k_max` < numero di alimenti; altrimenti lo stato è `non_eseguito`.
 | `calcolo.py` | Etichette dalle composizioni, ARI, AMI, tabella di contingenza, abbinamento ungherese e quota concordante, lettura convenzionale, confronto per K, matrici K × K. |
 | `excel_confronto.py` | Excel di sola visualizzazione ([Excel del confronto](06_excel.md)). |
 | `grafici.py` | Grafico di ARI e AMI al variare di K. |
+| `excel_abbinamenti.py` | Excel dei cluster abbinati uno accanto all'altro ([Excel degli abbinamenti](08_excel_abbinamenti.md)). |
+| `grafici_interattivi.py` | Pagina HTML 3D con barra laterale ([Grafico 3D](09_grafico_3d.md)). |
+| `stati.py` | Stati di un alimento in una coppia (in comune, solo k-means, solo gerarchico) e loro colori, condivisi da Excel e 3D. |
 | `confronto.py` | Ricalcolo e verifica delle partizioni dei due metodi, orchestrazione, JSON, riga di comando. |
 
 Caricamento dei dati, calcolo e verifica delle partizioni, helper di stile
@@ -42,7 +47,9 @@ non sono modificati.
 |---|---|
 | `confronto_kmeans_gerarchico_K2_K16.xlsx` | Excel con 5 fogli ([Excel del confronto](06_excel.md)). |
 | `grafici/ari_ami_per_k.png` | ARI e AMI al variare di K. |
-| `riepilogo.json` | `stato` (`completato`, `non_eseguito`, `fallito`) e `motivo`, data, commit Git, K, linkage, parametri del k-means, definizione degli indici, versione di scikit-learn, numero di alimenti, `verifiche` sui CSV, `indici_per_k` (ARI, AMI, letture, quota, numerosità), K con ARI e AMI massimi, numero di fogli dell'Excel, percorsi. Scritto anche in caso di errore. |
+| `abbinamenti_cluster_K2_K16.xlsx` | Riepilogo delle 135 coppie abbinate e un foglio per K con i cluster affiancati ([Excel degli abbinamenti](08_excel_abbinamenti.md)). |
+| `grafici/confronto_3d_K2_K16.html` | Pagina 3D autonoma, una coppia alla volta ([Grafico 3D](09_grafico_3d.md)). |
+| `riepilogo.json` | `stato` (`completato`, `non_eseguito`, `fallito`) e `motivo`, data, commit Git, K, linkage, parametri del k-means, definizione degli indici, versione di scikit-learn, numero di alimenti, `verifiche` sui CSV, `indici_per_k` (ARI, AMI, letture, quota, numerosità), K con ARI e AMI massimi, numero di fogli dei due Excel, soglia di Jaccard, `abbinamenti_per_k` (per ogni coppia cluster, in comune, Jaccard, `debole`; numero di coppie deboli per K), percorsi. Scritto anche in caso di errore. |
 
 `commit_git` è il commit corrente, con il suffisso `-dirty` se ci sono modifiche
 non committate ai file tracciati; per un risultato tracciabile conviene eseguire

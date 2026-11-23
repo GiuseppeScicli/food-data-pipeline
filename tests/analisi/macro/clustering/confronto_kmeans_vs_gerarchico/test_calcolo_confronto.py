@@ -117,3 +117,43 @@ def test_matrici_hanno_k_su_righe_e_colonne_e_diagonale_coerente():
 def test_partizioni_per_k_non_confrontabili(kmeans, gerarchico, messaggio):
     with pytest.raises(calcolo.PartizioniNonConfrontabiliError, match=messaggio):
         calcolo.confronta_per_k(kmeans, gerarchico)
+
+
+def test_jaccard():
+    assert calcolo.jaccard({1, 2, 3}, {2, 3, 4}) == pytest.approx(2 / 4)
+    assert calcolo.jaccard(set(), set()) == 0.0
+
+
+def test_abbinamenti_per_k_su_caso_costruito_a_mano():
+    kmeans = {2: np.array([0, 0, 0, 1, 1, 1])}
+    gerarchico = {2: np.array([0, 0, 1, 1, 1, 1])}
+    valori = np.arange(18, dtype=float).reshape(6, 3)
+    prima, seconda = calcolo.abbinamenti_per_k(kmeans, gerarchico, valori)[2]
+
+    assert (prima["cluster_kmeans"], prima["cluster_gerarchico"]) == (1, 1)
+    assert prima["indici_comuni"] == [0, 1]
+    assert prima["indici_solo_kmeans"] == [2] and prima["indici_solo_gerarchico"] == []
+    assert prima["jaccard"] == pytest.approx(2 / 3) and not prima["debole"]
+    assert prima["centroide_kmeans"] == pytest.approx(valori[[0, 1, 2]].mean(axis=0))
+    assert prima["centroide_gerarchico"] == pytest.approx(valori[[0, 1]].mean(axis=0))
+
+    assert (seconda["cluster_kmeans"], seconda["cluster_gerarchico"]) == (2, 2)
+    assert seconda["indici_comuni"] == [3, 4, 5] and seconda["indici_solo_gerarchico"] == [2]
+    assert (seconda["numerosita_kmeans"], seconda["numerosita_gerarchico"], seconda["in_comune"]) == (3, 4, 3)
+    assert seconda["jaccard"] == pytest.approx(3 / 4)
+
+
+def test_abbinamento_senza_alimenti_in_comune_e_debole():
+    # L'abbinamento ottimo incrocia i cluster (6 + 0 > 3 + 1): la coppia k-means 2 ↔ gerarchico 1
+    # non ha alimenti in comune.
+    kmeans = {2: np.array([0] * 9 + [1])}
+    gerarchico = {2: np.array([0] * 3 + [1] * 7)}
+    coppie = calcolo.abbinamenti_per_k(kmeans, gerarchico, np.zeros((10, 3)))[2]
+    assert [(c["cluster_kmeans"], c["cluster_gerarchico"]) for c in coppie] == [(1, 2), (2, 1)]
+    assert coppie[1]["in_comune"] == 0 and coppie[1]["jaccard"] == 0.0 and coppie[1]["debole"]
+    assert not coppie[0]["debole"]
+
+
+def test_abbinamenti_rifiutano_valori_di_lunghezza_diversa():
+    with pytest.raises(calcolo.PartizioniNonConfrontabiliError, match="una riga per ogni alimento"):
+        calcolo.abbinamenti_per_k({2: np.array([0, 1])}, {2: np.array([1, 0])}, np.zeros((3, 3)))

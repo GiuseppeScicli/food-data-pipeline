@@ -21,6 +21,10 @@ Produce nella cartella di output (default
 - ``confronto_kmeans_gerarchico_K{min}_K{max}.xlsx``: ARI e AMI per K, matrici ARI
   e AMI, tabelle di contingenza, metadati;
 - ``grafici/ari_ami_per_k.png``: ARI e AMI al variare di K;
+- ``abbinamenti_cluster_K{min}_K{max}.xlsx``: cluster abbinati dall'assegnazione
+  ungherese messi uno accanto all'altro, con riepilogo delle coppie;
+- ``grafici/confronto_3d_K{min}_K{max}.html``: pagina 3D con barra laterale per
+  scegliere K e una coppia abbinata alla volta;
 - ``riepilogo.json``: parametri, verifiche, indici per K, stato finale.
 
 Le scelte statistiche sono descritte in docs/analisi_macronutrienti/confronto_kmeans_gerarchico/.
@@ -39,6 +43,8 @@ import sklearn
 
 from analisi.macro.clustering.confronto_kmeans_vs_gerarchico.calcolo import (
     METODO_AMI,
+    SOGLIA_JACCARD_DEBOLE,
+    abbinamenti_per_k,
     ami,
     ari,
     confronta_per_k,
@@ -50,7 +56,13 @@ from analisi.macro.clustering.confronto_kmeans_vs_gerarchico.excel_confronto imp
     scrivi_excel,
     testo_soglie,
 )
+from analisi.macro.clustering.confronto_kmeans_vs_gerarchico.excel_abbinamenti import (
+    percorso_excel as percorso_excel_abbinamenti,
+    scrivi_excel_abbinamenti,
+)
 from analisi.macro.clustering.confronto_kmeans_vs_gerarchico.grafici import grafico_ari_ami
+from analisi.macro.clustering.confronto_kmeans_vs_gerarchico.grafici_interattivi import pagina_confronto_3d
+from analisi.macro.clustering.gerarchico.excel_cluster import _nutrienti
 from analisi.macro.clustering.gerarchico import excel_cluster as excel_gerarchico
 from analisi.macro.clustering.gerarchico.caricamento import DatiMacronutrienti, carica_macronutrienti
 from analisi.macro.clustering.gerarchico.clustering_gerarchico import (
@@ -88,6 +100,8 @@ def percorsi_output(cartella, k_min=K_MIN_PREDEFINITO, k_max=K_MAX_PREDEFINITO) 
     return {
         "excel": percorso_excel(cartella, k_min, k_max),
         "grafico": cartella / "grafici" / "ari_ami_per_k.png",
+        "excel_abbinamenti": percorso_excel_abbinamenti(cartella, k_min, k_max),
+        "html_3d": cartella / "grafici" / f"confronto_3d_K{k_min}_K{k_max}.html",
         "json_riepilogo": cartella / "riepilogo.json",
     }
 
@@ -157,10 +171,10 @@ def esegui_confronto(
     dati: DatiMacronutrienti, cartella_output, *, k_min=K_MIN_PREDEFINITO, k_max=K_MAX_PREDEFINITO,
     csv_kmeans=None, csv_gerarchico=None, n_init=N_INIT, random_state=RANDOM_STATE,
 ) -> dict:
-    """Esegue il confronto e salva Excel, grafico e riepilogo.
+    """Esegue il confronto e salva i due Excel, i due grafici e il riepilogo.
 
     Restituisce il riepilogo scritto in ``riepilogo.json``, scritto anche in caso
-    di errore con stato ``non_eseguito`` o ``fallito``. Excel e grafico sono
+    di errore con stato ``non_eseguito`` o ``fallito``. Excel e grafici sono
     scritti solo se tutte le verifiche sono superate.
     """
     percorsi = percorsi_output(cartella_output, k_min, k_max)
@@ -180,6 +194,7 @@ def esegui_confronto(
             "quota_concordante": "abbinamento uno a uno dei cluster con assegnazione ungherese",
         },
         "lettura_convenzionale": testo_soglie(),
+        "soglia_jaccard_abbinamento_debole": SOGLIA_JACCARD_DEBOLE,
         "versione_scikit_learn": sklearn.__version__,
         "numero_alimenti_utilizzati": len(dati.valori),
         "csv_kmeans": None if csv_kmeans is None else str(csv_kmeans),
@@ -249,6 +264,34 @@ def esegui_confronto(
         }
         riepilogo["numero_fogli_excel"] = scrivi_excel(voci, matrice_ari, matrice_ami, metadati, percorsi["excel"])
         grafico_ari_ami(voci, percorsi["grafico"])
+
+        nutrienti = _nutrienti(dati)
+        valori = dati.valori[nutrienti].to_numpy(dtype=float)
+        abbinamenti = abbinamenti_per_k(kmeans, gerarchico, valori)
+        riepilogo["abbinamenti_per_k"] = [
+            {
+                "k": k,
+                "coppie": [
+                    {
+                        "cluster_kmeans": c["cluster_kmeans"],
+                        "cluster_gerarchico": c["cluster_gerarchico"],
+                        "in_comune": c["in_comune"],
+                        "jaccard": c["jaccard"],
+                        "debole": c["debole"],
+                    }
+                    for c in coppie
+                ],
+                "numero_coppie_deboli": sum(c["debole"] for c in coppie),
+            }
+            for k, coppie in sorted(abbinamenti.items())
+        ]
+        riepilogo["numero_fogli_excel_abbinamenti"] = scrivi_excel_abbinamenti(
+            abbinamenti, dati, percorsi["excel_abbinamenti"]
+        )
+        pagina_confronto_3d(
+            abbinamenti, valori, dati.valori["codice_alimento"].astype(str).tolist(),
+            dati.valori["nome_alimento"].tolist(), nutrienti, percorsi["html_3d"],
+        )
     except Exception as errore:
         chiudi("fallito", f"{type(errore).__name__}: {errore}")
         raise

@@ -60,6 +60,25 @@ K = 6 a 11 somigliano di più alle partizioni gerarchiche da K = 13 a 16 (ARI
 bisogno di più cluster per arrivare alla stessa suddivisione dei gruppi
 principali, perché spende i primi cluster per isolare pochi alimenti estremi.
 
+## Coppie abbinate
+
+Su 135 coppie (K = 2..16), 18 sono deboli (Jaccard < 0,2): nessuna a K = 2 e 3,
+una o due per ogni K successivo. Coinvolgono sempre un cluster gerarchico
+piccolo, da 2 a 19 alimenti, abbinato a un cluster k-means che quel gruppo non
+lo isola. Per esempio, a K = 6:
+
+- cluster k-means 5 (201 alimenti) ↔ gerarchico 4 (2 alimenti, entrambi in
+  comune): Jaccard 0,01;
+- cluster k-means 6 (74 alimenti) ↔ gerarchico 6 (19 alimenti, nessuno in
+  comune): Jaccard 0.
+
+Sono la traccia, coppia per coppia, dello sfasamento descritto sopra: il
+gerarchico spende cluster per pochi alimenti estremi, il k-means per dividere i
+gruppi grandi. Le coppie con Jaccard alto mostrano invece i gruppi riconosciuti
+da entrambi (a K = 2, Jaccard 0,95 e 0,78). L'elenco completo è nel foglio
+"Riepilogo abbinamenti" e in `riepilogo.json`; le coppie si esplorano nel
+[grafico 3D](09_grafico_3d.md).
+
 ## Conclusione provvisoria
 
 I due metodi concordano sulla struttura di fondo (in particolare la separazione

@@ -43,6 +43,18 @@ coppie abbinate divisa per n. È una misura intuitiva ("percentuale di alimenti
 messi nello stesso gruppo"), ma **non corretta per il caso**: con un cluster
 molto grande è alta anche per partizioni diverse. Va letta insieme ad ARI e AMI.
 
+A differenza di ARI e AMI, per la quota non esiste una funzione pronta in
+scikit-learn: è calcolata dal modulo (`quota_concordante` in `calcolo.py`)
+componendo la tabella di contingenza, scritta nel modulo, e l'assegnazione
+ungherese di SciPy. La stessa tabella si potrebbe ottenere con
+`sklearn.metrics.cluster.contingency_matrix` o con `tabella_sovrapposizione` del
+k-means; il risultato è verificato dai test su casi calcolati a mano.
+
+Le coppie abbinate sono anche il punto di partenza dell'[Excel degli
+abbinamenti](08_excel_abbinamenti.md) e del [grafico 3D](09_grafico_3d.md), dove
+per ciascuna si calcola l'indice di Jaccard (in comune / unione) e si segnalano
+le coppie deboli (Jaccard < 0,2).
+
 ## Tabelle di contingenza
 
 Per ogni K, la cella (i, j) conta gli alimenti nel cluster k-means i e nel
