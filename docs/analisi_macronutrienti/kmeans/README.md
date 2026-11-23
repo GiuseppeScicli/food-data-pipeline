@@ -5,7 +5,8 @@ di tre macronutrienti (proteine, lipidi, carboidrati disponibili) con il
 k-means di scikit-learn (`sklearn.cluster.KMeans`). Usa **gli stessi dati, le
 stesse variabili e lo stesso stile di output** del
 [clustering gerarchico](../clustering_gerarchico/README.md), per confrontare
-direttamente i due metodi da K = 2 a K = 16.
+direttamente i due metodi: K da 1 a 65 nel CSV e nei grafici degli indicatori
+(come il gerarchico), K da 2 a 16 nell'Excel e nel grafico 3D.
 
 Il modulo è in [`analisi/macro/clustering/kmeans/`](../../../analisi/macro/clustering/kmeans/).
 
@@ -15,11 +16,12 @@ Il modulo è in [`analisi/macro/clustering/kmeans/`](../../../analisi/macro/clus
   standardizzazione, `k-means++` con `n_init = 50` e `random_state = 42`.
 - Alimenti: 900 in anagrafica, 121 cotti e 13 bevande alcoliche esclusi,
   **766 usati**, gli stessi del gerarchico (controllo automatico superato).
-- Partizioni da K = 1 a 16 (più K = 17 di supporto per le variazioni di W);
-  T = W + B verificata a ogni K; W sempre decrescente, nessun avviso.
+- Partizioni da K = 1 a 65 (più K = 66 di supporto per le variazioni di W);
+  T = W + B verificata a ogni K. Un avviso: W non diminuisce da K = 63 a 64
+  (+0,7 %, ottimo locale; nessun effetto sui K fino a 16).
 - Output dell'ultima esecuzione (23 novembre 2026, `nutrizione_db`): CSV delle
-  partizioni, 2 grafici degli indicatori, grafico 3D interattivo ed Excel da
-  K = 2 a 16.
+  partizioni (K = 1..65), 2 grafici degli indicatori (K = 1..65), grafico 3D
+  interattivo (K = 2..16) ed Excel `composizione_cluster_K2_K16_kmeans.xlsx`.
 - La scelta di K, l'interpretazione dei gruppi e il confronto quantitativo con
   il gerarchico (ARI) restano da fare: vedi [Limiti e sviluppi](05_limiti_e_sviluppi.md).
 

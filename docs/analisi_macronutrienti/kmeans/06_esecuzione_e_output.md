@@ -8,6 +8,7 @@ configurata (la lettura avviene in una transazione di sola lettura):
 ```bash
 python -m analisi.macro.clustering.kmeans.clustering_kmeans
 python -m analisi.macro.clustering.kmeans.clustering_kmeans --cartella-output <cartella>
+python -m analisi.macro.clustering.kmeans.clustering_kmeans --k-max 65
 python -m analisi.macro.clustering.kmeans.clustering_kmeans --csv-gerarchico <fusioni_clustering.csv>
 python -m analisi.macro.clustering.kmeans.excel_cluster
 ```
@@ -18,8 +19,15 @@ e poi l'Excel, che verifica le composizioni sul CSV del k-means.
 
 L'output predefinito è `data/analysis/macronutrienti/clustering_kmeans/`,
 esclusa da Git come tutta la cartella `data/`. Una nuova esecuzione sovrascrive
-i file della stessa cartella. Tempo indicativo: circa 6 s per lo script
-principale e 8 s per l'Excel.
+i file della stessa cartella. Tempo indicativo: circa 18 s per lo script
+principale (K fino a 66) e 9 s per l'Excel.
+
+Intervalli di K (costanti in `calcolo.py`):
+
+| Costante | Valore | Uso |
+|---|---:|---|
+| `K_MAX_CALCOLO` | 65 | Calcolo, CSV e grafici degli indicatori (come `K_MASSIMO` del gerarchico); servono più di 65 alimenti. |
+| `K_MIN_EXCEL`, `K_MAX_EXCEL` | 2, 16 | Excel e grafico 3D (come l'Excel del gerarchico). |
 
 ## Struttura del modulo
 
@@ -41,13 +49,13 @@ comportamento è invariato (verificato da un test di regressione).
 
 | File | Contenuto |
 |---|---|
-| `partizioni_kmeans.csv` | Una riga per K = 1..16. |
+| `partizioni_kmeans.csv` | Una riga per K = 1..65. |
 | `errori.json` | Alimenti esclusi per dati, con conteggio per motivo. |
-| `riepilogo.json` | `stato` (`completato`, `non_eseguito`, `fallito`) e `motivo`, parametri di KMeans, conteggi, statistiche descrittive, esito del controllo con il gerarchico, varianza totale, W di K = 17, scarto massimo con l'inerzia, `avvisi`, indicatori sintetici per K, percorsi. Scritto anche in caso di errore. |
-| `grafici/indicatori_varianza.png` | Varianza intracluster e sue variazioni, K = 1..16. |
-| `grafici/indicatori_bilanciamento.png` | Coefficiente di variazione, numerosità media, minima e massima, K = 1..16. |
-| `grafici/kmeans_3d_K2_K16.html` | Grafico 3D interattivo, un solo file autonomo (circa 8 MB). |
-| `partizioni/composizione_cluster_K2_K16.xlsx` | Excel, prodotto dal comando separato `excel_cluster`. |
+| `riepilogo.json` | `stato` (`completato`, `non_eseguito`, `fallito`) e `motivo`, parametri di KMeans, conteggi, statistiche descrittive, esito del controllo con il gerarchico, varianza totale, W di K = 66, scarto massimo con l'inerzia, `avvisi`, indicatori sintetici per K, percorsi. Scritto anche in caso di errore. |
+| `grafici/indicatori_varianza.png` | Varianza intracluster e sue variazioni, K = 1..65. |
+| `grafici/indicatori_bilanciamento.png` | Coefficiente di variazione, numerosità media, minima e massima, K = 1..65. |
+| `grafici/kmeans_3d_K2_K16.html` | Grafico 3D interattivo, K = 2..16, un solo file autonomo (circa 8 MB). |
+| `partizioni/composizione_cluster_K2_K16_kmeans.xlsx` | Excel, prodotto dal comando separato `excel_cluster`. |
 
 Colonne di `partizioni_kmeans.csv`:
 

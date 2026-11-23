@@ -18,6 +18,14 @@ from analisi.macro.clustering.gerarchico.palette import PALETTE
 
 COLORE_BORDO_CENTROIDI = "#111111"
 MARGINE_ASSI = 1.05
+COLORE_ASSI = "#000000"
+DIMENSIONE_TITOLI_ASSI = 15
+DIMENSIONE_TACCHE = 12
+
+
+def titolo_asse(nutriente: str) -> str:
+    """Nome del nutriente con l'unità esplicita: "Proteine (g)" → "Proteine (g/100 g)"."""
+    return nutriente.replace(" (g)", " (g/100 g)")
 
 
 def _numero(valore) -> str:
@@ -107,9 +115,14 @@ def grafico_3d_partizioni(
     lato = float(massimi.max())
     assi = {
         f"{chiave}axis": {
-            "title": {"text": nutrienti[i]},
+            "title": {
+                "text": f"<b>{titolo_asse(nutrienti[i])}</b>",
+                "font": {"color": COLORE_ASSI, "size": DIMENSIONE_TITOLI_ASSI},
+            },
+            "tickfont": {"color": COLORE_ASSI, "size": DIMENSIONE_TACCHE},
+            "showline": True, "linecolor": COLORE_ASSI, "linewidth": 4,
             "range": [0, float(massimi[i])],
-            "backgroundcolor": "#f7f9fa", "gridcolor": "#dde3e7", "zerolinecolor": "#9aa7b0",
+            "backgroundcolor": "#f7f9fa", "gridcolor": "#b9c2c8", "zerolinecolor": COLORE_ASSI,
         }
         for i, chiave in enumerate("xyz")
     }

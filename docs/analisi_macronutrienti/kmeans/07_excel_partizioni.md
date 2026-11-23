@@ -1,9 +1,9 @@
 # Excel delle partizioni
 
-File: `data/analysis/macronutrienti/clustering_kmeans/partizioni/composizione_cluster_K2_K16.xlsx`.
+File: `data/analysis/macronutrienti/clustering_kmeans/partizioni/composizione_cluster_K2_K16_kmeans.xlsx`.
 
 Ha la stessa struttura dell'Excel del gerarchico
-(`clustering_gerarchico/complete/fusioni_clustering/composizione_cluster_K2_K16.xlsx`,
+(`clustering_gerarchico/complete/fusioni_clustering/composizione_cluster_K2_K16_gerarchico.xlsx`,
 vedi [Excel delle divisioni](../clustering_gerarchico/07_excel_divisioni.md)) per
 il confronto diretto. È di sola visualizzazione, generato dal codice e
 sovrascritto a ogni esecuzione.
@@ -32,8 +32,10 @@ principale e non scrive nulla se una verifica fallisce:
 1. a ogni K ci sono K cluster non vuoti e ogni alimento compare una sola volta;
 2. la numerazione rispetta la regola: l'abbinamento "cluster j di K ↔ cluster j
    di K − 1" ha la massima sovrapposizione possibile;
-3. le composizioni coincidono con `partizioni_kmeans.csv`; se il CSV manca il
-   file viene scritto e la mancanza segnalata.
+3. le composizioni coincidono con le righe K = 1..16 di `partizioni_kmeans.csv`
+   (che arriva a K = 65); se il CSV manca il file viene scritto e la mancanza
+   segnalata. Basta ricalcolare fino a K = 16 perché la numerazione di ogni K
+   dipende solo dai K precedenti.
 
 ```bash
 python -m analisi.macro.clustering.kmeans.excel_cluster

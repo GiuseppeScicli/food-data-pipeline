@@ -15,7 +15,7 @@ Prima di scrivere il file verifica che:
 - le composizioni coincidano con ``fusioni_clustering.csv`` della stessa cartella,
   se esiste (altrimenti il file viene generato e la mancanza segnalata).
 
-Il file è salvato in ``<cartella metodo>/fusioni_clustering/composizione_cluster_K{min}_K{max}.xlsx``.
+Il file è salvato in ``<cartella metodo>/fusioni_clustering/composizione_cluster_K{min}_K{max}_gerarchico.xlsx``.
 """
 
 from __future__ import annotations
@@ -65,7 +65,7 @@ class EsitoExcel:
 
 
 def percorso_excel(cartella_metodo, k_min, k_max) -> Path:
-    return Path(cartella_metodo) / SOTTOCARTELLA / f"composizione_cluster_K{k_min}_K{k_max}.xlsx"
+    return Path(cartella_metodo) / SOTTOCARTELLA / f"composizione_cluster_K{k_min}_K{k_max}_gerarchico.xlsx"
 
 
 def costruisci_storia(dati: DatiMacronutrienti, k_max, *, metodo=METODO_PREDEFINITO) -> list[dict]:

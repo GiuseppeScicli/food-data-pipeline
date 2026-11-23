@@ -90,7 +90,7 @@ def test_excel_generato_e_coerente_con_il_csv(tmp_path):
     esito = modulo.genera_excel(dati, tmp_path, k_min=2, k_max=6)
 
     assert esito.verifica_csv == modulo.CSV_COINCIDE
-    assert esito.percorso == tmp_path / "fusioni_clustering" / "composizione_cluster_K2_K6.xlsx"
+    assert esito.percorso == tmp_path / "fusioni_clustering" / "composizione_cluster_K2_K6_gerarchico.xlsx"
     libro = load_workbook(esito.percorso)
     assert libro.sheetnames == ["Storia", "K=2", "K=3", "K=4", "K=5", "K=6"]
 

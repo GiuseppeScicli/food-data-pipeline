@@ -37,8 +37,11 @@ INIT = "k-means++"
 N_INIT = 50
 RANDOM_STATE = 42
 MAX_ITER = 300
-K_MIN = 2
-K_MAX = 16
+# K del calcolo, del CSV e dei grafici degli indicatori: come K_MASSIMO del gerarchico.
+K_MAX_CALCOLO = 65
+# K dell'Excel e del grafico 3D: come l'Excel del gerarchico.
+K_MIN_EXCEL = 2
+K_MAX_EXCEL = 16
 TOLLERANZA_RELATIVA_INERZIA = 1e-6
 
 
@@ -118,7 +121,7 @@ def origine_cluster(precedenti, correnti):
     ]
 
 
-def partizioni_kmeans(valori, codici, k_max=K_MAX, *, n_init=N_INIT, random_state=RANDOM_STATE):
+def partizioni_kmeans(valori, codici, k_max=K_MAX_CALCOLO, *, n_init=N_INIT, random_state=RANDOM_STATE):
     """Una voce per K da 1 a ``k_max`` con partizione, numerazione e indicatori.
 
     Per confrontare i grafici con quelli del gerarchico, la variazione di W a K

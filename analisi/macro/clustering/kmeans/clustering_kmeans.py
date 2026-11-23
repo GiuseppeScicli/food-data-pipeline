@@ -12,11 +12,11 @@ calcolare, controlla che gli alimenti coincidano con quelli di
 Produce nella cartella di output (default
 ``data/analysis/macronutrienti/clustering_kmeans``):
 
-- ``partizioni_kmeans.csv``: una riga per K = 1..16 con partizione e indicatori;
+- ``partizioni_kmeans.csv``: una riga per K = 1..65 (come il gerarchico) con partizione e indicatori;
 - ``errori.json``: alimenti esclusi con il motivo, per nutriente;
 - ``riepilogo.json``: parametri, conteggi, statistiche, avvisi, stato finale;
-- ``grafici/indicatori_{varianza,bilanciamento}.png``;
-- ``grafici/kmeans_3d_K2_K16.html``: grafico 3D con un cursore per K.
+- ``grafici/indicatori_{varianza,bilanciamento}.png``, K = 1..65;
+- ``grafici/kmeans_3d_K2_K16.html``: grafico 3D con un cursore per K = 2..16.
 
 L'Excel delle partizioni si genera con ``analisi.macro.clustering.kmeans.excel_cluster``.
 Le scelte statistiche sono descritte in docs/analisi_macronutrienti/kmeans/.
@@ -48,8 +48,9 @@ from analisi.macro.clustering.gerarchico.clustering_gerarchico import (
 )
 from analisi.macro.clustering.kmeans.calcolo import (
     INIT,
-    K_MAX,
-    K_MIN,
+    K_MAX_CALCOLO,
+    K_MAX_EXCEL,
+    K_MIN_EXCEL,
     MAX_ITER,
     N_INIT,
     RANDOM_STATE,
@@ -108,7 +109,7 @@ def percorsi_output(cartella) -> dict:
             "varianza": cartella / "grafici" / "indicatori_varianza.png",
             "bilanciamento": cartella / "grafici" / "indicatori_bilanciamento.png",
         },
-        "html_3d": cartella / "grafici" / f"kmeans_3d_K{K_MIN}_K{K_MAX}.html",
+        "html_3d": cartella / "grafici" / f"kmeans_3d_K{K_MIN_EXCEL}_K{K_MAX_EXCEL}.html",
     }
 
 
@@ -160,10 +161,13 @@ def tabella_partizioni(voci, nomi_per_codice) -> pd.DataFrame:
 
 
 def esegui_clustering(
-    dati: DatiMacronutrienti, cartella_output, *, k_max=K_MAX, csv_gerarchico=None,
+    dati: DatiMacronutrienti, cartella_output, *, k_max=K_MAX_CALCOLO, csv_gerarchico=None,
     n_init=N_INIT, random_state=RANDOM_STATE,
 ) -> dict:
     """Esegue il k-means da K = 1 a ``k_max`` e salva tutti gli output.
+
+    CSV e grafici degli indicatori coprono K = 1..``k_max`` (65 come nel
+    gerarchico); il grafico 3D solo K = 2..16, come l'Excel.
 
     Restituisce il riepilogo scritto in ``riepilogo.json``, scritto anche in caso
     di errore con stato ``non_eseguito`` o ``fallito``.
@@ -257,7 +261,8 @@ def esegui_clustering(
 
         grafici_indicatori_kmeans(tabella, percorsi["grafici"], k_max)
         grafico_3d_partizioni(
-            [v for v in voci if v["numero_cluster"] >= K_MIN], valori, codici, nomi, nutrienti,
+            [v for v in voci if K_MIN_EXCEL <= v["numero_cluster"] <= K_MAX_EXCEL],
+            valori, codici, nomi, nutrienti,
             percorsi["html_3d"],
         )
     except Exception as errore:
@@ -275,13 +280,19 @@ def main(argv=None) -> int:
         help="cartella dei risultati (default: data/analysis/macronutrienti/clustering_kmeans)",
     )
     parser.add_argument(
+        "--k-max", type=int, default=K_MAX_CALCOLO,
+        help="K massimo di calcolo, CSV e grafici degli indicatori (default: 65, come il gerarchico)",
+    )
+    parser.add_argument(
         "--csv-gerarchico", type=Path, default=CSV_GERARCHICO_PREDEFINITO,
         help="fusioni_clustering.csv del gerarchico per il controllo degli alimenti",
     )
     argomenti = parser.parse_args(argv)
 
     dati = carica_macronutrienti()
-    riepilogo = esegui_clustering(dati, argomenti.cartella_output, csv_gerarchico=argomenti.csv_gerarchico)
+    riepilogo = esegui_clustering(
+        dati, argomenti.cartella_output, k_max=argomenti.k_max, csv_gerarchico=argomenti.csv_gerarchico,
+    )
     print(
         f"K-means completato (K = 1..{riepilogo['k_massimo']}): "
         f"{riepilogo['numero_alimenti_utilizzati']} alimenti, "

@@ -40,7 +40,7 @@ database: si può usare e testare con qualsiasi tabella alimenti × nutrienti.
 | `grafici/indicatori_varianza.png` | Varianza intracluster e sue variazioni, K = 1..65. |
 | `grafici/indicatori_bilanciamento.png` | Coefficiente di variazione, numerosità media, minima e massima. |
 | `dendrogrammi/dendrogramma_{K}_cluster.png` | Dendrogramma colorato per K = 2..65, etichette = codici alimento. |
-| `fusioni_clustering/composizione_cluster_K2_K16.xlsx` | Excel di sola visualizzazione delle divisioni, prodotto dal comando separato `excel_cluster` ([Excel delle divisioni](07_excel_divisioni.md)). |
+| `fusioni_clustering/composizione_cluster_K2_K16_gerarchico.xlsx` | Excel di sola visualizzazione delle divisioni, prodotto dal comando separato `excel_cluster` ([Excel delle divisioni](07_excel_divisioni.md)). |
 
 Colonne di `fusioni_clustering.csv`:
 

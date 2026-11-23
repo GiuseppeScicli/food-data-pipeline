@@ -8,7 +8,8 @@
   [Limiti del gerarchico](../clustering_gerarchico/05_limiti_e_sviluppi.md)).
 - **Ottimi locali**: il k-means non garantisce la soluzione con W minima;
   `n_init = 50` riduce il rischio e l'avviso su W non decrescente lo rende
-  visibile, ma non lo esclude.
+  visibile, ma non lo esclude: succede da K = 63 a 64. Aumentare `n_init`
+  potrebbe eliminarlo, al costo di un calcolo più lungo.
 - **Cluster sferici di varianza simile**: il k-means tende a formare gruppi
   compatti e di forma simile; gruppi allungati o molto diversi per dispersione
   (come gli alimenti quasi solo lipidici) possono essere divisi o accorpati in
@@ -33,7 +34,7 @@
 
 | Versione | Variabili | Alimenti usati | Note |
 |---|---|---:|---|
-| 1 (attuale) | Proteine, Lipidi, Carboidrati disponibili | 766 | Prima versione, allineata alla versione 2 del gerarchico. Sostituisce il prototipo `clustering/k-means/a.py`, rimosso (non escludeva i cotti e usava il nome come chiave). |
+| 1 (attuale) | Proteine, Lipidi, Carboidrati disponibili | 766 | Prima versione, allineata alla versione 2 del gerarchico: K = 1..65 per CSV e grafici, K = 2..16 per Excel e grafico 3D. Sostituisce il prototipo `clustering/k-means/a.py`, rimosso (non escludeva i cotti e usava il nome come chiave). |
 
 ---
 

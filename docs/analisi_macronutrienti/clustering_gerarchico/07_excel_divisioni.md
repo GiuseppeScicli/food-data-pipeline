@@ -6,7 +6,7 @@ python -m analisi.macro.clustering.gerarchico.excel_cluster --k-min 2 --k-max 16
 ```
 
 Il file è
-`data/analysis/macronutrienti/clustering_gerarchico/<metodo>/fusioni_clustering/composizione_cluster_K{min}_K{max}.xlsx`.
+`data/analysis/macronutrienti/clustering_gerarchico/<metodo>/fusioni_clustering/composizione_cluster_K{min}_K{max}_gerarchico.xlsx`.
 Serve **solo per la visualizzazione**: è generato dal codice, sovrascritto a ogni
 esecuzione e non va modificato a mano. Il comando è separato dal clustering:
 richiede pochi secondi perché ricalcola solo il linkage, non i dendrogrammi.

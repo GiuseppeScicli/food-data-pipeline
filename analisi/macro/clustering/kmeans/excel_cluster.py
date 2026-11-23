@@ -2,7 +2,7 @@
 
 Il file è generato solo da questo modulo e sovrascritto a ogni esecuzione: non va
 modificato a mano. Ha la stessa struttura dell'Excel del clustering gerarchico
-(``composizione_cluster_K2_K16.xlsx``) per il confronto diretto: un foglio
+(``composizione_cluster_K2_K16_gerarchico.xlsx``) per il confronto diretto: un foglio
 "Riepilogo" e un foglio per K, con gli stessi colori e la stessa numerazione del
 grafico 3D e del CSV delle partizioni.
 
@@ -15,10 +15,11 @@ Prima di scrivere il file verifica che:
 - a ogni K ci siano K cluster non vuoti e ogni alimento compaia in un solo cluster;
 - la numerazione rispetti la regola (abbinamento ai cluster di K − 1 per massima
   sovrapposizione, cluster nuovo con il numero K);
-- le composizioni coincidano con ``partizioni_kmeans.csv`` della stessa cartella,
+- le composizioni coincidano con le righe K = 1..K max di ``partizioni_kmeans.csv``
+  (calcolato fino a K = 65) della stessa cartella,
   se esiste (altrimenti il file viene generato e la mancanza segnalata).
 
-Il file è salvato in ``<cartella>/partizioni/composizione_cluster_K{min}_K{max}.xlsx``.
+Il file è salvato in ``<cartella>/partizioni/composizione_cluster_K{min}_K{max}_kmeans.xlsx``.
 """
 
 from __future__ import annotations
@@ -46,8 +47,8 @@ from analisi.macro.clustering.gerarchico.excel_cluster import (
 )
 from analisi.macro.clustering.gerarchico.palette import PALETTE
 from analisi.macro.clustering.kmeans.calcolo import (
-    K_MAX,
-    K_MIN,
+    K_MAX_EXCEL,
+    K_MIN_EXCEL,
     N_INIT,
     RANDOM_STATE,
     partizioni_kmeans,
@@ -74,13 +75,17 @@ class EsitoExcel:
 
 
 def percorso_excel(cartella, k_min, k_max) -> Path:
-    return Path(cartella) / SOTTOCARTELLA / f"composizione_cluster_K{k_min}_K{k_max}.xlsx"
+    return Path(cartella) / SOTTOCARTELLA / f"composizione_cluster_K{k_min}_K{k_max}_kmeans.xlsx"
 
 
 def costruisci_partizioni(
     dati: DatiMacronutrienti, k_max, *, n_init=N_INIT, random_state=RANDOM_STATE,
 ) -> list[dict]:
-    """Ricalcola il k-means dai dati (di default con gli stessi parametri dello script principale)."""
+    """Ricalcola il k-means fino a ``k_max`` (di default con i parametri dello script principale).
+
+    Basta calcolare fino a ``k_max``: la numerazione di ogni K dipende solo dai K
+    precedenti, quindi coincide con quella del CSV calcolato fino a 65.
+    """
     if not 2 <= k_max <= len(PALETTE):
         raise ValueError(f"k_max deve essere tra 2 e {len(PALETTE)} (numero di colori).")
     nutrienti = _nutrienti(dati)
@@ -226,7 +231,7 @@ def _foglio_k(libro, voce, precedente, dati, nutrienti):
     _larghezze(foglio, larghezze)
 
 
-def scrivi_excel(voci, dati: DatiMacronutrienti, percorso, *, k_min=K_MIN) -> int:
+def scrivi_excel(voci, dati: DatiMacronutrienti, percorso, *, k_min=K_MIN_EXCEL) -> int:
     """Scrive il foglio Riepilogo e un foglio per ogni K >= k_min; restituisce il numero di fogli.
 
     ``voci`` deve partire da K = 1 (serve la partizione precedente a ogni K).
@@ -248,7 +253,7 @@ def scrivi_excel(voci, dati: DatiMacronutrienti, percorso, *, k_min=K_MIN) -> in
 
 
 def genera_excel(
-    dati: DatiMacronutrienti, cartella, *, k_min=K_MIN, k_max=K_MAX,
+    dati: DatiMacronutrienti, cartella, *, k_min=K_MIN_EXCEL, k_max=K_MAX_EXCEL,
     n_init=N_INIT, random_state=RANDOM_STATE,
 ) -> EsitoExcel:
     """Ricalcola, verifica e scrive l'Excel. Non scrive nulla se una verifica fallisce."""
@@ -264,8 +269,8 @@ def genera_excel(
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--k-min", type=int, default=K_MIN)
-    parser.add_argument("--k-max", type=int, default=K_MAX)
+    parser.add_argument("--k-min", type=int, default=K_MIN_EXCEL)
+    parser.add_argument("--k-max", type=int, default=K_MAX_EXCEL)
     parser.add_argument(
         "--cartella", type=Path, default=CARTELLA_BASE_OUTPUT,
         help="cartella dei risultati del k-means (default: data/analysis/macronutrienti/clustering_kmeans)",

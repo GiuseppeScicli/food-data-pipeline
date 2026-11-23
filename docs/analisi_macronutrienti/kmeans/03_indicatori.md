@@ -24,7 +24,8 @@ K cluster, quindi:
 - variazione percentuale a K = (W(K) − W(K + 1)) / W(K + 1) · 100.
 
 Il k-means usa la **stessa definizione** perché i grafici siano confrontabili
-punto per punto; per questo si calcola anche K = 17. Il foglio "Riepilogo"
+punto per punto; per questo si calcola anche K = 66. Dove W non diminuisce
+(K = 63 → 64) la variazione a K = 63 è negativa. Il foglio "Riepilogo"
 dell'Excel mostra invece la riduzione passando da K − 1 a K
 (W prima − W dopo), come il foglio "Storia" del gerarchico.
 
@@ -66,7 +67,7 @@ Indicatori di continuità:
 
 - `indicatori_varianza.png` e `indicatori_bilanciamento.png`: stessi pannelli,
   stile e dimensioni del gerarchico (prodotti dalla stessa funzione
-  `grafici_indicatori`), con l'asse K = 1..16.
+  `grafici_indicatori`), con l'asse K = 1..65 identico a quello del gerarchico.
 - `indicatori_distanze.png` non è prodotto: la distanza di fusione non esiste
   nel k-means.
 

@@ -75,11 +75,12 @@ def test_excel_struttura_fogli_e_colori(voci, dati, tmp_path):
 
 @pytest.mark.integration
 def test_genera_excel_coincide_con_il_csv_e_rileva_differenze(dati, tmp_path):
-    esegui_clustering(dati, tmp_path, k_max=5, n_init=3)
+    # Il CSV arriva a K = 8, l'Excel solo a K = 5: si confrontano le righe 1..5.
+    esegui_clustering(dati, tmp_path, k_max=8, n_init=3)
     esito = modulo.genera_excel(dati, tmp_path, k_min=2, k_max=5, n_init=3)
     assert esito.verifica_csv == modulo.CSV_COINCIDE
     assert esito.numero_fogli == 5
-    assert esito.percorso == tmp_path / "partizioni" / "composizione_cluster_K2_K5.xlsx"
+    assert esito.percorso == tmp_path / "partizioni" / "composizione_cluster_K2_K5_kmeans.xlsx"
 
     csv = tmp_path / "partizioni_kmeans.csv"
     testo = csv.read_text(encoding="utf-8").replace("'000000', ", "", 1)
@@ -98,5 +99,5 @@ def test_riga_di_comando(dati, tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(modulo, "carica_macronutrienti", lambda: dati)
     monkeypatch.setattr(modulo, "partizioni_kmeans", _partizioni_veloci)
     assert modulo.main(["--cartella", str(tmp_path), "--k-max", "4"]) == 0
-    assert (tmp_path / "partizioni" / "composizione_cluster_K2_K4.xlsx").is_file()
+    assert (tmp_path / "partizioni" / "composizione_cluster_K2_K4_kmeans.xlsx").is_file()
     assert "partizioni_kmeans.csv assente" in capsys.readouterr().out

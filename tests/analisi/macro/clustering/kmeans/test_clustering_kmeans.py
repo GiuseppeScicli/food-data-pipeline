@@ -61,6 +61,28 @@ def test_alimenti_diversi_dal_gerarchico_bloccano(dati, tmp_path):
     assert not modulo.percorsi_output(tmp_path / "out")["csv_partizioni"].exists()
 
 
+def test_csv_e_grafici_fino_a_k_max_ma_3d_fino_a_16(dati, tmp_path, monkeypatch):
+    mostrati = []
+    monkeypatch.setattr(
+        modulo, "grafico_3d_partizioni",
+        lambda voci, *_a, **_k: mostrati.extend(v["numero_cluster"] for v in voci),
+    )
+    riepilogo = modulo.esegui_clustering(dati, tmp_path, k_max=20, n_init=2)
+    tabella = pd.read_csv(modulo.percorsi_output(tmp_path)["csv_partizioni"])
+    assert tabella["numero_cluster"].tolist() == list(range(1, 21))
+    assert riepilogo["k_massimo"] == 20 and riepilogo["k_supporto_variazioni"] == 21
+    assert mostrati == list(range(2, 17))
+
+
+def test_k_di_calcolo_uguale_a_quello_del_gerarchico():
+    from analisi.macro.clustering.gerarchico.grafici import K_MASSIMO
+    from analisi.macro.clustering.kmeans.calcolo import K_MAX_CALCOLO, K_MAX_EXCEL, K_MIN_EXCEL
+    from analisi.macro.clustering.gerarchico.excel_cluster import K_MAX_PREDEFINITO, K_MIN_PREDEFINITO
+
+    assert K_MAX_CALCOLO == K_MASSIMO == 65
+    assert (K_MIN_EXCEL, K_MAX_EXCEL) == (K_MIN_PREDEFINITO, K_MAX_PREDEFINITO) == (2, 16)
+
+
 def test_csv_gerarchico_assente_e_segnalato(dati, tmp_path):
     riepilogo = modulo.esegui_clustering(
         dati, tmp_path, k_max=3, n_init=2, csv_gerarchico=tmp_path / "manca.csv"
@@ -69,7 +91,7 @@ def test_csv_gerarchico_assente_e_segnalato(dati, tmp_path):
 
 
 def test_pochi_alimenti_non_esegue_e_lo_registra(fabbrica_dati, tmp_path):
-    with pytest.raises(ValueError, match="Servono più di 16"):
+    with pytest.raises(ValueError, match="Servono più di 65"):
         modulo.esegui_clustering(fabbrica_dati(10), tmp_path)
     salvato = json.loads(modulo.percorsi_output(tmp_path)["json_riepilogo"].read_text(encoding="utf-8"))
     assert salvato["stato"] == "non_eseguito"
@@ -92,10 +114,11 @@ def test_riga_di_comando_usa_la_cartella_indicata(dati, tmp_path, monkeypatch, c
     originale = modulo.esegui_clustering
     monkeypatch.setattr(
         modulo, "esegui_clustering",
-        lambda d, c, **k: originale(d, c, k_max=4, n_init=2, **k),
+        lambda d, c, **k: originale(d, c, n_init=2, **k),
     )
     assert modulo.main([
         "--cartella-output", str(tmp_path / "out"), "--csv-gerarchico", str(tmp_path / "manca.csv"),
+        "--k-max", "4",
     ]) == 0
     assert (tmp_path / "out" / "riepilogo.json").is_file()
     assert "K-means completato (K = 1..4): 30 alimenti" in capsys.readouterr().out

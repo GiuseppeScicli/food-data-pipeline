@@ -101,6 +101,11 @@ def test_grafico_3d_un_gruppo_di_tracce_per_k_e_cursore(partizioni, tmp_path):
     assert sum(len(t.x) for t in visibili[:2]) == len(codici)
     assert figura.data[0].name.startswith("Cluster 1 (n=")
     assert figura.layout.uirevision == "kmeans"
+    for lettera, nutriente in zip("xyz", NUTRIENTI):
+        asse = figura.layout.scene[f"{lettera}axis"]
+        assert asse.title.text == f"<b>{nutriente.replace(' (g)', ' (g/100 g)')}</b>"
+        assert asse.title.font.color == asse.tickfont.color == asse.linecolor == "#000000"
+        assert asse.showline is True
     rapporti = figura.layout.scene.aspectratio
     intervalli = [figura.layout.scene[f"{a}axis"].range[1] for a in "xyz"]
     assert [rapporti.x, rapporti.y, rapporti.z] == pytest.approx(
