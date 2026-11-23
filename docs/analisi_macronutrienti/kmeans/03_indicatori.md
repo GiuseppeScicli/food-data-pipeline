@@ -54,7 +54,8 @@ per il cluster j), uguali in Excel e grafico 3D.
 
 La numerazione è confrontabile con il K precedente dello stesso metodo; non
 garantisce che lo stesso numero indichi lo stesso gruppo nel k-means e nel
-gerarchico. Il confronto tra metodi è uno sviluppo previsto.
+gerarchico. Il confronto tra metodi, indipendente dalla numerazione, è in
+[Confronto k-means vs gerarchico](../confronto_kmeans_gerarchico/README.md).
 
 Indicatori di continuità:
 

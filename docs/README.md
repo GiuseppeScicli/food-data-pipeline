@@ -21,6 +21,6 @@ gli strumenti di test (pytest, pytest-cov).
 - [Estrazione dei dati CREA](data_extraction/README.md)
 - [Database alimentare](database/README.md)
 - [Stato di cottura degli alimenti](../data_cottura/README.md)
-- [Analisi dei macronutrienti](analisi_macronutrienti/README.md): [clustering gerarchico](analisi_macronutrienti/clustering_gerarchico/README.md), [PCA](analisi_macronutrienti/pca/README.md), [k-means](analisi_macronutrienti/kmeans/README.md)
+- [Analisi dei macronutrienti](analisi_macronutrienti/README.md): [clustering gerarchico](analisi_macronutrienti/clustering_gerarchico/README.md), [PCA](analisi_macronutrienti/pca/README.md), [k-means](analisi_macronutrienti/kmeans/README.md), [confronto k-means vs gerarchico](analisi_macronutrienti/confronto_kmeans_gerarchico/README.md)
 - [Playbackground: prototipi del motore logico](playbackground/README.md)
 - [Telemetria dei test](../test-metrics/README.md)

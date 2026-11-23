@@ -22,8 +22,10 @@ Il modulo è in [`analisi/macro/clustering/kmeans/`](../../../analisi/macro/clus
 - Output dell'ultima esecuzione (23 novembre 2026, `nutrizione_db`): CSV delle
   partizioni (K = 1..65), 2 grafici degli indicatori (K = 1..65), grafico 3D
   interattivo (K = 2..16) ed Excel `composizione_cluster_K2_K16_kmeans.xlsx`.
-- La scelta di K, l'interpretazione dei gruppi e il confronto quantitativo con
-  il gerarchico (ARI) restano da fare: vedi [Limiti e sviluppi](05_limiti_e_sviluppi.md).
+- Il confronto quantitativo con il gerarchico (ARI e AMI per K = 2..16) è
+  un'analisi a sé: [Confronto k-means vs gerarchico](../confronto_kmeans_gerarchico/README.md).
+- La scelta di K e l'interpretazione dei gruppi restano da fare: vedi
+  [Limiti e sviluppi](05_limiti_e_sviluppi.md).
 
 ## Indice
 

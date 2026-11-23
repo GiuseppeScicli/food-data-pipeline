@@ -15,7 +15,9 @@
   rispetto a ricampionamenti non sono calcolati. Sono le estensioni più utili
   per confermare la scelta di K.
 - **Sensibilità al metodo**: i risultati dipendono dal linkage; il confronto con
-  `ward` o `average` si ottiene rilanciando con `--metodo`.
+  `ward` o `average` si ottiene rilanciando con `--metodo`. L'accordo con il
+  k-means (ARI e AMI per K = 2..16) è misurato in
+  [Confronto k-means vs gerarchico](../confronto_kmeans_gerarchico/README.md).
 
 ## Storia delle versioni
 

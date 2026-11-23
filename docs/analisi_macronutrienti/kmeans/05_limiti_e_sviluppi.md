@@ -24,9 +24,10 @@
 
 ## Possibili estensioni
 
-- **Confronto con il gerarchico** (previsto): foglio "Confronto con gerarchico"
-  nell'Excel con l'Adjusted Rand Index per ogni K e la quota di alimenti nello
-  stesso cluster dopo l'allineamento dei due metodi.
+- **Confronto con il gerarchico** (realizzato come analisi separata, con un
+  proprio Excel invece di un foglio in quello del k-means): ARI, AMI e quota di
+  alimenti nello stesso cluster dopo l'allineamento dei due metodi per ogni K,
+  vedi [Confronto k-means vs gerarchico](../confronto_kmeans_gerarchico/README.md).
 - Indici di qualità per la scelta di K (silhouette, Calinski–Harabasz, Davies–Bouldin).
 - Stabilità delle partizioni al variare di `random_state`.
 
