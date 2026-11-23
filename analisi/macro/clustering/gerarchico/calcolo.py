@@ -316,3 +316,64 @@ def aggiungi_nomi_alle_fusioni(fusioni: pd.DataFrame, nomi_per_codice: dict) -> 
         if colonna == "composizione_cluster":
             ordine.append("nomi_composizione_cluster")
     return risultato[ordine]
+
+
+def storia_divisioni(matrice_linkage, etichette, valori, k_massimo) -> list[dict]:
+    """Legge il dendrogramma dall'alto: una voce per ogni K da 2 a k_massimo.
+
+    Passando da K − 1 a K cluster si divide un solo cluster. Il figlio più
+    numeroso conserva il numero del padre, l'altro diventa il cluster K (stessa
+    numerazione dei dendrogrammi e del CSV delle fusioni). Ogni voce contiene:
+
+    - ``k``, ``composizione``: la partizione in K cluster (liste di etichette,
+      in ordine di numero del cluster);
+    - ``cluster_diviso``, ``numerosita_cluster_diviso``: numero e dimensione del
+      cluster che si divide;
+    - ``numerosita_figlio_conservato`` (resta con il numero del padre) e
+      ``numerosita_nuovo_cluster`` (prende il numero K);
+    - ``distanza``: altezza del nodo che si divide (distanza della fusione
+      corrispondente);
+    - ``varianza_intracluster_prima`` (K − 1 cluster), ``varianza_intracluster``
+      (K cluster), ``riduzione_varianza_intracluster`` e ``r2`` = B / T.
+    """
+    etichette = _verifica_etichette(etichette)
+    matrice = _verifica_linkage(matrice_linkage, len(etichette))
+    matrice_valori = _matrice_finita(valori)
+    n = len(etichette)
+    if matrice_valori.shape[0] != n:
+        raise ValueError("valori deve avere una riga per ogni etichetta.")
+    if not isinstance(k_massimo, int) or isinstance(k_massimo, bool) or not 2 <= k_massimo <= n:
+        raise ValueError("k_massimo deve essere un intero tra 2 e il numero di etichette.")
+
+    membri = membri_nodi(matrice, n)
+    totale = calcola_varianza_totale(matrice_valori)
+    radici = dict(radici_per_partizione(matrice, k_massimo))
+    intra_precedente, _ = calcola_varianze_partizione(matrice_valori, [membri[radici[1][0]]])
+
+    storia = []
+    for k in range(2, k_massimo + 1):
+        prima, dopo = radici[k - 1], radici[k]
+        posizioni = [i for i in range(k - 1) if prima[i] != dopo[i]]
+        if len(posizioni) != 1:
+            raise RuntimeError(f"Divisione non univoca passando a K = {k}.")
+        posizione = posizioni[0]
+        padre = prima[posizione]
+        intra, tra = calcola_varianze_partizione(matrice_valori, [membri[r] for r in dopo])
+        verifica_scomposizione_varianza(intra, tra, totale)
+        storia.append(
+            {
+                "k": k,
+                "cluster_diviso": posizione + 1,
+                "numerosita_cluster_diviso": len(membri[padre]),
+                "numerosita_figlio_conservato": len(membri[dopo[posizione]]),
+                "numerosita_nuovo_cluster": len(membri[dopo[k - 1]]),
+                "distanza": float(matrice[padre - n, 2]),
+                "varianza_intracluster_prima": intra_precedente,
+                "varianza_intracluster": intra,
+                "riduzione_varianza_intracluster": intra_precedente - intra,
+                "r2": tra / totale if totale > 0 else 0.0,
+                "composizione": [[etichette[i] for i in membri[r]] for r in dopo],
+            }
+        )
+        intra_precedente = intra
+    return storia

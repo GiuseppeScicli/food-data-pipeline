@@ -251,6 +251,54 @@ Così un cluster che non si divide conserva numero e colore in tutti i
 dendrogrammi, e le colonne `composizione_cluster` e
 `numero_osservazioni_per_cluster` del CSV seguono la stessa numerazione.
 
+### 4.7 Lettura dall'alto: l'Excel delle divisioni
+
+L'algoritmo procede dal basso (fusioni, da n cluster a 1), ma per capire i gruppi
+conviene leggere il dendrogramma dall'alto: si parte da un solo cluster e a ogni
+K **un cluster si divide in due**. È lo stesso evento della fusione da K a K − 1,
+letto al contrario. Con la regola della sezione 4.6, passando da K − 1 a K:
+
+- il cluster diviso, con numero j, conserva il numero j per il figlio più
+  numeroso;
+- l'altro figlio diventa il **nuovo cluster K**;
+- tutti gli altri cluster restano identici, con lo stesso numero e lo stesso
+  colore.
+
+La distanza della divisione è l'altezza del nodo che si divide. La **riduzione di
+W** misura quanto la divisione rende i gruppi più omogenei, cioè quanto scende la
+varianza intracluster, e R² = B / T la quota di varianza spiegata dopo la
+divisione.
+
+Queste divisioni, da K = 2 a K = 16, sono raccolte in un file Excel di sola
+visualizzazione (sezione 7.5), utile per seguire la storia di un cluster da un
+foglio all'altro.
+
+Le divisioni da 2 a 16 nell'esecuzione attuale:
+
+| K | Cluster diviso (alimenti) | Resta nel cluster | Nuovo cluster K | Distanza | Riduzione di W | R² |
+|---:|---|---:|---:|---:|---:|---:|
+| 2 | 1 (766) | 650 | 116 | 144,57 | 464,28 | 0,444 |
+| 3 | 1 (650) | 556 | 94 | 131,69 | 225,26 | 0,660 |
+| 4 | 1 (556) | 554 | 2 | 94,78 | 14,07 | 0,673 |
+| 5 | 3 (94) | 73 | 21 | 86,01 | 88,07 | 0,757 |
+| 6 | 2 (116) | 97 | 19 | 67,37 | 11,37 | 0,768 |
+| 7 | 1 (554) | 479 | 75 | 63,44 | 70,69 | 0,836 |
+| 8 | 3 (73) | 50 | 23 | 61,78 | 16,58 | 0,852 |
+| 9 | 7 (75) | 71 | 4 | 49,94 | 4,55 | 0,856 |
+| 10 | 2 (97) | 82 | 15 | 49,20 | 9,84 | 0,865 |
+| 11 | 1 (479) | 448 | 31 | 45,24 | 19,52 | 0,884 |
+| 12 | 2 (82) | 70 | 12 | 41,74 | 7,44 | 0,891 |
+| 13 | 1 (448) | 242 | 206 | 39,35 | 47,41 | 0,936 |
+| 14 | 8 (23) | 16 | 7 | 38,20 | 3,47 | 0,940 |
+| 15 | 7 (71) | 40 | 31 | 37,16 | 7,21 | 0,947 |
+| 16 | 3 (50) | 48 | 2 | 36,92 | 1,77 | 0,948 |
+
+Le riduzioni di W maggiori si hanno a K = 2, 3, 5, 7 e 13; tranne quella a K = 5,
+riguardano tutte il grande cluster 1 (alimenti con valori bassi di tutti i
+nutrienti). Alcune divisioni,
+invece, staccano solo pochi alimenti estremi con un guadagno di omogeneità
+piccolo: a K = 4 (2 alimenti), K = 9 (4) e K = 16 (2).
+
 ## 5. Limiti e possibili estensioni
 
 - **Contenuto, non profilo**: i gruppi risentono dell'acqua (sezione 2.2).
@@ -383,6 +431,8 @@ file della stessa cartella.
 | `calcolo.py` | Linkage, varianze W/B/T e controllo di coerenza, numerosità, ricostruzione delle fusioni, numerazione dei cluster, nomi. |
 | `grafici.py` | Grafici degli indicatori e dendrogrammi colorati. |
 | `clustering_gerarchico.py` | Orchestrazione, scrittura di CSV e JSON, riga di comando. |
+| `excel_cluster.py` | Excel di sola visualizzazione delle divisioni da K = 2 a 16 (sezione 7.5). |
+| `palette.py` | Colori dei cluster, comuni a dendrogrammi ed Excel. |
 
 Il calcolo (`esegui_clustering`) riceve i dati già caricati e non accede al
 database: si può usare e testare con qualsiasi tabella alimenti × nutrienti.
@@ -415,6 +465,40 @@ Colonne di `fusioni_clustering.csv`:
 Le colonne con liste sono salvate come testo nel formato delle liste Python; per
 rileggerle da codice si usa `ast.literal_eval`.
 
+### 7.5 Excel delle divisioni
+
+```bash
+python -m analisi.macro.clustering.gerarchico.excel_cluster
+python -m analisi.macro.clustering.gerarchico.excel_cluster --k-min 2 --k-max 16 --metodo complete
+```
+
+Il file è
+`data/analysis/macronutrienti/clustering_gerarchico/<metodo>/fusioni_clustering/composizione_cluster_K{min}_K{max}.xlsx`.
+Serve **solo per la visualizzazione**: è generato dal codice, sovrascritto a ogni
+esecuzione e non va modificato a mano. Il comando è separato dal clustering:
+richiede pochi secondi perché ricalcola solo il linkage, non i dendrogrammi.
+
+Fogli:
+
+| Foglio | Contenuto |
+|---|---|
+| `Storia` | Una riga per K: cluster diviso e numerosità, cluster che resta e nuovo cluster K con le numerosità, distanza, W prima e dopo, riduzione di W, R². |
+| `K=2` … `K=16` | In alto la frase della divisione (per esempio "il cluster 2 (116 alimenti) si divide nel cluster 2 (97) e nel nuovo cluster 6 (19) alla distanza 67,37"), W e R². A sinistra l'elenco degli alimenti ordinato per cluster: cluster, codice, nome, proteine, lipidi, carboidrati. A destra il riepilogo per cluster: numerosità, medie dei tre nutrienti, origine (`invariato`, cluster che resta dopo la divisione, nuovo cluster). |
+
+Il numero di cluster è sempre su sfondo colorato con lo stesso colore dei
+dendrogrammi.
+
+Controlli eseguiti **prima** di scrivere il file (se uno fallisce non viene scritto
+nulla):
+
+- a ogni K ogni alimento sta in un solo cluster e i cluster sono K, non vuoti;
+- tra K − 1 e K cambia un solo cluster; i cluster j e K ricompongono il cluster j
+  di K − 1 e il numero j resta al figlio più numeroso;
+- le composizioni coincidono con `fusioni_clustering.csv` della stessa cartella.
+  Se non coincidono i dati sono cambiati dopo l'ultimo clustering e va rieseguito
+  `clustering_gerarchico`. Se il CSV non esiste il file viene generato e la
+  mancanza è segnalata.
+
 ### 7.4 Test
 
 ```bash
@@ -426,6 +510,7 @@ python -m pytest tests/analisi -q
 | `test_calcolo_macronutrienti.py` | `unit` | Varianze su casi calcolati a mano, T = W + B e suo fallimento, numerosità, fusioni e numerazione dei cluster, nomi. |
 | `test_caricamento_macronutrienti.py` | `integration` | Su SQLite in memoria: esclusione dei cotti e delle bevande alcoliche (contate a parte, non come errori), nutrienti non selezionati ignorati, tracce, motivi di esclusione, blocco per riga di cottura mancante, categoria inesistente o nutriente assente dal catalogo. |
 | `test_clustering_macronutrienti.py` | `smoke` | Esecuzione completa su dati sintetici in una cartella temporanea, stati `non_eseguito` e `fallito`, riga di comando. |
+| `test_excel_cluster.py` | `unit`, `smoke` | Storia delle divisioni su un caso calcolato a mano; rifiuto di storie incoerenti; Excel generato e coerente con il CSV (fogli, numerazione, colori, conteggi); CSV assente segnalato; CSV diverso blocca senza scrivere; riga di comando. |
 
 Nessun test si collega a PostgreSQL: SQLite verifica le query, non il
 comportamento specifico di PostgreSQL (per esempio la transazione di sola
