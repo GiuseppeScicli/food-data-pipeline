@@ -1,4 +1,13 @@
-from sqlalchemy import Column, Float, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    Column,
+    Float,
+    ForeignKey,
+    Integer,
+    String,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import relationship
 
 from app.core.database import Base
@@ -47,6 +56,13 @@ class Angrafica_alimenti(Base):
     )
     corpoaltri = relationship(
         "Corpoaltri", back_populates="alimento", uselist=False,
+        cascade="all, delete-orphan",
+    )
+    cottura = relationship(
+        "CotturaAlimento",
+        back_populates="alimento",
+        foreign_keys="CotturaAlimento.codice_alimento",
+        uselist=False,
         cascade="all, delete-orphan",
     )
 
@@ -491,3 +507,55 @@ class Tecnica(Base):
     valori_grassi = relationship("Valore_grasso", back_populates="tecnica")
     valori_zuccheri = relationship("Valore_zucchero", back_populates="tecnica")
     valori_altri = relationship("Valore_altro", back_populates="tecnica")
+
+
+class CotturaAlimento(Base):
+    """Stato di cottura di un alimento e, se cotto, l'alimento crudo di riferimento.
+
+    Una riga per ogni alimento dell'anagrafica. Più alimenti cotti possono
+    riferirsi allo stesso crudo. Che il crudo di riferimento non sia a sua
+    volta cotto è verificato dall'importazione e dai controlli, non da un
+    vincolo del database.
+    """
+
+    __tablename__ = "cottura_alimento"
+    __table_args__ = (
+        CheckConstraint(
+            "(stato_cottura AND codice_alimento_crudo IS NOT NULL) "
+            "OR (NOT stato_cottura AND codice_alimento_crudo IS NULL)",
+            name="ck_cottura_alimento_crudo_coerente",
+        ),
+        CheckConstraint(
+            "codice_alimento_crudo <> codice_alimento",
+            name="ck_cottura_alimento_crudo_diverso",
+        ),
+    )
+
+    codice_alimento = Column(
+        String(6),
+        ForeignKey(
+            "anagrafica_alimenti.codice_alimento",
+            name="fk_cottura_alimento_codice_alimento",
+        ),
+        primary_key=True,
+    )
+    stato_cottura = Column(Boolean, nullable=False)
+    codice_alimento_crudo = Column(
+        String(6),
+        ForeignKey(
+            "anagrafica_alimenti.codice_alimento",
+            name="fk_cottura_alimento_codice_alimento_crudo",
+        ),
+        nullable=True,
+        index=True,
+    )
+
+    alimento = relationship(
+        "Angrafica_alimenti",
+        back_populates="cottura",
+        foreign_keys=[codice_alimento],
+    )
+    alimento_crudo = relationship(
+        "Angrafica_alimenti",
+        foreign_keys=[codice_alimento_crudo],
+    )
