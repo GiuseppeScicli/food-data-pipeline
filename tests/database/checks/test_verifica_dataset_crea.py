@@ -252,7 +252,7 @@ def test_provenienza_confronta_manifest_e_stato_certificato(tmp_path, modifica):
     sorgente.write_bytes(b"originale")
     manifest = tmp_path / "manifest.json"
     manifest.write_text(json.dumps({"sorgente.csv": hashlib.sha256(b"originale").hexdigest()}), encoding="utf-8")
-    snapshot = {"tabelle": {"tabella": {"righe": 1, "sha256": "impronta"}}, "sequenze": []}
+    snapshot = {"tabelle": {"tecnica": {"righe": 1, "sha256": "impronta"}}, "sequenze": []}
     caricamento = tmp_path / "step7.json"
     caricamento.write_text(json.dumps({
         "manifest_sorgenti": str(manifest), "stato_finale": snapshot,
@@ -261,11 +261,64 @@ def test_provenienza_confronta_manifest_e_stato_certificato(tmp_path, modifica):
     if modifica == "sorgente":
         sorgente.write_bytes(b"modificato")
     elif modifica == "database":
-        snapshot["tabelle"]["tabella"]["righe"] = 2
+        snapshot["tabelle"]["tecnica"]["righe"] = 2
     report = {"controlli": {}, "errori": []}
     modulo._provenienza(caricamento, snapshot, report, tmp_path)
     assert report["controlli"]["caricamento_step7"]["esito"] == ("superato" if modifica is None else "fallito")
     assert bool(report["errori"]) == (modifica is not None)
+
+
+def _provenienza_con_snapshot(tmp_path, certificato, attuale):
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text("{}", encoding="utf-8")
+    caricamento = tmp_path / "step7.json"
+    caricamento.write_text(json.dumps({
+        "manifest_sorgenti": str(manifest), "stato_finale": certificato,
+        "stato": "completato", "id_esecuzione": "verifica-tabelle-crea",
+    }), encoding="utf-8")
+    report = {"controlli": {}, "errori": []}
+    modulo._provenienza(caricamento, attuale, report, tmp_path)
+    return report["controlli"]["caricamento_step7"]
+
+
+def _snapshot_crea(**sovrascritture):
+    tabelle = {nome: {"righe": 1, "sha256": nome} for nome in sorted(modulo.TABELLE_CREA)}
+    tabelle["alembic_version"] = {"righe": 1, "sha256": "9c4a2f0d7e61"}
+    tabelle.update(sovrascritture)
+    sequenze = [{"sequencename": "tecnica_id_seq", "last_value": 38}]
+    return {"tabelle": tabelle, "sequenze": sequenze}
+
+
+@pytest.mark.regression
+def test_provenienza_ignora_tabelle_non_crea_e_alembic_version(tmp_path):
+    attuale = _snapshot_crea(
+        alembic_version={"righe": 1, "sha256": "b7d3e5a1c924"},
+        cottura_alimento={"righe": 900, "sha256": "cottura"},
+    )
+    attuale["sequenze"].append({"sequencename": "nuova_tabella_id_seq", "last_value": 5})
+
+    risultato = _provenienza_con_snapshot(tmp_path, _snapshot_crea(), attuale)
+
+    assert risultato["esito"] == "superato"
+    assert risultato["tabelle_confrontate"] == 23
+    assert risultato["tabelle_escluse"] == ["alembic_version", "cottura_alimento"]
+
+
+@pytest.mark.regression
+@pytest.mark.parametrize("modifica", ["contenuto", "tabella_mancante", "sequenza"])
+def test_provenienza_rileva_ancora_modifiche_alle_tabelle_crea(tmp_path, modifica):
+    attuale = _snapshot_crea()
+    if modifica == "contenuto":
+        attuale["tabelle"]["valore_minerale"] = {"righe": 2, "sha256": "alterata"}
+    elif modifica == "tabella_mancante":
+        del attuale["tabelle"]["anagrafica_alimenti"]
+    else:
+        attuale["sequenze"][0]["last_value"] = 39
+
+    risultato = _provenienza_con_snapshot(tmp_path, _snapshot_crea(), attuale)
+
+    assert risultato["esito"] == "fallito"
+    assert risultato["database_e_sequenze_identici"] is False
 
 
 def test_provenienza_non_legge_sorgenti_esterne_alla_radice(tmp_path):

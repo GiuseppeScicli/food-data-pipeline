@@ -121,10 +121,13 @@ provata su PostgreSQL prima dell'applicazione a `nutrizione_db`.
 
 ## Effetto sulla verifica finale CREA
 
-`verifica_dataset_crea` confronta l'impronta di **tutte** le tabelle con lo stato
-certificato del [caricamento applicativo](12_caricamento_applicativo.md). Dopo
-questa modifica il controllo `caricamento_step7` risulta fallito perché
-differiscono `alembic_version` e la nuova `cottura_alimento`. Tutte le tabelle
-CREA, le sequenze e i file sorgente sono identici allo stato certificato e gli
-altri controlli della verifica sono superati. Il fallimento è quindi atteso,
-ma la verifica andrebbe aggiornata per confrontare solo le tabelle CREA.
+`verifica_dataset_crea` confrontava l'impronta di **tutte** le tabelle con lo
+stato certificato del [caricamento applicativo](12_caricamento_applicativo.md):
+dopo questa modifica il controllo `caricamento_step7` falliva perché
+differivano `alembic_version` e la nuova `cottura_alimento`, pur con tabelle
+CREA, sequenze e file sorgente identici allo stato certificato.
+
+Il confronto è stato quindi limitato alle tabelle e alle sequenze CREA (vedi
+[Verifica finale](13_verifica_finale.md#riconciliazione-con-lo-step-7)). La
+verifica rieseguita risulta `verificato`, con zero errori, 23 tabelle
+confrontate ed escluse `alembic_version` e `cottura_alimento`.

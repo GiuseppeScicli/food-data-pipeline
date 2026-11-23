@@ -117,6 +117,16 @@ dell'esecuzione `53e47c72-b3ba-4a98-aa6e-a7421e31cc5b`, senza modifiche a dati,
 sequenze o revisione Alembic. L'idempotenza delle riesecuzioni è documentata
 anche nel [caricamento applicativo](12_caricamento_applicativo.md).
 
+Dal 23 novembre 2026 il confronto con lo stato certificato è limitato alle 23
+tabelle CREA (anagrafica, sette corpi, sette cataloghi, sette tabelle dei valori
+e tecniche) e alle relative sequenze. `alembic_version` e le tabelle applicative
+aggiunte in seguito, come `cottura_alimento`, sono escluse ed elencate nel
+report in `tabelle_escluse`: una nuova migrazione non invalida più la
+certificazione, mentre qualunque modifica, aggiunta o rimozione di righe nelle
+tabelle CREA continua a farla fallire. La verifica rieseguita dopo la creazione
+di `cottura_alimento` è risultata `verificato`, con zero errori e tutti i
+controlli superati.
+
 ## Esecuzione e report
 
 ```powershell

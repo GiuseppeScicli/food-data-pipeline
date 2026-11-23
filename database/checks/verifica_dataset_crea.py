@@ -38,6 +38,14 @@ CLASSI = {
     "corpozuccheri": ("corpozuccheri", "zucchero", "nome_zucchero", "valore_zucchero"),
     "corpoaltri": ("corpoaltri", "altro", "nome_altro", "valore_altro"),
 }
+# Tabelle e sequenze certificate dal caricamento CREA: la provenienza confronta
+# solo queste, così tabelle applicative successive (es. cottura_alimento) e
+# alembic_version non invalidano la certificazione dei dati CREA.
+TABELLE_CREA = frozenset(
+    {"anagrafica_alimenti", "tecnica"}
+    | {tabella for classe in CLASSI.values() for tabella in (classe[0], classe[1], classe[3])}
+)
+SEQUENZE_CREA = frozenset(f"{tabella}_id_seq" for tabella in TABELLE_CREA)
 CAMPI_VALORE = (
     "valore", "valore_testuale", "min", "max", "valore_porzione",
     "valore_porzione_testuale", "origine_dato", "referenze",
@@ -365,6 +373,15 @@ def _snapshot(connessione, schema):
     return dati, {"tabelle": tabelle, "sequenze": sequenze}
 
 
+def _impronta_crea(snapshot):
+    """Restringe uno snapshot alle tabelle e alle sequenze CREA."""
+    return {
+        "tabelle": {nome: dati for nome, dati in snapshot["tabelle"].items() if nome in TABELLE_CREA},
+        "sequenze": [sequenza for sequenza in snapshot["sequenze"]
+                     if sequenza["sequencename"] in SEQUENZE_CREA],
+    }
+
+
 def _provenienza(percorso, snapshot, report, radice):
     if percorso is None or not percorso.is_file():
         report["controlli"]["caricamento_step7"] = {"esito": "non_disponibile"}
@@ -382,7 +399,8 @@ def _provenienza(percorso, snapshot, report, radice):
         if not sorgente.is_file() or hashlib.sha256(sorgente.read_bytes()).hexdigest() != impronta:
             diverse.append(nome)
     stato_finale = caricamento["stato_finale"]
-    database_uguale = snapshot["tabelle"] == stato_finale["tabelle"] and snapshot["sequenze"] == stato_finale["sequenze"]
+    database_uguale = _impronta_crea(snapshot) == _impronta_crea(stato_finale)
+    tabelle_escluse = sorted((set(snapshot["tabelle"]) | set(stato_finale["tabelle"])) - TABELLE_CREA)
     errori_fasi = []
     fasi = caricamento.get("fasi", [])
     nomi_fasi = {f"{prefisso}_{azione}" for prefisso in ("corpi", "valori")
@@ -417,6 +435,7 @@ def _provenienza(percorso, snapshot, report, radice):
         "esito": "superato" if valido else "fallito", "id_esecuzione": caricamento["id_esecuzione"],
         "file_manifest": len(manifest), "sorgenti_discordanti": diverse,
         "database_e_sequenze_identici": database_uguale,
+        "tabelle_confrontate": len(TABELLE_CREA), "tabelle_escluse": tabelle_escluse,
         "report_fasi_verificati": len(fasi), "errori_fasi": errori_fasi,
     }
     if not valido:

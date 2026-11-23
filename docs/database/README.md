@@ -33,9 +33,9 @@ rieseguibile e adatta a evoluzioni future.
   66 anagrafici e 21 nutrizionali.
 - Stato di cottura: tabella `cottura_alimento` popolata con 900 righe, di cui
   121 alimenti cotti collegati al rispettivo crudo; controllo superato.
-- Verifica finale CREA: il controllo `caricamento_step7` ora fallisce in modo
-  atteso, perché differiscono solo `alembic_version` e `cottura_alimento`
-  (vedi [Stato di cottura](14_cottura_alimenti.md#effetto-sulla-verifica-finale-crea)).
+- Verifica finale CREA: il confronto con lo stato certificato è limitato alle
+  23 tabelle CREA; rieseguita dopo `cottura_alimento`, risulta `verificato`
+  con zero errori (vedi [Verifica finale](13_verifica_finale.md#riconciliazione-con-lo-step-7)).
 
 ## Indice
 
