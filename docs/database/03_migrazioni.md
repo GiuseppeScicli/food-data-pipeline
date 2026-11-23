@@ -100,6 +100,25 @@ Restano presenti 900 anagrafiche, 900 `corponutriente`, 123 elementi nei
 cataloghi e 38 tecniche. Questa migrazione prepara lo schema; il caricamento
 dei corpi facoltativi e dei valori appartiene agli step successivi.
 
+### `b7d3e5a1c924` — Tabella `cottura_alimento`
+
+Applicata il 23 novembre 2026, dopo la revisione `9c4a2f0d7e61`. Crea la
+tabella `cottura_alimento` con chiave primaria, due chiavi esterne verso
+`anagrafica_alimenti`, i vincoli `ck_cottura_alimento_crudo_coerente` e
+`ck_cottura_alimento_crudo_diverso` e l'indice
+`ix_cottura_alimento_codice_alimento_crudo`. Non modifica tabelle esistenti.
+Il downgrade rimuove indice e tabella, con i dati eventualmente presenti.
+
+Verifiche eseguite:
+
+- test su SQLite: upgrade, schema conforme al modello, downgrade;
+- SQL PostgreSQL generato in modalità offline per upgrade e downgrade;
+- applicazione a `nutrizione_db` e confronto con i modelli: nessuna differenza.
+
+A differenza della `9c4a2f0d7e61`, non è stata provata su una copia PostgreSQL
+isolata prima dell'applicazione. Contenuto e popolamento in
+[Stato di cottura degli alimenti](14_cottura_alimenti.md).
+
 ## Comandi operativi
 
 Stato corrente:

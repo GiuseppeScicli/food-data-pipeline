@@ -22,6 +22,10 @@ ANAGRAFICA_ALIMENTI
 
 CORPO 1 ── N VALORE_* N ── 1 ELEMENTO
                        N ── 1 TECNICA
+
+ANAGRAFICA_ALIMENTI
+  ├── 1 ── 1    COTTURA_ALIMENTO   (codice_alimento)
+  └── 1 ── 0..N COTTURA_ALIMENTO   (codice_alimento_crudo)
 ```
 
 ## Anagrafica degli alimenti
@@ -106,6 +110,16 @@ La migrazione `9c4a2f0d7e61` ha aggiunto le nuove colonne nullable:
   preservando gli altri campi disponibili.
 
 Quantità e unità della porzione rimangono nel corpo nutrizionale.
+
+## Stato di cottura
+
+La tabella `cottura_alimento` ha una riga per alimento, con chiave primaria
+`codice_alimento`. `stato_cottura` (booleano obbligatorio) indica se l'alimento è
+la versione cotta di un crudo presente nell'anagrafica; `codice_alimento_crudo`
+indica quel crudo ed è vuoto per gli alimenti non cotti. Entrambi i codici sono
+chiavi esterne verso `anagrafica_alimenti`. Due vincoli CHECK impongono la
+coerenza fra stato e crudo e impediscono il collegamento di un alimento a sé
+stesso. Dettagli in [Stato di cottura degli alimenti](14_cottura_alimenti.md).
 
 ## Cancellazioni ORM
 

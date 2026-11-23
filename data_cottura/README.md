@@ -2,8 +2,9 @@
 
 Individua gli alimenti dell'anagrafica che sono la versione cotta di un alimento
 presente anche crudo e, per ciascuno, il codice dell'alimento crudo di riferimento.
-Il risultato è un file Excel da controllare; il caricamento nel database (tabella,
-migrazione e seed) è una fase successiva.
+Il risultato è un file Excel da controllare, poi caricato nella tabella
+`cottura_alimento` da `database/seeds/import_cottura_alimenti.py`; flusso completo in
+[Stato di cottura degli alimenti](../docs/database/14_cottura_alimenti.md).
 
 ## Colonne
 
