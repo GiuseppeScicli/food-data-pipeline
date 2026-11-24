@@ -1,6 +1,6 @@
 # Excel degli abbinamenti
 
-File: `data/analysis/macronutrienti/clustering_confronto/abbinamenti_cluster_K2_K16.xlsx`.
+File: `data/analysis/macronutrienti/clustering_confronto/abbinamenti_cluster_K2_K65.xlsx`.
 
 Mette uno accanto all'altro i cluster dei due metodi abbinati dall'assegnazione
 ungherese (le stesse coppie usate per la [quota concordante](02_metodo.md#quota-concordante)).
@@ -10,7 +10,7 @@ ogni esecuzione; viene scritto solo se tutte le verifiche sono superate.
 ## Abbinamenti e coppie deboli
 
 Con K uguale nei due metodi ogni cluster k-means riceve esattamente un cluster
-gerarchico (K coppie per K, 135 in tutto da K = 2 a 16). L'abbinamento
+gerarchico (K coppie per K, 2144 in tutto da K = 2 a 65). L'abbinamento
 massimizza gli alimenti in comune **nel complesso**, quindi una singola coppia
 può avere pochi alimenti in comune o nessuno: succede quando il gerarchico isola
 gruppi di pochi alimenti che il k-means non riconosce come gruppo a sé.
@@ -27,7 +27,7 @@ in quel caso i due cluster non vanno letti come "lo stesso gruppo".
   alimenti di ciascuno, `In comune`, `Solo k-means`, `Solo gerarchico`,
   `Jaccard`, `Debole` ("sì") e i centroidi dei due cluster (g per 100 g). Le
   coppie deboli hanno la riga rosata.
-- **K=2 … K=16**: un blocco per coppia, uno sotto l'altro, separati da una riga
+- **K=2 … K=65**: un blocco per coppia, uno sotto l'altro, separati da una riga
   vuota.
   - titolo del blocco: i due cluster con le numerosità, alimenti in comune,
     Jaccard ed eventuale "abbinamento debole" (in rosso);

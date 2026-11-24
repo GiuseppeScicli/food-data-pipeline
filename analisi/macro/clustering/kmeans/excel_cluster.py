@@ -1,15 +1,16 @@
-"""Excel di sola visualizzazione delle partizioni k-means da K = 2 a K = 16.
+"""Excel di sola visualizzazione delle partizioni k-means da K = 2 a K = 65.
 
 Il file è generato solo da questo modulo e sovrascritto a ogni esecuzione: non va
 modificato a mano. Ha la stessa struttura dell'Excel del clustering gerarchico
-(``composizione_cluster_K2_K16_gerarchico.xlsx``) per il confronto diretto: un foglio
+(``composizione_cluster_K2_K65_gerarchico.xlsx``) per il confronto diretto: un foglio
 "Riepilogo" e un foglio per K, con gli stessi colori e la stessa numerazione del
-grafico 3D e del CSV delle partizioni.
+grafico 3D e del CSV delle partizioni. Il riepilogo per cluster riporta anche le
+varianze dei nutrienti, la varianza e la deviazione standard totali intragruppo.
 
 Uso (dalla radice del repository, legge il database in sola lettura):
 
     python -m analisi.macro.clustering.kmeans.excel_cluster
-    python -m analisi.macro.clustering.kmeans.excel_cluster --k-min 2 --k-max 16
+    python -m analisi.macro.clustering.kmeans.excel_cluster --k-min 2 --k-max 65
 
 Prima di scrivere il file verifica che:
 - a ogni K ci siano K cluster non vuoti e ogni alimento compaia in un solo cluster;
@@ -39,11 +40,15 @@ from scipy.optimize import linear_sum_assignment
 from analisi.macro.clustering.gerarchico.caricamento import DatiMacronutrienti, carica_macronutrienti
 from analisi.macro.clustering.gerarchico.excel_cluster import (
     FONT_TITOLO,
+    NOTA_DISPERSIONE,
     _cella_cluster,
     _intestazione,
     _larghezze,
     _numero,
     _nutrienti,
+    larghezze_riepilogo_cluster,
+    scrivi_riga_riepilogo_cluster,
+    titoli_riepilogo_cluster,
 )
 from analisi.macro.clustering.gerarchico.palette import PALETTE
 from analisi.macro.clustering.kmeans.calcolo import (
@@ -205,29 +210,22 @@ def _foglio_k(libro, voce, precedente, dati, nutrienti):
             riga += 1
 
     inizio = 4 + len(nutrienti) + 1
-    _intestazione(
-        foglio, 5, inizio,
-        ["Cluster", "Alimenti", *[f"Media {n}" for n in etichette_nutrienti], "Origine"],
-    )
+    foglio.cell(4, inizio, NOTA_DISPERSIONE)
+    _intestazione(foglio, 5, inizio, titoli_riepilogo_cluster(etichette_nutrienti))
     composizione_precedente = [set(c) for c in precedente["composizione_cluster"]]
     for numero, cluster in enumerate(voce["composizione_cluster"], start=1):
-        r = 5 + numero
-        _cella_cluster(foglio.cell(r, inizio), numero)
-        foglio.cell(r, inizio + 1, len(cluster))
-        medie = tabella.loc[cluster, nutrienti].mean()
-        for j, nutriente in enumerate(nutrienti):
-            foglio.cell(r, inizio + 2 + j, float(medie[nutriente])).number_format = "0.00"
         origine = voce["origine_cluster"][numero - 1]
         invariato = numero < k and set(cluster) == composizione_precedente[numero - 1]
-        foglio.cell(r, inizio + 2 + len(nutrienti), _testo_origine(numero, k, origine, invariato))
+        scrivi_riga_riepilogo_cluster(
+            foglio, 5 + numero, inizio, numero,
+            tabella.loc[cluster, nutrienti].to_numpy(dtype=float),
+            _testo_origine(numero, k, origine, invariato),
+        )
 
     foglio.freeze_panes = "A6"
     larghezze = {"A": 9, "B": 9, "C": 48}
     larghezze.update({get_column_letter(4 + j): 16 for j in range(len(nutrienti))})
-    larghezze[get_column_letter(inizio)] = 9
-    larghezze[get_column_letter(inizio + 1)] = 9
-    larghezze.update({get_column_letter(inizio + 2 + j): 22 for j in range(len(nutrienti))})
-    larghezze[get_column_letter(inizio + 2 + len(nutrienti))] = 60
+    larghezze.update(larghezze_riepilogo_cluster(inizio, len(nutrienti), 60))
     _larghezze(foglio, larghezze)
 
 

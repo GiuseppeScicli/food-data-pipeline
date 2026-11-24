@@ -6,7 +6,7 @@ k-means di scikit-learn (`sklearn.cluster.KMeans`). Usa **gli stessi dati, le
 stesse variabili e lo stesso stile di output** del
 [clustering gerarchico](../clustering_gerarchico/README.md), per confrontare
 direttamente i due metodi: K da 1 a 65 nel CSV e nei grafici degli indicatori
-(come il gerarchico), K da 2 a 16 nell'Excel e nel grafico 3D.
+(come il gerarchico), K da 2 a 65 nell'Excel e da 2 a 16 nel grafico 3D.
 
 Il modulo è in [`analisi/macro/clustering/kmeans/`](../../../analisi/macro/clustering/kmeans/).
 
@@ -18,11 +18,12 @@ Il modulo è in [`analisi/macro/clustering/kmeans/`](../../../analisi/macro/clus
   **766 usati**, gli stessi del gerarchico (controllo automatico superato).
 - Partizioni da K = 1 a 65 (più K = 66 di supporto per le variazioni di W);
   T = W + B verificata a ogni K. Un avviso: W non diminuisce da K = 63 a 64
-  (+0,7 %, ottimo locale; nessun effetto sui K fino a 16).
+  (+0,7 %, ottimo locale; nessun effetto sui K fino a 63).
 - Output dell'ultima esecuzione (23 novembre 2026, `nutrizione_db`): CSV delle
   partizioni (K = 1..65), 2 grafici degli indicatori (K = 1..65), grafico 3D
-  interattivo (K = 2..16) ed Excel `composizione_cluster_K2_K16_kmeans.xlsx`.
-- Il confronto quantitativo con il gerarchico (ARI e AMI per K = 2..16) è
+  interattivo (K = 2..16) ed Excel `composizione_cluster_K2_K65_kmeans.xlsx`
+  (con varianze per cluster, generato il 24 novembre 2026).
+- Il confronto quantitativo con il gerarchico (ARI e AMI per K = 2..65) è
   un'analisi a sé: [Confronto k-means vs gerarchico](../confronto_kmeans_gerarchico/README.md).
 - La scelta di K e l'interpretazione dei gruppi restano da fare: vedi
   [Limiti e sviluppi](05_limiti_e_sviluppi.md).

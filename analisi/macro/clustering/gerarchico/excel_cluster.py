@@ -1,13 +1,16 @@
-"""Excel di sola visualizzazione delle partizioni da K = 2 a K = 16 e delle divisioni.
+"""Excel di sola visualizzazione delle partizioni da K = 2 a K = 65 e delle divisioni.
 
 Il file è generato solo da questo modulo e sovrascritto a ogni esecuzione: non va
 modificato a mano. Il dendrogramma è letto dall'alto (divisioni), con la stessa
-numerazione e gli stessi colori dei dendrogrammi e del CSV delle fusioni.
+numerazione e gli stessi colori dei dendrogrammi e del CSV delle fusioni. Nel
+riepilogo per cluster di ogni foglio K ci sono numerosità, centroide (medie),
+varianza di ogni nutriente, varianza totale intragruppo e deviazione standard
+totale intragruppo (varianze di popolazione, divisore n_k).
 
 Uso (dalla radice del repository, legge il database in sola lettura):
 
     python -m analisi.macro.clustering.gerarchico.excel_cluster
-    python -m analisi.macro.clustering.gerarchico.excel_cluster --k-min 2 --k-max 16 --metodo complete
+    python -m analisi.macro.clustering.gerarchico.excel_cluster --k-min 2 --k-max 65 --metodo complete
 
 Prima di scrivere il file verifica che:
 - a ogni K ogni alimento compaia in un solo cluster;
@@ -26,12 +29,17 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-from analisi.macro.clustering.gerarchico.calcolo import calcola_linkage, storia_divisioni
+from analisi.macro.clustering.gerarchico.calcolo import (
+    calcola_dispersione_cluster,
+    calcola_linkage,
+    storia_divisioni,
+)
 from analisi.macro.clustering.gerarchico.caricamento import DatiMacronutrienti, carica_macronutrienti
 from analisi.macro.clustering.gerarchico.clustering_gerarchico import (
     CARTELLA_BASE_OUTPUT,
@@ -42,7 +50,7 @@ from analisi.macro.clustering.gerarchico.palette import PALETTE
 
 
 K_MIN_PREDEFINITO = 2
-K_MAX_PREDEFINITO = 16
+K_MAX_PREDEFINITO = 65
 SOTTOCARTELLA = "fusioni_clustering"
 
 CSV_COINCIDE = "coincide"
@@ -166,6 +174,49 @@ def _larghezze(foglio, larghezze):
         foglio.column_dimensions[colonna].width = larghezza
 
 
+NOTA_DISPERSIONE = (
+    "Varianze di popolazione (divisore n_k) intorno al centroide del cluster; la varianza "
+    "totale intragruppo è la somma delle varianze dei nutrienti e W = Σ (n_k / n) · varianza totale."
+)
+
+
+def titoli_riepilogo_cluster(etichette_nutrienti) -> list[str]:
+    """Intestazioni del riepilogo per cluster, condivise con l'Excel del k-means."""
+    return [
+        "Cluster", "Alimenti",
+        *[f"Media {n}" for n in etichette_nutrienti],
+        *[f"Varianza {n.replace('(g/100 g)', '((g/100 g)²)')}" for n in etichette_nutrienti],
+        "Varianza totale intragruppo ((g/100 g)²)",
+        "Deviazione standard totale intragruppo (g/100 g)",
+        "Origine",
+    ]
+
+
+def scrivi_riga_riepilogo_cluster(foglio, riga, colonna, numero, valori_cluster, origine) -> None:
+    """Scrive numero, numerosità, medie, varianze, varianza e deviazione standard totali, origine."""
+    matrice = np.asarray(valori_cluster, dtype=float)
+    dispersione = calcola_dispersione_cluster(matrice)
+    _cella_cluster(foglio.cell(riga, colonna), numero)
+    foglio.cell(riga, colonna + 1, len(matrice))
+    numeri = [
+        *[float(v) for v in matrice.mean(axis=0)],
+        *dispersione["varianze"],
+        dispersione["varianza_totale"],
+        dispersione["deviazione_standard_totale"],
+    ]
+    for j, valore in enumerate(numeri):
+        foglio.cell(riga, colonna + 2 + j, valore).number_format = "0.00"
+    foglio.cell(riga, colonna + 2 + len(numeri), origine)
+
+
+def larghezze_riepilogo_cluster(colonna, numero_nutrienti, larghezza_origine) -> dict:
+    larghezze = {get_column_letter(colonna): 9, get_column_letter(colonna + 1): 9}
+    numerici = 2 * numero_nutrienti + 2
+    larghezze.update({get_column_letter(colonna + 2 + j): 22 for j in range(numerici)})
+    larghezze[get_column_letter(colonna + 2 + numerici)] = larghezza_origine
+    return larghezze
+
+
 def _foglio_storia(libro, storia):
     foglio = libro.active
     foglio.title = "Storia"
@@ -233,33 +284,24 @@ def _foglio_k(libro, voce, dati, nutrienti):
 
     # Riepilogo per cluster (colonne a destra dell'elenco).
     inizio = 4 + len(nutrienti) + 1
-    _intestazione(
-        foglio, 5, inizio,
-        ["Cluster", "Alimenti", *[f"Media {n}" for n in etichette_nutrienti], "Origine"],
-    )
+    foglio.cell(4, inizio, NOTA_DISPERSIONE)
+    _intestazione(foglio, 5, inizio, titoli_riepilogo_cluster(etichette_nutrienti))
     for numero, cluster in enumerate(voce["composizione"], start=1):
-        r = 5 + numero
-        _cella_cluster(foglio.cell(r, inizio), numero)
-        foglio.cell(r, inizio + 1, len(cluster))
-        medie = tabella.loc[cluster, nutrienti].mean()
-        for j, nutriente in enumerate(nutrienti):
-            cella = foglio.cell(r, inizio + 2 + j, float(medie[nutriente]))
-            cella.number_format = "0.00"
         if numero == voce["cluster_diviso"]:
             origine = f"resta dopo la divisione del cluster {numero}"
         elif numero == k:
             origine = f"nuovo, dalla divisione del cluster {voce['cluster_diviso']}"
         else:
             origine = "invariato"
-        foglio.cell(r, inizio + 2 + len(nutrienti), origine)
+        scrivi_riga_riepilogo_cluster(
+            foglio, 5 + numero, inizio, numero,
+            tabella.loc[cluster, nutrienti].to_numpy(dtype=float), origine,
+        )
 
     foglio.freeze_panes = "A6"
     larghezze = {"A": 9, "B": 9, "C": 48}
     larghezze.update({get_column_letter(4 + j): 16 for j in range(len(nutrienti))})
-    larghezze[get_column_letter(inizio)] = 9
-    larghezze[get_column_letter(inizio + 1)] = 9
-    larghezze.update({get_column_letter(inizio + 2 + j): 22 for j in range(len(nutrienti))})
-    larghezze[get_column_letter(inizio + 2 + len(nutrienti))] = 42
+    larghezze.update(larghezze_riepilogo_cluster(inizio, len(nutrienti), 42))
     _larghezze(foglio, larghezze)
 
 

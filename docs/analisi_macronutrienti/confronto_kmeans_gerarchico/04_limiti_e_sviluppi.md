@@ -37,7 +37,7 @@
 
 | Versione | Confronto | Alimenti | Note |
 |---|---|---:|---|
-| 1 (attuale) | k-means (versione 1) contro gerarchico `complete` (versione 2), K = 2..16 | 766 | Prima versione: ARI, AMI, quota concordante, matrici 15 × 15, contingenze, grafico di ARI e AMI. Aggiunti poi l'Excel degli abbinamenti e il grafico 3D delle coppie abbinate. |
+| 1 (attuale) | k-means (versione 1) contro gerarchico `complete` (versione 2), K = 2..65 | 766 | Prima versione: ARI, AMI, quota concordante, matrici 15 × 15, contingenze, grafico di ARI e AMI. Aggiunti poi l'Excel degli abbinamenti e il grafico 3D delle coppie abbinate. Esteso il 24 novembre 2026 a K = 2..65 (matrici 64 × 64); la pagina 3D resta a K = 2..16. |
 
 ---
 

@@ -35,7 +35,7 @@
 
 | Versione | Variabili | Alimenti usati | Note |
 |---|---|---:|---|
-| 1 (attuale) | Proteine, Lipidi, Carboidrati disponibili | 766 | Prima versione, allineata alla versione 2 del gerarchico: K = 1..65 per CSV e grafici, K = 2..16 per Excel e grafico 3D. Sostituisce il prototipo `clustering/k-means/a.py`, rimosso (non escludeva i cotti e usava il nome come chiave). |
+| 1 (attuale) | Proteine, Lipidi, Carboidrati disponibili | 766 | Prima versione, allineata alla versione 2 del gerarchico: K = 1..65 per CSV e grafici, K = 2..16 per Excel e grafico 3D (Excel esteso poi a K = 2..65 con le varianze per cluster; il grafico 3D resta a 2..16). Sostituisce il prototipo `clustering/k-means/a.py`, rimosso (non escludeva i cotti e usava il nome come chiave). |
 
 ---
 

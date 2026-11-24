@@ -87,9 +87,10 @@ W** misura quanto la divisione rende i gruppi più omogenei, cioè quanto scende
 varianza intracluster, e R² = B / T la quota di varianza spiegata dopo la
 divisione.
 
-Queste divisioni, da K = 2 a K = 16, sono raccolte in un file Excel di sola
+Queste divisioni, da K = 2 a K = 65, sono raccolte in un file Excel di sola
 visualizzazione ([Excel delle divisioni](07_excel_divisioni.md)), utile per seguire la storia di un cluster da un
-foglio all'altro.
+foglio all'altro; per ogni cluster riporta anche centroide, varianze dei
+nutrienti, varianza e deviazione standard totali intragruppo.
 
 Le divisioni da K = 2 a 16 dell'esecuzione attuale sono in [Risultati](04_risultati.md#divisioni-da-k--2-a-16).
 

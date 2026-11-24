@@ -153,10 +153,39 @@ def test_k_non_validi_non_eseguono(dati, tmp_path, k_min, k_max):
 
 @pytest.mark.unit
 def test_costanti_allineate_agli_excel_dei_due_metodi():
-    assert (modulo.K_MIN_PREDEFINITO, modulo.K_MAX_PREDEFINITO) == (2, 16)
+    assert (modulo.K_MIN_PREDEFINITO, modulo.K_MAX_PREDEFINITO) == (2, 65)
+    assert modulo.K_MAX_3D == 16
     assert modulo.CSV_KMEANS_PREDEFINITO.name == "partizioni_kmeans.csv"
     assert modulo.CSV_GERARCHICO_PREDEFINITO.parent.name == "complete"
     assert modulo.CARTELLA_BASE_OUTPUT.parts[-3:] == ("analysis", "macronutrienti", "clustering_confronto")
+
+
+@pytest.mark.regression
+@pytest.mark.integration
+def test_pagina_3d_limitata_a_k_max_3d(dati, tmp_path, monkeypatch):
+    # ARI/AMI ed Excel arrivano a K max, la pagina 3D solo fino a K_MAX_3D.
+    monkeypatch.setattr(modulo, "K_MAX_3D", 3)
+    k_mostrati = []
+    originale = modulo.pagina_confronto_3d
+
+    def spia(abbinamenti, *argomenti):
+        k_mostrati.extend(sorted(abbinamenti))
+        return originale(abbinamenti, *argomenti)
+
+    monkeypatch.setattr(modulo, "pagina_confronto_3d", spia)
+    riepilogo = _esegui(dati, tmp_path)
+    assert [voce["k"] for voce in riepilogo["indici_per_k"]] == [2, 3, 4, 5]
+    assert k_mostrati == [2, 3]
+    assert (tmp_path / "grafici" / "confronto_3d_K2_K3.html").is_file()
+    assert not (tmp_path / "grafici" / "confronto_3d_K2_K5.html").exists()
+
+    # Con K min oltre K_MAX_3D la pagina 3D non viene scritta.
+    k_mostrati.clear()
+    altra = tmp_path / "oltre"
+    riepilogo = _esegui(dati, altra, k_min=4)
+    assert riepilogo["stato"] == "completato" and riepilogo["percorsi"]["html_3d"] is None
+    assert k_mostrati == []
+    assert list((altra / "grafici").glob("confronto_3d_*.html")) == []
 
 
 @pytest.mark.smoke

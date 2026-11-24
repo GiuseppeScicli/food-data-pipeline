@@ -7,6 +7,7 @@ import pytest
 from analisi.macro.clustering.gerarchico.calcolo import (
     ScomposizioneVarianzaError,
     aggiungi_nomi_alle_fusioni,
+    calcola_dispersione_cluster,
     calcola_linkage,
     calcola_numerosita_cluster,
     calcola_varianza_totale,
@@ -131,3 +132,35 @@ def test_aggiunta_nomi_alle_fusioni():
     with pytest.raises(KeyError, match="senza nome"):
         aggiungi_nomi_alle_fusioni(fusioni, {"a": "Mela", "b": "Pera"})
     assert isinstance(con_nomi, pd.DataFrame)
+
+
+def test_dispersione_cluster_calcolata_a_mano():
+    # Punti (0,0), (2,0), (4,6): centroide (2,2).
+    # Varianze (divisore 3): x = (4+0+4)/3 = 8/3, y = (4+4+16)/3 = 8.
+    dispersione = calcola_dispersione_cluster([[0.0, 0.0], [2.0, 0.0], [4.0, 6.0]])
+    assert dispersione["varianze"] == pytest.approx([8 / 3, 8.0])
+    assert dispersione["varianza_totale"] == pytest.approx(8 / 3 + 8.0)
+    assert dispersione["deviazione_standard_totale"] == pytest.approx(np.sqrt(8 / 3 + 8.0))
+
+
+def test_dispersione_cluster_di_un_solo_elemento_e_nulla():
+    dispersione = calcola_dispersione_cluster([[3.0, 5.0, 7.0]])
+    assert dispersione == {"varianze": [0.0, 0.0, 0.0], "varianza_totale": 0.0,
+                           "deviazione_standard_totale": 0.0}
+
+
+def test_dispersione_coerente_con_la_varianza_intracluster():
+    # W = Σ (n_k / n) · varianza totale del cluster k.
+    valori = np.array([[0.0, 1.0], [1.0, 3.0], [10.0, 0.0], [12.0, 2.0], [11.0, 7.0]])
+    partizione = [[0, 1], [2, 3, 4]]
+    intra, _ = calcola_varianze_partizione(valori, partizione)
+    pesata = sum(
+        len(c) / len(valori) * calcola_dispersione_cluster(valori[c])["varianza_totale"]
+        for c in partizione
+    )
+    assert pesata == pytest.approx(intra)
+
+
+def test_dispersione_rifiuta_cluster_vuoto():
+    with pytest.raises(ValueError):
+        calcola_dispersione_cluster(np.empty((0, 3)))

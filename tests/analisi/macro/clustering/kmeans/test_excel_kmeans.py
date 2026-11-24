@@ -2,6 +2,7 @@
 
 import copy
 
+import numpy as np
 import pytest
 from openpyxl import load_workbook
 
@@ -69,8 +70,25 @@ def test_excel_struttura_fogli_e_colori(voci, dati, tmp_path):
     assert sorted(codici) == sorted(dati.valori["codice_alimento"])
     cella = foglio.cell(6, 1)
     assert cella.value == 1 and cella.fill.fgColor.rgb.lower().endswith(PALETTE[0].lstrip("#").lower())
-    origini = [foglio.cell(r, 13).value for r in range(6, 9)]
+    # Riepilogo da H: cluster, alimenti, 3 medie, 3 varianze, varianza e DS totali, origine (R).
+    assert foglio.cell(5, 16).value == "Varianza totale intragruppo ((g/100 g)²)"
+    assert foglio.cell(5, 17).value == "Deviazione standard totale intragruppo (g/100 g)"
+    origini = [foglio.cell(r, 18).value for r in range(6, 9)]
     assert origini[2].startswith("nuovo, in prevalenza dal cluster")
+
+    tabella = dati.valori.set_index("codice_alimento")
+    nutrienti = [c for c in dati.valori.columns if c not in ("codice_alimento", "nome_alimento")]
+    voce = voci[2]
+    pesata = 0.0
+    for numero, cluster in enumerate(voce["composizione_cluster"], start=1):
+        r = 5 + numero
+        matrice = tabella.loc[cluster, nutrienti].to_numpy(dtype=float)
+        varianze = matrice.var(axis=0)
+        assert [foglio.cell(r, c).value for c in range(13, 16)] == pytest.approx(varianze)
+        assert foglio.cell(r, 16).value == pytest.approx(varianze.sum())
+        assert foglio.cell(r, 17).value == pytest.approx(np.sqrt(varianze.sum()))
+        pesata += len(cluster) / len(dati.valori) * foglio.cell(r, 16).value
+    assert pesata == pytest.approx(voce["varianza_intracluster"])
 
 
 @pytest.mark.integration

@@ -2,6 +2,10 @@
 
 File: `data/analysis/macronutrienti/clustering_confronto/grafici/confronto_3d_K2_K16.html`.
 
+La pagina resta limitata a K = 2..16 (`K_MAX_3D`) anche se ARI, AMI e i due
+Excel del confronto arrivano a K = 65: oltre 16 cluster l'elenco delle coppie e
+la vista 3D diventano poco leggibili.
+
 Pagina HTML autonoma (circa 5 MB, quasi tutti di plotly.js incluso): si apre con
 un doppio clic e funziona senza connessione. Mostra **una coppia abbinata alla
 volta** nello spazio dei tre macronutrienti, con gli stessi assi del

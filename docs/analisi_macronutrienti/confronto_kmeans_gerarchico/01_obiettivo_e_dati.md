@@ -2,7 +2,7 @@
 
 ## Obiettivo
 
-Quantificare, per ogni K da 2 a 16, quanto le partizioni del k-means e del
+Quantificare, per ogni K da 2 a 65, quanto le partizioni del k-means e del
 clustering gerarchico (linkage completo) raggruppano gli alimenti nello stesso
 modo, indipendentemente dalla numerazione dei cluster. È lo sviluppo previsto
 nei [limiti del k-means](../kmeans/05_limiti_e_sviluppi.md), realizzato come

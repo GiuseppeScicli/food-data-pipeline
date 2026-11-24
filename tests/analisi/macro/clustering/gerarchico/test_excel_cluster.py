@@ -4,6 +4,7 @@ import copy
 
 import pandas as pd
 import pytest
+import numpy as np
 from openpyxl import load_workbook
 
 from analisi.macro.clustering.gerarchico import excel_cluster as modulo
@@ -111,6 +112,40 @@ def test_excel_generato_e_coerente_con_il_csv(tmp_path):
     assert sum(foglio.cell(r, 9).value for r in range(6, 10)) == 20
 
 
+@pytest.mark.unit
+def test_riepilogo_cluster_con_varianze(tmp_path):
+    dati = _dati()
+    storia = modulo.costruisci_storia(dati, 4)
+    percorso = tmp_path / "x.xlsx"
+    modulo.scrivi_excel(storia, dati, percorso)
+    foglio = load_workbook(percorso)["K=4"]
+    # Riepilogo da H: cluster, alimenti, 3 medie, 3 varianze, varianza totale, DS totale, origine.
+    assert [foglio.cell(5, c).value for c in range(8, 19)] == [
+        "Cluster", "Alimenti",
+        "Media Proteine (g/100 g)", "Media Lipidi (g/100 g)", "Media Carboidrati disponibili (g/100 g)",
+        "Varianza Proteine ((g/100 g)²)", "Varianza Lipidi ((g/100 g)²)",
+        "Varianza Carboidrati disponibili ((g/100 g)²)",
+        "Varianza totale intragruppo ((g/100 g)²)",
+        "Deviazione standard totale intragruppo (g/100 g)",
+        "Origine",
+    ]
+    assert foglio.cell(4, 8).value.startswith("Varianze di popolazione")
+    voce = storia[-1]
+    tabella = dati.valori.set_index("codice_alimento")
+    pesata = 0.0
+    for numero, cluster in enumerate(voce["composizione"], start=1):
+        r = 5 + numero
+        matrice = tabella.loc[cluster, list(MACRONUTRIENTI)].to_numpy(dtype=float)
+        varianze = matrice.var(axis=0)  # ddof = 0, divisore n_k
+        assert [foglio.cell(r, c).value for c in range(10, 13)] == pytest.approx(matrice.mean(axis=0))
+        assert [foglio.cell(r, c).value for c in range(13, 16)] == pytest.approx(varianze)
+        assert foglio.cell(r, 16).value == pytest.approx(varianze.sum())
+        assert foglio.cell(r, 17).value == pytest.approx(np.sqrt(varianze.sum()))
+        assert foglio.cell(r, 18).value  # origine sempre presente
+        pesata += len(cluster) / len(dati.valori) * foglio.cell(r, 16).value
+    assert pesata == pytest.approx(voce["varianza_intracluster"])
+
+
 @pytest.mark.smoke
 def test_csv_assente_genera_e_segnala(tmp_path):
     esito = modulo.genera_excel(_dati(), tmp_path, k_max=5)
@@ -126,6 +161,12 @@ def test_csv_diverso_blocca_senza_scrivere(tmp_path):
     with pytest.raises(modulo.StoriaNonCoerenteError, match="composizioni diverse"):
         modulo.genera_excel(altri, tmp_path, k_max=6)
     assert not modulo.percorso_excel(tmp_path, 2, 6).exists()
+
+
+@pytest.mark.unit
+def test_k_max_predefinito_65():
+    assert (modulo.K_MIN_PREDEFINITO, modulo.K_MAX_PREDEFINITO) == (2, 65)
+    assert modulo.percorso_excel("c", 2, 65).name == "composizione_cluster_K2_K65_gerarchico.xlsx"
 
 
 @pytest.mark.unit

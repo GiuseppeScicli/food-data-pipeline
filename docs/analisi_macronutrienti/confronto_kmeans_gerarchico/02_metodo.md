@@ -63,8 +63,8 @@ cluster gerarchico j, con la numerazione degli Excel dei due metodi. Mostrano
 
 ## Matrici ARI e AMI
 
-Ogni partizione k-means da K = 2 a 16 è confrontata con ogni partizione
-gerarchica da K = 2 a 16 (matrice 15 × 15). La diagonale riporta il confronto a
+Ogni partizione k-means da K = 2 a 65 è confrontata con ogni partizione
+gerarchica da K = 2 a 65 (matrice 64 × 64). La diagonale riporta il confronto a
 parità di K; fuori diagonale si vede se una partizione di un metodo somiglia di
 più a una partizione dell'altro con un K diverso, frequente perché il linkage
 completo tende a isolare prima piccoli gruppi estremi.

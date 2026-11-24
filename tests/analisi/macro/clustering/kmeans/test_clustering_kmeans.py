@@ -76,11 +76,13 @@ def test_csv_e_grafici_fino_a_k_max_ma_3d_fino_a_16(dati, tmp_path, monkeypatch)
 
 def test_k_di_calcolo_uguale_a_quello_del_gerarchico():
     from analisi.macro.clustering.gerarchico.grafici import K_MASSIMO
-    from analisi.macro.clustering.kmeans.calcolo import K_MAX_CALCOLO, K_MAX_EXCEL, K_MIN_EXCEL
+    from analisi.macro.clustering.kmeans.calcolo import K_MAX_3D, K_MAX_CALCOLO, K_MAX_EXCEL, K_MIN_EXCEL
     from analisi.macro.clustering.gerarchico.excel_cluster import K_MAX_PREDEFINITO, K_MIN_PREDEFINITO
 
     assert K_MAX_CALCOLO == K_MASSIMO == 65
-    assert (K_MIN_EXCEL, K_MAX_EXCEL) == (K_MIN_PREDEFINITO, K_MAX_PREDEFINITO) == (2, 16)
+    assert (K_MIN_EXCEL, K_MAX_EXCEL) == (K_MIN_PREDEFINITO, K_MAX_PREDEFINITO) == (2, 65)
+    # Il grafico 3D resta a K = 2..16 anche con gli Excel fino a 65.
+    assert K_MAX_3D == 16
 
 
 def test_csv_gerarchico_assente_e_segnalato(dati, tmp_path):

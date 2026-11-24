@@ -3,7 +3,7 @@
 Questa analisi misura quanto si somigliano le partizioni degli alimenti
 ottenute con il [k-means](../kmeans/README.md) e con il
 [clustering gerarchico](../clustering_gerarchico/README.md) (linkage completo),
-per ogni K da 2 a 16. Usa l'**Adjusted Rand Index (ARI)** e
+per ogni K da 2 a 65. Usa l'**Adjusted Rand Index (ARI)** e
 l'**Adjusted Mutual Information (AMI)**, affiancati dalla quota di alimenti
 concordanti e dalle tabelle di contingenza. Le coppie di cluster abbinate
 dall'assegnazione ungherese si possono confrontare una per una in un Excel
@@ -15,18 +15,20 @@ Il modulo è in [`analisi/macro/clustering/confronto_kmeans_vs_gerarchico/`](../
 
 - Versione 1: k-means (`k-means++`, `n_init = 50`, `random_state = 42`) contro
   gerarchico `complete`, stessi 766 alimenti e stesse tre variabili (g per 100 g,
-  non standardizzate), K da 2 a 16.
+  non standardizzate), K da 2 a 65 (pagina 3D da 2 a 16).
 - Partizioni ricalcolate dai dati e verificate: coincidono con
   `partizioni_kmeans.csv` e con `fusioni_clustering.csv` del gerarchico.
-- Output dell'ultima esecuzione (23 novembre 2026, `nutrizione_db`): Excel
-  `confronto_kmeans_gerarchico_K2_K16.xlsx` (5 fogli), grafico
-  `ari_ami_per_k.png`, Excel `abbinamenti_cluster_K2_K16.xlsx` (16 fogli,
-  135 coppie), pagina `confronto_3d_K2_K16.html` e `riepilogo.json`.
+- Output dell'ultima esecuzione (24 novembre 2026, `nutrizione_db`): Excel
+  `confronto_kmeans_gerarchico_K2_K65.xlsx` (5 fogli), grafico
+  `ari_ami_per_k.png`, Excel `abbinamenti_cluster_K2_K65.xlsx` (65 fogli,
+  2144 coppie), pagina `confronto_3d_K2_K16.html` (invariata) e `riepilogo.json`.
 - In sintesi: accordo forte a K = 2 (ARI 0,80), poi moderato tra K = 5 e 12
-  (ARI 0,31–0,48) e di nuovo buono da K = 13 (ARI 0,64–0,68; AMI fino a 0,80).
+  (ARI 0,31–0,48) e di nuovo buono da K = 13 (ARI 0,64–0,68; AMI fino a 0,80);
+  da K = 17 a 65 stabile (ARI 0,46–0,68, AMI 0,71–0,82, massimo AMI 0,823 a K = 63).
   Vedi [Risultati](03_risultati.md).
-- Coppie abbinate deboli (Jaccard < 0,2): 18 su 135, nessuna a K = 2 e 3, poi
-  1 o 2 per K; coinvolgono sempre un cluster gerarchico piccolo (2–19 alimenti).
+- Coppie abbinate deboli (Jaccard < 0,2): 375 su 2144. Fino a K = 16 sono 18
+  su 135 (nessuna a K = 2 e 3, poi 1 o 2 per K), sempre con un cluster
+  gerarchico piccolo (2–19 alimenti); oltre K = 16 crescono fino a 11 per K.
 
 ## Indice
 

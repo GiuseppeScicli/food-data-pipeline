@@ -48,8 +48,8 @@ from analisi.macro.clustering.gerarchico.clustering_gerarchico import (
 )
 from analisi.macro.clustering.kmeans.calcolo import (
     INIT,
+    K_MAX_3D,
     K_MAX_CALCOLO,
-    K_MAX_EXCEL,
     K_MIN_EXCEL,
     MAX_ITER,
     N_INIT,
@@ -109,7 +109,7 @@ def percorsi_output(cartella) -> dict:
             "varianza": cartella / "grafici" / "indicatori_varianza.png",
             "bilanciamento": cartella / "grafici" / "indicatori_bilanciamento.png",
         },
-        "html_3d": cartella / "grafici" / f"kmeans_3d_K{K_MIN_EXCEL}_K{K_MAX_EXCEL}.html",
+        "html_3d": cartella / "grafici" / f"kmeans_3d_K{K_MIN_EXCEL}_K{K_MAX_3D}.html",
     }
 
 
@@ -167,7 +167,7 @@ def esegui_clustering(
     """Esegue il k-means da K = 1 a ``k_max`` e salva tutti gli output.
 
     CSV e grafici degli indicatori coprono K = 1..``k_max`` (65 come nel
-    gerarchico); il grafico 3D solo K = 2..16, come l'Excel.
+    gerarchico); il grafico 3D solo K = 2..16 (K_MAX_3D).
 
     Restituisce il riepilogo scritto in ``riepilogo.json``, scritto anche in caso
     di errore con stato ``non_eseguito`` o ``fallito``.
@@ -261,7 +261,7 @@ def esegui_clustering(
 
         grafici_indicatori_kmeans(tabella, percorsi["grafici"], k_max)
         grafico_3d_partizioni(
-            [v for v in voci if K_MIN_EXCEL <= v["numero_cluster"] <= K_MAX_EXCEL],
+            [v for v in voci if K_MIN_EXCEL <= v["numero_cluster"] <= K_MAX_3D],
             valori, codici, nomi, nutrienti,
             percorsi["html_3d"],
         )

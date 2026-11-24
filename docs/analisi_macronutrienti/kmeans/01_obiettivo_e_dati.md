@@ -2,7 +2,7 @@
 
 ## Obiettivo
 
-Ottenere partizioni degli alimenti da K = 2 a K = 16 con il k-means e
+Ottenere partizioni degli alimenti da K = 2 a K = 65 con il k-means e
 confrontarle, file per file, con quelle del
 [clustering gerarchico](../clustering_gerarchico/README.md) (linkage completo).
 

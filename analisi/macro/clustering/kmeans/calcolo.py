@@ -39,9 +39,11 @@ RANDOM_STATE = 42
 MAX_ITER = 300
 # K del calcolo, del CSV e dei grafici degli indicatori: come K_MASSIMO del gerarchico.
 K_MAX_CALCOLO = 65
-# K dell'Excel e del grafico 3D: come l'Excel del gerarchico.
+# K dell'Excel e del confronto con il gerarchico: come l'Excel del gerarchico.
 K_MIN_EXCEL = 2
-K_MAX_EXCEL = 16
+K_MAX_EXCEL = 65
+# K massimo dei grafici 3D (k-means e confronto): resta 16 per leggibilità.
+K_MAX_3D = 16
 TOLLERANZA_RELATIVA_INERZIA = 1e-6
 
 

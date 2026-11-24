@@ -1,9 +1,9 @@
-"""Confronto tra le partizioni k-means e gerarchiche (complete) con ARI e AMI per K = 2..16.
+"""Confronto tra le partizioni k-means e gerarchiche (complete) con ARI e AMI per K = 2..65.
 
 Uso (dalla radice del repository, legge il database in sola lettura):
 
     python -m analisi.macro.clustering.confronto_kmeans_vs_gerarchico.confronto
-    python -m analisi.macro.clustering.confronto_kmeans_vs_gerarchico.confronto --k-min 2 --k-max 16 --cartella-output <dir>
+    python -m analisi.macro.clustering.confronto_kmeans_vs_gerarchico.confronto --k-min 2 --k-max 65 --cartella-output <dir>
 
 Le partizioni dei due metodi sono ricalcolate dai dati con le funzioni e i
 parametri degli Excel già esistenti (stessa numerazione e stessi colori):
@@ -23,8 +23,9 @@ Produce nella cartella di output (default
 - ``grafici/ari_ami_per_k.png``: ARI e AMI al variare di K;
 - ``abbinamenti_cluster_K{min}_K{max}.xlsx``: cluster abbinati dall'assegnazione
   ungherese messi uno accanto all'altro, con riepilogo delle coppie;
-- ``grafici/confronto_3d_K{min}_K{max}.html``: pagina 3D con barra laterale per
-  scegliere K e una coppia abbinata alla volta;
+- ``grafici/confronto_3d_K{min}_K{max3d}.html``: pagina 3D con barra laterale per
+  scegliere K e una coppia abbinata alla volta, solo fino a K = 16 (``K_MAX_3D``),
+  cioè max3d = min(K max, 16); non viene scritta se K min supera 16;
 - ``riepilogo.json``: parametri, verifiche, indici per K, stato finale.
 
 Le scelte statistiche sono descritte in docs/analisi_macronutrienti/confronto_kmeans_gerarchico/.
@@ -73,6 +74,7 @@ from analisi.macro.clustering.gerarchico.palette import PALETTE
 from analisi.macro.clustering.kmeans import excel_cluster as excel_kmeans
 from analisi.macro.clustering.kmeans.calcolo import (
     INIT,
+    K_MAX_3D,
     K_MAX_EXCEL,
     K_MIN_EXCEL,
     MAX_ITER,
@@ -95,13 +97,18 @@ CSV_ASSENTE = "assente"
 CONTROLLO_NON_RICHIESTO = "non_richiesto"
 
 
+def k_max_3d(k_max) -> int:
+    """K massimo della pagina 3D: il grafico 3D resta limitato a K_MAX_3D."""
+    return min(k_max, K_MAX_3D)
+
+
 def percorsi_output(cartella, k_min=K_MIN_PREDEFINITO, k_max=K_MAX_PREDEFINITO) -> dict[str, Path]:
     cartella = Path(cartella)
     return {
         "excel": percorso_excel(cartella, k_min, k_max),
         "grafico": cartella / "grafici" / "ari_ami_per_k.png",
         "excel_abbinamenti": percorso_excel_abbinamenti(cartella, k_min, k_max),
-        "html_3d": cartella / "grafici" / f"confronto_3d_K{k_min}_K{k_max}.html",
+        "html_3d": cartella / "grafici" / f"confronto_3d_K{k_min}_K{k_max_3d(k_max)}.html",
         "json_riepilogo": cartella / "riepilogo.json",
     }
 
@@ -288,10 +295,14 @@ def esegui_confronto(
         riepilogo["numero_fogli_excel_abbinamenti"] = scrivi_excel_abbinamenti(
             abbinamenti, dati, percorsi["excel_abbinamenti"]
         )
-        pagina_confronto_3d(
-            abbinamenti, valori, dati.valori["codice_alimento"].astype(str).tolist(),
-            dati.valori["nome_alimento"].tolist(), nutrienti, percorsi["html_3d"],
-        )
+        abbinamenti_3d = {k: coppie for k, coppie in abbinamenti.items() if k <= K_MAX_3D}
+        if abbinamenti_3d:
+            pagina_confronto_3d(
+                abbinamenti_3d, valori, dati.valori["codice_alimento"].astype(str).tolist(),
+                dati.valori["nome_alimento"].tolist(), nutrienti, percorsi["html_3d"],
+            )
+        else:
+            riepilogo["percorsi"]["html_3d"] = None
     except Exception as errore:
         chiudi("fallito", f"{type(errore).__name__}: {errore}")
         raise

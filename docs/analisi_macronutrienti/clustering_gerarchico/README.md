@@ -20,7 +20,7 @@ letti direttamente dal database.
 - Scomposizione della varianza T = W + B verificata a tutte le 765 fusioni.
 - Output dell'ultima esecuzione (23 novembre 2026, `nutrizione_db`): CSV delle
   fusioni, 3 grafici degli indicatori, 64 dendrogrammi (K = 2..65) ed Excel delle
-  divisioni da K = 2 a 16.
+  divisioni da K = 2 a 65 (con varianze per cluster, generato il 24 novembre 2026).
 - La scelta di K e l'interpretazione dei gruppi restano da fare: gli indicatori
   sono in [Risultati](04_risultati.md).
 
@@ -37,7 +37,7 @@ letti direttamente dal database.
    delle versioni.
 6. [Esecuzione e output](06_esecuzione_e_output.md): comandi, struttura del
    modulo, file prodotti, colonne del CSV.
-7. [Excel delle divisioni](07_excel_divisioni.md): fogli, controlli, comando.
+7. [Excel delle divisioni](07_excel_divisioni.md): fogli, varianze per cluster, controlli, comando.
 8. [Test](08_test.md).
 
 I file da 1 a 5 descrivono le scelte e i risultati; i file da 6 a 8 l'uso del

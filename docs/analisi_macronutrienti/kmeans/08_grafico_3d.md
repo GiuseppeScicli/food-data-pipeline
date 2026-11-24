@@ -3,7 +3,7 @@
 File: `data/analysis/macronutrienti/clustering_kmeans/grafici/kmeans_3d_K2_K16.html`
 (Plotly, sul modello del biplot 3D della [PCA](../pca/README.md)).
 
-- **Un solo file per K = 2..16** (come l'Excel; il CSV arriva a 65): un cursore sotto il grafico sceglie K; la
+- **Un solo file per K = 2..16** (`K_MAX_3D`; l'Excel e il CSV arrivano a 65): un cursore sotto il grafico sceglie K; la
   vista (rotazione e zoom) resta la stessa quando si cambia K, così si vede
   quale gruppo si separa o quali alimenti si spostano.
 - **Assi**: proteine, lipidi e carboidrati disponibili, cioè lo spazio in cui

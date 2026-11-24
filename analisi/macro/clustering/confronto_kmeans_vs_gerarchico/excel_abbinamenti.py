@@ -6,7 +6,7 @@ modificato a mano. Fogli:
 - "Riepilogo abbinamenti": una riga per coppia abbinata (assegnazione
   ungherese) con numerosità, alimenti in comune, Jaccard, segnale di
   abbinamento debole e centroidi dei due cluster;
-- "K=2" … "K=16": un blocco per coppia, k-means a sinistra e gerarchico a
+- "K=2" … "K=65": un blocco per coppia, k-means a sinistra e gerarchico a
   destra. Prima gli alimenti in comune (stesso alimento sulla stessa riga), poi
   quelli solo k-means e solo gerarchico; la colonna "Stato" li distingue.
 

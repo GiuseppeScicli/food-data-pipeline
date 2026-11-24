@@ -20,10 +20,10 @@ file della stessa cartella.
 | File | Responsabilità |
 |---|---|
 | `caricamento.py` | Query in sola lettura, esclusione dei cotti e delle categorie in `CATEGORIE_ESCLUSE`, tracce, esclusioni con motivo. Restituisce `DatiMacronutrienti`. |
-| `calcolo.py` | Linkage, varianze W/B/T e controllo di coerenza, numerosità, ricostruzione delle fusioni, numerazione dei cluster, storia delle divisioni (lettura dall'alto), nomi. |
+| `calcolo.py` | Linkage, varianze W/B/T e controllo di coerenza, numerosità, ricostruzione delle fusioni, numerazione dei cluster, storia delle divisioni (lettura dall'alto), varianze di un singolo cluster (`calcola_dispersione_cluster`), nomi. |
 | `grafici.py` | Grafici degli indicatori e dendrogrammi colorati. `grafici_indicatori` accetta i parametri facoltativi `gruppi` e `k_massimo` (predefiniti: i tre gruppi e K = 65), usati dal [k-means](../kmeans/README.md) per avere grafici identici. |
 | `clustering_gerarchico.py` | Orchestrazione, scrittura di CSV e JSON, riga di comando. |
-| `excel_cluster.py` | Excel di sola visualizzazione delle divisioni da K = 2 a 16 ([Excel delle divisioni](07_excel_divisioni.md)). |
+| `excel_cluster.py` | Excel di sola visualizzazione delle divisioni da K = 2 a 65, con varianze per cluster ([Excel delle divisioni](07_excel_divisioni.md)). |
 | `palette.py` | Colori dei cluster, comuni a dendrogrammi ed Excel. |
 
 Il calcolo (`esegui_clustering`) riceve i dati già caricati e non accede al
@@ -40,7 +40,7 @@ database: si può usare e testare con qualsiasi tabella alimenti × nutrienti.
 | `grafici/indicatori_varianza.png` | Varianza intracluster e sue variazioni, K = 1..65. |
 | `grafici/indicatori_bilanciamento.png` | Coefficiente di variazione, numerosità media, minima e massima. |
 | `dendrogrammi/dendrogramma_{K}_cluster.png` | Dendrogramma colorato per K = 2..65, etichette = codici alimento. |
-| `fusioni_clustering/composizione_cluster_K2_K16_gerarchico.xlsx` | Excel di sola visualizzazione delle divisioni, prodotto dal comando separato `excel_cluster` ([Excel delle divisioni](07_excel_divisioni.md)). |
+| `fusioni_clustering/composizione_cluster_K2_K65_gerarchico.xlsx` | Excel di sola visualizzazione delle divisioni, prodotto dal comando separato `excel_cluster` ([Excel delle divisioni](07_excel_divisioni.md)). |
 
 Colonne di `fusioni_clustering.csv`:
 

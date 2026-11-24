@@ -78,6 +78,27 @@ def calcola_varianze_partizione(valori, partizione) -> tuple[float, float]:
     return float(intra / n), float(tra / n)
 
 
+def calcola_dispersione_cluster(valori_cluster) -> dict:
+    """Varianze di popolazione (divisore n_k) di un cluster dato come matrice osservazioni × variabili.
+
+    Restituisce:
+    - ``varianze``: varianza di ogni variabile, (1/n_k) · Σ_i (x_ij − c_kj)²;
+    - ``varianza_totale``: (1/n_k) · Σ_i ||x_i − c_k||², somma delle varianze delle variabili;
+    - ``deviazione_standard_totale``: radice della varianza totale.
+
+    Con questa definizione W = Σ_k (n_k / n) · varianza_totale_k. Un cluster di un
+    solo elemento ha varianze nulle.
+    """
+    matrice = _matrice_finita(valori_cluster, "valori_cluster")
+    varianze = np.square(matrice - matrice.mean(axis=0)).mean(axis=0)
+    totale = float(varianze.sum())
+    return {
+        "varianze": [float(v) for v in varianze],
+        "varianza_totale": totale,
+        "deviazione_standard_totale": float(np.sqrt(totale)),
+    }
+
+
 def verifica_scomposizione_varianza(intra, tra, totale, *, iterazione=None) -> float:
     """Controlla che W + B = T a meno di errori di arrotondamento; restituisce lo scarto."""
     scarto = abs(intra + tra - totale)
