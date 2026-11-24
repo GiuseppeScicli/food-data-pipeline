@@ -56,8 +56,17 @@ In `data/analysis/semantica/`:
 fallisce. Tutti i file sono scritti in modo atomico (file temporaneo e poi
 sostituzione).
 
-Per collegare gli embedding agli alimenti si unisce il parquet a
-`chiave_alimento` su `id_chiave`.
+Il parquet va poi importato nel database, che diventa la fonte principale:
+
+```bash
+python -m database.seeds.import_embedding_chiavi --dry-run
+python -m database.seeds.import_embedding_chiavi
+python -m database.checks.verifica_embedding_chiavi
+```
+
+Per collegare gli embedding agli alimenti si unisce `embedding_chiave` a
+`chiave_alimento` su `id_chiave`. Dettagli in
+[Embedding delle chiavi nel database](../../database/16_embedding_chiavi.md).
 
 ## Errori frequenti
 

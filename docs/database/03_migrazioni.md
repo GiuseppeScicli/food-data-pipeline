@@ -177,3 +177,17 @@ Ogni migrazione autogenerata deve essere revisionata prima dell'applicazione.
 Alembic confronta il database con i modelli caricati: una tabella esistente ma
 non importata nei metadata può essere interpretata come rimossa e generare un
 `drop_table` indesiderato.
+
+### `f6a2c8d4e1b5` — Tabella `embedding_chiave`
+
+**Non ancora applicata** (24 novembre 2026); segue la revisione `e5f1b9c3a7d2`.
+Crea `embedding_chiave` (chiave primaria `id_chiave, modello`, chiave esterna
+verso `chiave` con `ON DELETE CASCADE`, colonna `embedding REAL[]`, vincoli CHECK
+su dimensione, testi e impronta; su PostgreSQL anche
+`ck_embedding_chiave_vettore` sull'array). Non modifica tabelle esistenti. Il
+downgrade rimuove la tabella con i dati.
+
+Verifiche eseguite: test su SQLite di upgrade, schema conforme al modello e
+downgrade; SQL PostgreSQL generato in modalità offline. Non provata su una copia
+PostgreSQL isolata. Contenuto e popolamento in
+[Embedding delle chiavi](16_embedding_chiavi.md).

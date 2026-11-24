@@ -15,9 +15,12 @@ e legge il database in sola lettura.
   contesto 40 960 token), installato il 24 novembre 2026.
 - Database al 24 novembre 2026: 465 chiavi, 464 con descrizione, 900 alimenti
   collegati. Esclusa "Dolce verde" (descrizione assente, 1 alimento).
-- Codice e test completati; **il primo lancio reale non è ancora stato eseguito**.
-  Dopo il lancio vanno aggiornati questo stato e i numeri in
-  [Esecuzione e output](03_esecuzione_e_output.md).
+- Primo lancio del 24 novembre 2026: 464 chiavi embeddate in 22 s su GPU
+  (RTX 4050), stato `completato`.
+- Gli embedding si importano nel database (tabella `embedding_chiave`): dopo
+  l'importazione **la fonte principale è il database**, il parquet resta l'output
+  della generazione. Struttura, importazione e controllo in
+  [Embedding delle chiavi nel database](../../database/16_embedding_chiavi.md).
 
 ## Indice
 

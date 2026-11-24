@@ -131,6 +131,11 @@ alimento, con chiave primaria `codice_alimento` (chiave esterna verso
 una sola chiave, una chiave può essere condivisa. Dettagli in
 [Chiavi degli alimenti](15_chiavi_alimenti.md).
 
+`embedding_chiave` contiene il vettore calcolato da un modello su nome e
+descrizione di una chiave: chiave primaria `(id_chiave, modello)`, `id_chiave`
+verso `chiave` con `ON DELETE CASCADE`, vettore `REAL[]`. Dettagli in
+[Embedding delle chiavi](16_embedding_chiavi.md).
+
 ## Cancellazioni ORM
 
 Le relazioni dai corpi ai valori usano `cascade="all, delete-orphan"`.

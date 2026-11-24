@@ -57,6 +57,7 @@ rieseguibile e adatta a evoluzioni future.
 13. [Verifica finale](13_verifica_finale.md)
 14. [Stato di cottura degli alimenti](14_cottura_alimenti.md)
 15. [Chiavi degli alimenti](15_chiavi_alimenti.md)
+16. [Embedding delle chiavi](16_embedding_chiavi.md)
 
 ## Componenti principali
 

@@ -1,13 +1,17 @@
 from sqlalchemy import (
+    JSON,
+    REAL,
     Boolean,
     CheckConstraint,
     Column,
+    DateTime,
     Float,
     ForeignKey,
     Integer,
     String,
     UniqueConstraint,
 )
+from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import relationship
 
 from app.core.database import Base
@@ -591,6 +595,13 @@ class Chiave(Base):
     # passive_deletes="all": eliminare una chiave ancora usata deve fallire per
     # la chiave esterna, non svuotare id_chiave degli alimenti collegati.
     alimenti = relationship("ChiaveAlimento", back_populates="chiave", passive_deletes="all")
+    # Gli embedding sono dati derivati: li elimina il database (ON DELETE CASCADE).
+    embeddings = relationship(
+        "EmbeddingChiave",
+        back_populates="chiave",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
 
 
 class ChiaveAlimento(Base):
@@ -619,3 +630,47 @@ class ChiaveAlimento(Base):
 
     alimento = relationship("Angrafica_alimenti", back_populates="chiave")
     chiave = relationship("Chiave", back_populates="alimenti")
+
+
+# real[] su PostgreSQL; JSON su SQLite, usato solo dai test, che non ha array.
+TIPO_VETTORE = ARRAY(REAL()).with_variant(JSON(none_as_null=True), "sqlite")
+
+
+class EmbeddingChiave(Base):
+    """Embedding di una chiave (nome + descrizione del sapore) calcolato da un modello.
+
+    Una riga per chiave e modello. ``testo_embedding`` e ``impronta`` permettono
+    di riconoscere un embedding non più allineato a nome e descrizione attuali.
+    I vincoli sull'array (una dimensione, lunghezza = ``dimensione``, nessun
+    NULL) esistono solo su PostgreSQL.
+    """
+
+    __tablename__ = "embedding_chiave"
+    __table_args__ = (
+        CheckConstraint("dimensione > 0", name="ck_embedding_chiave_dimensione_positiva"),
+        CheckConstraint(
+            "modello <> '' AND digest_modello <> '' AND testo_embedding <> ''",
+            name="ck_embedding_chiave_testi_non_vuoti",
+        ),
+        CheckConstraint("length(impronta) = 64", name="ck_embedding_chiave_impronta"),
+        CheckConstraint(
+            "array_ndims(embedding) = 1 AND cardinality(embedding) = dimensione "
+            "AND array_position(embedding, NULL) IS NULL",
+            name="ck_embedding_chiave_vettore",
+        ).ddl_if(dialect="postgresql"),
+    )
+
+    id_chiave = Column(
+        Integer,
+        ForeignKey("chiave.id", name="fk_embedding_chiave_id_chiave", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    modello = Column(String, primary_key=True)
+    digest_modello = Column(String, nullable=False)
+    dimensione = Column(Integer, nullable=False)
+    testo_embedding = Column(String, nullable=False)
+    impronta = Column(String(64), nullable=False)
+    embedding = Column(TIPO_VETTORE, nullable=False)
+    creato_il = Column(DateTime(timezone=True), nullable=False)
+
+    chiave = relationship("Chiave", back_populates="embeddings")

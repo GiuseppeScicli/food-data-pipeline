@@ -24,6 +24,8 @@ pytestmark = pytest.mark.integration
 VERSIONI = Path(__file__).resolve().parents[2] / "database" / "migrations" / "versions"
 MIGRAZIONE = VERSIONI / "d4c8a1f2b6e3_creazione_tabelle_chiave.py"
 MIGRAZIONE_DESCRIZIONE = VERSIONI / "e5f1b9c3a7d2_aggiunta_descrizione_chiave.py"
+# embedding_chiave dipende da chiave: la sua migrazione è verificata in test_modello_embedding_chiave.py
+MIGRAZIONE_EMBEDDING = VERSIONI / "f6a2c8d4e1b5_creazione_tabella_embedding_chiave.py"
 
 
 def nuovo_motore():
@@ -172,6 +174,7 @@ def test_migrazione_descrizione_aggiunge_e_rimuove_la_colonna():
 def test_migrazioni_creano_tabelle_conformi_al_modello_e_le_rimuovono():
     migrazione = carica_migrazione()
     descrizione = carica_migrazione(MIGRAZIONE_DESCRIZIONE)
+    embedding = carica_migrazione(MIGRAZIONE_EMBEDDING)
     motore = nuovo_motore()
     Base.metadata.tables["anagrafica_alimenti"].create(motore)
 
@@ -180,6 +183,7 @@ def test_migrazioni_creano_tabelle_conformi_al_modello_e_le_rimuovono():
         with Operations.context(contesto):
             migrazione.upgrade()
             descrizione.upgrade()
+            embedding.upgrade()
 
         differenze = [
             differenza for differenza in compare_metadata(contesto, Base.metadata)
@@ -193,8 +197,9 @@ def test_migrazioni_creano_tabelle_conformi_al_modello_e_le_rimuovono():
         assert unici == {"uq_chiave_nome"}
 
         with Operations.context(contesto):
+            embedding.downgrade()
             descrizione.downgrade()
             migrazione.downgrade()
         tabelle = set(inspect(connessione).get_table_names())
-        assert {"chiave", "chiave_alimento"}.isdisjoint(tabelle)
+        assert {"chiave", "chiave_alimento", "embedding_chiave"}.isdisjoint(tabelle)
     motore.dispose()
