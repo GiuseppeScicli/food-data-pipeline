@@ -1,0 +1,45 @@
+# Chiavi degli alimenti
+
+`data/chiavi/chiavi_alimenti.xlsx` è compilato a mano: ogni alimento ha **una sola**
+chiave, una chiave può essere condivisa da più alimenti. Lo script
+`chiavi/conteggio_chiavi.py` ne ricava il numero di alimenti per chiave.
+
+```bash
+python -m chiavi.conteggio_chiavi
+```
+
+Opzioni: `--excel` (default `data/chiavi/chiavi_alimenti.xlsx`) e `--output`
+(default `data/chiavi/conteggio_chiavi.json`). L'Excel deve essere chiuso: se è
+aperto in Excel il file risulta bloccato e la lettura fallisce.
+
+## Controllo con il database
+
+Prima di scrivere il JSON il primo foglio dell'Excel viene confrontato con
+`anagrafica_alimenti`, letta in una transazione di sola lettura. Sono errori:
+
+- colonne `codice_alimento`, `nome_alimento` o `chiave` assenti;
+- `codice_alimento` vuoto o duplicato;
+- `chiave` vuota;
+- codice presente nell'Excel ma non nel database;
+- codice presente nel database ma non nell'Excel;
+- `nome_alimento` diverso da quello del database. Il confronto è **esatto**:
+  maiuscole, spazi e punteggiatura contano.
+
+Le righe completamente vuote sono ignorate; le altre colonne (es. `categoria`)
+non sono controllate. Se c'è almeno un errore lo script stampa l'elenco completo,
+esce con codice 1 e **non** scrive né modifica il JSON.
+
+## Output
+
+`data/chiavi/conteggio_chiavi.json`: oggetto `{"chiave": numero_alimenti}` con le
+chiavi in ordine alfabetico, UTF-8. Il file viene rigenerato a ogni esecuzione
+riuscita (scrittura atomica tramite file temporaneo).
+
+## Test
+
+```bash
+python -m pytest tests/chiavi -q
+```
+
+Test `unit`: Excel creato in `tmp_path` e anagrafica in SQLite in memoria, nessun
+accesso al database operativo.
