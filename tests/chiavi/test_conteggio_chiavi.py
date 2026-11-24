@@ -6,6 +6,7 @@ from openpyxl import Workbook
 
 from chiavi.conteggio_chiavi import (
     DiscrepanzaChiaviError,
+    chiavi_quasi_uguali,
     conta_chiavi,
     esegui,
     leggi_anagrafica,
@@ -91,6 +92,8 @@ def test_verifica_senza_discrepanze():
         ({"nome_alimento": "farro perlato, crudo"}, "nome diverso"),
         ({"codice_alimento": "20"}, "codice 20 non presente nel database"),
         ({"chiave": None}, "senza chiave"),
+        ({"chiave": "Farro "}, "spazi all'inizio o alla fine"),
+        ({"chiave": "farro"}, "solo per maiuscole o spazi"),
         ({"codice_alimento": None}, "codice_alimento vuoto"),
     ],
 )
@@ -115,6 +118,13 @@ def test_verifica_alimento_del_database_assente_dall_excel():
 def test_verifica_riporta_tutte_le_discrepanze():
     excel = righe(("000020", "Sbagliato", "Farro"), ("999999", "Nuovo", "X"))
     assert len(verifica(excel, ANAGRAFICA)) == 2 + 3  # 2 righe errate + 3 mancanti
+
+
+def test_chiavi_quasi_uguali():
+    assert chiavi_quasi_uguali(["Farro", "Farro", "Riso"]) == []
+    assert chiavi_quasi_uguali(["Pasta  ripiena", "pasta ripiena", "Riso", None]) == [
+        "chiavi che differiscono solo per maiuscole o spazi: 'Pasta  ripiena', 'pasta ripiena'"
+    ]
 
 
 def test_conta_chiavi_ordinato():

@@ -25,7 +25,8 @@ CORPO 1 ── N VALORE_* N ── 1 ELEMENTO
 
 ANAGRAFICA_ALIMENTI
   ├── 1 ── 1    COTTURA_ALIMENTO   (codice_alimento)
-  └── 1 ── 0..N COTTURA_ALIMENTO   (codice_alimento_crudo)
+  ├── 1 ── 0..N COTTURA_ALIMENTO   (codice_alimento_crudo)
+  └── 1 ── 1    CHIAVE_ALIMENTO N ── 1 CHIAVE
 ```
 
 ## Anagrafica degli alimenti
@@ -120,6 +121,15 @@ indica quel crudo ed è vuoto per gli alimenti non cotti. Entrambi i codici sono
 chiavi esterne verso `anagrafica_alimenti`. Due vincoli CHECK impongono la
 coerenza fra stato e crudo e impediscono il collegamento di un alimento a sé
 stesso. Dettagli in [Stato di cottura degli alimenti](14_cottura_alimenti.md).
+
+## Chiavi degli alimenti
+
+La tabella `chiave` è il catalogo delle chiavi assegnate a mano (id interno,
+nome unico, non vuoto e senza spazi ai bordi). `chiave_alimento` ha una riga per
+alimento, con chiave primaria `codice_alimento` (chiave esterna verso
+`anagrafica_alimenti`) e `id_chiave` obbligatorio verso `chiave`: ogni alimento ha
+una sola chiave, una chiave può essere condivisa. Dettagli in
+[Chiavi degli alimenti](15_chiavi_alimenti.md).
 
 ## Cancellazioni ORM
 

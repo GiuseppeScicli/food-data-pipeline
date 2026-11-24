@@ -65,6 +65,12 @@ class Angrafica_alimenti(Base):
         uselist=False,
         cascade="all, delete-orphan",
     )
+    chiave = relationship(
+        "ChiaveAlimento",
+        back_populates="alimento",
+        uselist=False,
+        cascade="all, delete-orphan",
+    )
 
 
 class Corponutriente(Base):
@@ -559,3 +565,55 @@ class CotturaAlimento(Base):
         "Angrafica_alimenti",
         foreign_keys=[codice_alimento_crudo],
     )
+
+
+class Chiave(Base):
+    """Chiave di raggruppamento degli alimenti, assegnata a mano.
+
+    Il nome è unico, non vuoto e senza spazi ai bordi. L'id è interno: l'Excel
+    e l'importatore identificano le chiavi per nome.
+    """
+
+    __tablename__ = "chiave"
+    __table_args__ = (
+        CheckConstraint(
+            "nome <> '' AND nome = TRIM(nome)",
+            name="ck_chiave_nome_valido",
+        ),
+        UniqueConstraint("nome", name="uq_chiave_nome"),
+    )
+
+    id = Column(Integer, primary_key=True)
+    nome = Column(String, nullable=False)
+
+    # passive_deletes="all": eliminare una chiave ancora usata deve fallire per
+    # la chiave esterna, non svuotare id_chiave degli alimenti collegati.
+    alimenti = relationship("ChiaveAlimento", back_populates="chiave", passive_deletes="all")
+
+
+class ChiaveAlimento(Base):
+    """Chiave assegnata a un alimento: una sola per codice, condivisibile.
+
+    Che ogni alimento dell'anagrafica abbia la sua riga è garantito
+    dall'importazione e dai controlli, non da un vincolo del database.
+    """
+
+    __tablename__ = "chiave_alimento"
+
+    codice_alimento = Column(
+        String(6),
+        ForeignKey(
+            "anagrafica_alimenti.codice_alimento",
+            name="fk_chiave_alimento_codice_alimento",
+        ),
+        primary_key=True,
+    )
+    id_chiave = Column(
+        Integer,
+        ForeignKey("chiave.id", name="fk_chiave_alimento_id_chiave"),
+        nullable=False,
+        index=True,
+    )
+
+    alimento = relationship("Angrafica_alimenti", back_populates="chiave")
+    chiave = relationship("Chiave", back_populates="alimenti")

@@ -23,7 +23,9 @@ Prima di scrivere il JSON il primo foglio dell'Excel viene confrontato con
 - codice presente nell'Excel ma non nel database;
 - codice presente nel database ma non nell'Excel;
 - `nome_alimento` diverso da quello del database. Il confronto è **esatto**:
-  maiuscole, spazi e punteggiatura contano.
+  maiuscole, spazi e punteggiatura contano;
+- `chiave` con spazi all'inizio o alla fine;
+- chiavi che differiscono solo per maiuscole o spazi (es. `Farro` e `farro`).
 
 Le righe completamente vuote sono ignorate; le altre colonne (es. `categoria`)
 non sono controllate. Se c'è almeno un errore lo script stampa l'elenco completo,
@@ -34,6 +36,14 @@ esce con codice 1 e **non** scrive né modifica il JSON.
 `data/chiavi/conteggio_chiavi.json`: oggetto `{"chiave": numero_alimenti}` con le
 chiavi in ordine alfabetico, UTF-8. Il file viene rigenerato a ogni esecuzione
 riuscita (scrittura atomica tramite file temporaneo).
+
+## Importazione nel database
+
+Le chiavi si importano nelle tabelle `chiave` e `chiave_alimento` con
+`database/seeds/import_chiavi_alimenti.py`, che usa gli stessi controlli di
+questo script, e si verificano con `database/checks/verifica_chiavi_alimenti.py`.
+Struttura, regole e comandi in
+[Chiavi degli alimenti](../docs/database/15_chiavi_alimenti.md).
 
 ## Test
 

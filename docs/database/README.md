@@ -11,7 +11,7 @@ rieseguibile e adatta a evoluzioni future.
 
 - Database configurato: `nutrizione_db`.
 - Gestione dello schema: SQLAlchemy e Alembic.
-- Migrazioni applicate: sei; revisione corrente `b7d3e5a1c924`.
+- Migrazioni applicate: sette; revisione corrente `d4c8a1f2b6e3`.
 - Anagrafiche importate: 900.
 - `Corponutriente` creati: 900, uno per alimento.
 - Cataloghi nutrizionali popolati: 123 elementi.
@@ -36,6 +36,9 @@ rieseguibile e adatta a evoluzioni future.
 - Verifica finale CREA: il confronto con lo stato certificato è limitato alle
   23 tabelle CREA; rieseguita dopo `cottura_alimento`, risulta `verificato`
   con zero errori (vedi [Verifica finale](13_verifica_finale.md#riconciliazione-con-lo-step-7)).
+- Chiavi degli alimenti: tabelle `chiave` (360 chiavi) e `chiave_alimento`
+  (900 righe, una per alimento) popolate; controllo superato e verifica finale
+  CREA ancora `verificato` (vedi [Chiavi degli alimenti](15_chiavi_alimenti.md)).
 
 ## Indice
 
@@ -53,6 +56,7 @@ rieseguibile e adatta a evoluzioni future.
 12. [Caricamento applicativo](12_caricamento_applicativo.md)
 13. [Verifica finale](13_verifica_finale.md)
 14. [Stato di cottura degli alimenti](14_cottura_alimenti.md)
+15. [Chiavi degli alimenti](15_chiavi_alimenti.md)
 
 ## Componenti principali
 
@@ -67,11 +71,15 @@ database/seeds/import_corpi_crea.py
 database/seeds/import_valori_crea.py
 database/seeds/report_importazione.py
 database/seeds/import_cottura_alimenti.py
+database/seeds/import_chiavi_alimenti.py
 database/checks/verifica_dataset_crea.py
 database/checks/verifica_cottura_alimenti.py
+database/checks/verifica_chiavi_alimenti.py
 data_cottura/
+chiavi/
 data/raw/crea/
 data/classificazioni/cottura_alimenti.xlsx
+data/chiavi/chiavi_alimenti.xlsx
 ```
 
 Le migrazioni gestiscono la struttura del database. Gli script in

@@ -119,6 +119,21 @@ A differenza della `9c4a2f0d7e61`, non è stata provata su una copia PostgreSQL
 isolata prima dell'applicazione. Contenuto e popolamento in
 [Stato di cottura degli alimenti](14_cottura_alimenti.md).
 
+### `d4c8a1f2b6e3` — Tabelle `chiave` e `chiave_alimento`
+
+Applicata il 24 novembre 2026, dopo la revisione `b7d3e5a1c924`. Crea `chiave`
+(chiave primaria `id`, vincoli `uq_chiave_nome` e `ck_chiave_nome_valido`) e
+`chiave_alimento` (chiave primaria `codice_alimento`, chiavi esterne verso
+`anagrafica_alimenti` e `chiave`, indice `ix_chiave_alimento_id_chiave`). Non
+modifica tabelle esistenti. Il downgrade rimuove indice e tabelle, con i dati
+eventualmente presenti.
+
+Verifiche eseguite: test su SQLite di upgrade, schema conforme ai modelli e
+downgrade; SQL PostgreSQL generato in modalità offline; dopo l'applicazione a
+`nutrizione_db`, nessuna differenza fra modelli e schema. Non provata su una
+copia PostgreSQL isolata prima dell'applicazione. Contenuto e popolamento in
+[Chiavi degli alimenti](15_chiavi_alimenti.md).
+
 ## Comandi operativi
 
 Stato corrente:

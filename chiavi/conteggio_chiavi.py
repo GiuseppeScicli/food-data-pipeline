@@ -117,6 +117,8 @@ def verifica(righe_excel, anagrafica):
         visti[codice] = numero
         if chiave is None:
             errori.append(f"riga {numero}: codice {codice} senza chiave")
+        elif chiave != chiave.strip():
+            errori.append(f"riga {numero}: chiave {chiave!r} con spazi all'inizio o alla fine")
         if codice not in anagrafica:
             errori.append(f"riga {numero}: codice {codice} non presente nel database")
         elif nome != anagrafica[codice]:
@@ -128,7 +130,27 @@ def verifica(righe_excel, anagrafica):
         errori.append(
             f"codice {codice} ({anagrafica[codice]!r}) presente nel database ma non nell'Excel"
         )
+    errori.extend(chiavi_quasi_uguali(riga["chiave"] for riga in righe_excel))
     return errori
+
+
+def forma_normalizzata(chiave):
+    """Chiave senza differenze di maiuscole e spazi, per scovare refusi."""
+    return " ".join(chiave.split()).casefold()
+
+
+def chiavi_quasi_uguali(chiavi):
+    """Errori per le chiavi distinte che differiscono solo per maiuscole o spazi."""
+    gruppi = {}
+    for chiave in set(chiavi):
+        if chiave is not None:
+            gruppi.setdefault(forma_normalizzata(chiave), set()).add(chiave)
+    return [
+        "chiavi che differiscono solo per maiuscole o spazi: "
+        + ", ".join(repr(chiave) for chiave in sorted(gruppo))
+        for _, gruppo in sorted(gruppi.items())
+        if len(gruppo) > 1
+    ]
 
 
 def conta_chiavi(righe_excel):
