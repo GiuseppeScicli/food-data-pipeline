@@ -11,7 +11,7 @@ rieseguibile e adatta a evoluzioni future.
 
 - Database configurato: `nutrizione_db`.
 - Gestione dello schema: SQLAlchemy e Alembic.
-- Migrazioni applicate: sette; revisione corrente `d4c8a1f2b6e3`.
+- Migrazioni applicate: otto; revisione corrente `e5f1b9c3a7d2`.
 - Anagrafiche importate: 900.
 - `Corponutriente` creati: 900, uno per alimento.
 - Cataloghi nutrizionali popolati: 123 elementi.
@@ -36,8 +36,8 @@ rieseguibile e adatta a evoluzioni future.
 - Verifica finale CREA: il confronto con lo stato certificato è limitato alle
   23 tabelle CREA; rieseguita dopo `cottura_alimento`, risulta `verificato`
   con zero errori (vedi [Verifica finale](13_verifica_finale.md#riconciliazione-con-lo-step-7)).
-- Chiavi degli alimenti: tabelle `chiave` (360 chiavi) e `chiave_alimento`
-  (900 righe, una per alimento) popolate; controllo superato e verifica finale
+- Chiavi degli alimenti: tabelle `chiave` (465 chiavi, 464 con descrizione) e
+  `chiave_alimento` (900 righe, una per alimento) popolate; controllo superato e verifica finale
   CREA ancora `verificato` (vedi [Chiavi degli alimenti](15_chiavi_alimenti.md)).
 
 ## Indice
@@ -79,7 +79,7 @@ data_cottura/
 chiavi/
 data/raw/crea/
 data/classificazioni/cottura_alimenti.xlsx
-data/chiavi/chiavi_alimenti.xlsx
+data/chiavi/chiavi_alimenti_descrizioni.xlsx
 ```
 
 Le migrazioni gestiscono la struttura del database. Gli script in

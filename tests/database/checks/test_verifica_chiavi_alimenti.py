@@ -28,7 +28,7 @@ def motore():
             Angrafica_alimenti(codice_alimento="000020", nome_alimento="Farro, crudo", categoria="C"),
             Angrafica_alimenti(codice_alimento="000025", nome_alimento="Farro, cotto", categoria="C"),
             Angrafica_alimenti(codice_alimento="002000", nome_alimento="Limoni", categoria="F"),
-            Chiave(id=1, nome="Farro"),
+            Chiave(id=1, nome="Farro", descrizione="Cereale antico"),
             Chiave(id=2, nome="Agrumi"),
         ])
         sessione.flush()
@@ -57,6 +57,7 @@ def test_dati_coerenti_con_json(motore, tmp_path):
     assert riepilogo["esito"] == "superato", riepilogo["problemi"]
     assert riepilogo["righe_chiave_alimento"] == 3
     assert riepilogo["chiavi_nel_catalogo"] == 2
+    assert riepilogo["chiavi_senza_descrizione"] == 1
     assert riepilogo["confronto_json"] == "eseguito"
 
 

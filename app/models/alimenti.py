@@ -571,7 +571,8 @@ class Chiave(Base):
     """Chiave di raggruppamento degli alimenti, assegnata a mano.
 
     Il nome è unico, non vuoto e senza spazi ai bordi. L'id è interno: l'Excel
-    e l'importatore identificano le chiavi per nome.
+    e l'importatore identificano le chiavi per nome. La descrizione è
+    facoltativa (una per chiave).
     """
 
     __tablename__ = "chiave"
@@ -585,6 +586,7 @@ class Chiave(Base):
 
     id = Column(Integer, primary_key=True)
     nome = Column(String, nullable=False)
+    descrizione = Column(String, nullable=True)
 
     # passive_deletes="all": eliminare una chiave ancora usata deve fallire per
     # la chiave esterna, non svuotare id_chiave degli alimenti collegati.

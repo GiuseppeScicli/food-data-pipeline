@@ -134,6 +134,17 @@ downgrade; SQL PostgreSQL generato in modalità offline; dopo l'applicazione a
 copia PostgreSQL isolata prima dell'applicazione. Contenuto e popolamento in
 [Chiavi degli alimenti](15_chiavi_alimenti.md).
 
+### `e5f1b9c3a7d2` — Descrizione delle chiavi
+
+Applicata il 24 novembre 2026, dopo la revisione `d4c8a1f2b6e3`. Aggiunge a
+`chiave` la colonna facoltativa `descrizione` (`VARCHAR`, `NULL` ammesso). Il
+downgrade rimuove la colonna e le descrizioni presenti.
+
+Verifiche eseguite: test su SQLite di upgrade (righe esistenti con descrizione
+`NULL`), schema conforme ai modelli e downgrade; dopo l'applicazione a
+`nutrizione_db`, nessuna differenza fra modelli e schema. Non provata su una
+copia PostgreSQL isolata prima dell'applicazione.
+
 ## Comandi operativi
 
 Stato corrente:

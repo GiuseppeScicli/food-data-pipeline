@@ -15,7 +15,7 @@ from database.seeds import import_chiavi_alimenti as modulo
 
 pytestmark = pytest.mark.integration
 
-COLONNE = ("codice_alimento", "nome_alimento", "chiave", "categoria")
+COLONNE = ("codice_alimento", "nome_alimento", "chiave", "categoria", "chiave_proposta")
 VALIDE = [
     ("000020", "Farro perlato, crudo", "Farro", "Cereali e derivati"),
     ("000025", "Farro perlato, cotto, bollito", "Farro", "Cereali e derivati"),
@@ -23,6 +23,8 @@ VALIDE = [
     ("PC0001", "Prosciutto cotto", "Prosciutto", "Carni"),
 ]
 ATTESO = {"000020": "Farro", "000025": "Farro", "002000": "Agrumi", "PC0001": "Prosciutto"}
+DESCRIZIONI = [("Farro", "Cereale antico"), ("Agrumi", "  Frutti aspri  ")]  # Prosciutto senza
+DESCRIZIONI_ATTESE = {"Farro": "Cereale antico", "Agrumi": "Frutti aspri", "Prosciutto": None}
 
 
 @pytest.fixture
@@ -53,16 +55,25 @@ def scenario(monkeypatch, tmp_path):
             catalogo = dict(sessione.execute(select(Chiave.nome, Chiave.id)).all())
         return assegnazioni, catalogo
 
-    yield {"stato_db": stato_db, "tmp": tmp_path}
+    def descrizioni_db():
+        with sessioni() as sessione:
+            return dict(sessione.execute(select(Chiave.nome, Chiave.descrizione)).all())
+
+    yield {"stato_db": stato_db, "descrizioni_db": descrizioni_db, "tmp": tmp_path}
     motore.dispose()
 
 
-def scrivi_file(percorso, righe, colonne=COLONNE):
+def scrivi_file(percorso, righe, descrizioni=DESCRIZIONI):
+    """Chiave nuova in chiave_proposta; la colonna chiave (vecchia) è ignorata."""
     libro = Workbook()
     libro.active.title = "complessivo"
-    libro.active.append(colonne)
-    for riga in righe:
-        libro.active.append(list(riga))
+    libro.active.append(COLONNE)
+    for codice, nome, chiave, categoria in righe:
+        libro.active.append([codice, nome, "Vecchia", categoria, chiave])
+    foglio = libro.create_sheet("descrizioni")
+    foglio.append(("chiave", "descrizione"))
+    for riga in descrizioni:
+        foglio.append(list(riga))
     libro.save(percorso)
     return percorso
 
@@ -86,6 +97,8 @@ def test_importa_e_riesecuzione_senza_modifiche(scenario):
     assert assegnazioni == ATTESO
     assert catalogo == catalogo_dopo_primo
     assert set(catalogo) == {"Farro", "Agrumi", "Prosciutto"}
+    assert scenario["descrizioni_db"]() == DESCRIZIONI_ATTESE
+    assert primo["chiavi_senza_descrizione"] == ["Prosciutto"]
     assert primo["stato"] == "importato"
     assert primo["righe_creati"] == {"chiave": 3, "chiave_alimento": 4}
     assert secondo["righe_creati"] == {"chiave": 0, "chiave_alimento": 0}
@@ -137,6 +150,22 @@ def test_chiave_rinominata_crea_la_nuova_ed_elimina_la_vecchia(scenario):
     assert riepilogo["chiavi_eliminate"] == ["Prosciutto"]
 
 
+def test_descrizione_cambiata_aggiorna_solo_la_chiave(scenario):
+    modulo.importa_chiavi(scrivi_file(scenario["tmp"] / "prima.xlsx", VALIDE))
+    _, prima = scenario["stato_db"]()
+    nuove = [("Farro", "Cereale antico"), ("Prosciutto", "Salume cotto")]  # Agrumi tolta
+
+    riepilogo = modulo.importa_chiavi(scrivi_file(scenario["tmp"] / "dopo.xlsx", VALIDE, nuove))
+
+    assert scenario["descrizioni_db"]() == {
+        "Farro": "Cereale antico", "Agrumi": None, "Prosciutto": "Salume cotto",
+    }
+    assert scenario["stato_db"]()[1] == prima  # stessi id
+    assert riepilogo["righe_aggiornati"] == {"chiave": 2, "chiave_alimento": 0}
+    assert riepilogo["righe_invariati"] == {"chiave": 1, "chiave_alimento": 4}
+    assert leggi_report(scenario)["controlli"]["persistenza"]["esito"] == "superato"
+
+
 def test_scambio_di_chiavi_tra_alimenti(scenario):
     modulo.importa_chiavi(scrivi_file(scenario["tmp"] / "prima.xlsx", VALIDE))
     scambiate = con_chiave("002000", "Prosciutto", con_chiave("PC0001", "Agrumi"))
@@ -176,11 +205,31 @@ def test_file_non_valido_bloccato_senza_scritture(scenario, righe, messaggio):
     assert report["errori"][0]["problemi"]
 
 
+@pytest.mark.parametrize(
+    ("descrizioni", "messaggio"),
+    [
+        pytest.param(DESCRIZIONI + [("Riso", "x")], "'Riso' non usata", id="chiave-non-usata"),
+        pytest.param(DESCRIZIONI + [("Farro", "x")], "'Farro' duplicata", id="chiave-duplicata"),
+    ],
+)
+def test_descrizioni_non_valide_bloccate_senza_scritture(scenario, descrizioni, messaggio):
+    modulo.importa_chiavi(scrivi_file(scenario["tmp"] / "prima.xlsx", VALIDE))
+    prima = scenario["stato_db"](), scenario["descrizioni_db"]()
+
+    with pytest.raises(DiscrepanzaChiaviError, match=messaggio):
+        modulo.importa_chiavi(scrivi_file(scenario["tmp"] / "errato.xlsx", VALIDE, descrizioni))
+
+    assert (scenario["stato_db"](), scenario["descrizioni_db"]()) == prima
+    assert leggi_report(scenario)["commit_eseguito"] is False
+
+
 def test_colonna_mancante_bloccata(scenario):
-    percorso = scrivi_file(
-        scenario["tmp"] / "errato.xlsx", [("000020", "Farro")],
-        colonne=("codice_alimento", "nome_alimento"),
-    )
+    percorso = scenario["tmp"] / "errato.xlsx"
+    libro = Workbook()
+    libro.active.title = "complessivo"
+    libro.active.append(("codice_alimento", "nome_alimento", "chiave"))
+    libro.active.append(("000020", "Farro perlato, crudo", "Farro"))
+    libro.save(percorso)
 
     with pytest.raises(DiscrepanzaChiaviError, match="colonne mancanti"):
         modulo.importa_chiavi(percorso)

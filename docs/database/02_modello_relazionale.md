@@ -125,7 +125,7 @@ stesso. Dettagli in [Stato di cottura degli alimenti](14_cottura_alimenti.md).
 ## Chiavi degli alimenti
 
 La tabella `chiave` è il catalogo delle chiavi assegnate a mano (id interno,
-nome unico, non vuoto e senza spazi ai bordi). `chiave_alimento` ha una riga per
+nome unico, non vuoto e senza spazi ai bordi, descrizione facoltativa). `chiave_alimento` ha una riga per
 alimento, con chiave primaria `codice_alimento` (chiave esterna verso
 `anagrafica_alimenti`) e `id_chiave` obbligatorio verso `chiave`: ogni alimento ha
 una sola chiave, una chiave può essere condivisa. Dettagli in

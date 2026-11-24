@@ -8,6 +8,9 @@ Controlli:
 - se ``data/chiavi/conteggio_chiavi.json`` esiste, i conteggi per chiave
   coincidono con quelli del database.
 
+Il numero di chiavi senza descrizione è riportato come informazione: la
+descrizione è facoltativa.
+
 Esce con codice 1 se un controllo fallisce.
 """
 
@@ -24,7 +27,7 @@ from chiavi.conteggio_chiavi import JSON_CONTEGGIO, chiavi_quasi_uguali
 
 
 QUERY_ANAGRAFICA = sa.text("SELECT codice_alimento FROM anagrafica_alimenti")
-QUERY_CATALOGO = sa.text("SELECT id, nome FROM chiave")
+QUERY_CATALOGO = sa.text("SELECT id, nome, descrizione FROM chiave")
 QUERY_ASSEGNAZIONI = sa.text("SELECT codice_alimento, id_chiave FROM chiave_alimento")
 
 
@@ -35,10 +38,12 @@ def verifica_chiavi(motore=None, json_conteggio=JSON_CONTEGGIO):
         if motore.dialect.name == "postgresql":
             connessione.execute(sa.text("SET TRANSACTION READ ONLY"))
         anagrafica = set(connessione.execute(QUERY_ANAGRAFICA).scalars())
-        catalogo = dict(connessione.execute(QUERY_CATALOGO).all())
+        righe_catalogo = connessione.execute(QUERY_CATALOGO).all()
         assegnazioni = dict(connessione.execute(QUERY_ASSEGNAZIONI).all())
         connessione.rollback()
 
+    catalogo = {id_chiave: nome for id_chiave, nome, _ in righe_catalogo}
+    senza_descrizione = sum(1 for *_, descrizione in righe_catalogo if descrizione is None)
     problemi = []
     problemi += [f"{codice}: senza chiave" for codice in sorted(anagrafica - assegnazioni.keys())]
     problemi += [
@@ -73,6 +78,7 @@ def verifica_chiavi(motore=None, json_conteggio=JSON_CONTEGGIO):
         "alimenti_in_anagrafica": len(anagrafica),
         "righe_chiave_alimento": len(assegnazioni),
         "chiavi_nel_catalogo": len(catalogo),
+        "chiavi_senza_descrizione": senza_descrizione,
         "confronto_json": confronto_json,
         "problemi": problemi,
     }

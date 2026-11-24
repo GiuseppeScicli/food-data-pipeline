@@ -9,16 +9,19 @@ from chiavi.conteggio_chiavi import (
     chiavi_quasi_uguali,
     conta_chiavi,
     esegui,
+    descrizioni_per_chiave,
     leggi_anagrafica,
+    leggi_descrizioni,
     leggi_excel,
     main,
     verifica,
+    verifica_descrizioni,
 )
 
 
 pytestmark = pytest.mark.unit
 
-INTESTAZIONE = ("codice_alimento", "nome_alimento", "chiave", "categoria")
+INTESTAZIONE = ("codice_alimento", "nome_alimento", "chiave", "categoria", "chiave_proposta")
 RIGHE = [
     ("000020", "Farro perlato, crudo", "Farro", "Cereali e derivati"),
     ("000025", "Farro perlato, cotto, bollito", "Farro", "Cereali e derivati"),
@@ -28,13 +31,23 @@ RIGHE = [
 ANAGRAFICA = {codice: nome for codice, nome, _, _ in RIGHE}
 
 
-def crea_excel(percorso, righe=RIGHE, intestazione=INTESTAZIONE):
+DESCRIZIONI = [("Farro", "Cereale antico"), ("Frumento", "  Grano duro  ")]  # Agrumi senza
+
+
+def crea_excel(percorso, righe=RIGHE, intestazione=INTESTAZIONE, descrizioni=DESCRIZIONI):
+    """Foglio complessivo (chiave nuova in chiave_proposta, chiave vecchia ignorata) e descrizioni."""
     libro = Workbook()
     foglio = libro.active
     foglio.title = "complessivo"
     foglio.append(intestazione)
-    for riga in righe:
-        foglio.append(riga)
+    for codice, nome, chiave, categoria in righe:
+        vecchia = None if codice is None else "Vecchia"
+        foglio.append((codice, nome, vecchia, categoria, chiave))
+    if descrizioni is not None:
+        foglio_descrizioni = libro.create_sheet("descrizioni")
+        foglio_descrizioni.append(("chiave", "descrizione"))
+        for riga in descrizioni:
+            foglio_descrizioni.append(riga)
     libro.save(percorso)
     return percorso
 
@@ -69,11 +82,57 @@ def test_leggi_excel_mantiene_zeri_iniziali_e_salta_righe_vuote(tmp_path):
     assert [r["riga"] for r in lette] == [2, 4]
 
 
+def test_leggi_excel_usa_chiave_proposta(tmp_path):
+    lette = leggi_excel(crea_excel(tmp_path / "chiavi.xlsx"))
+    assert [r["chiave"] for r in lette] == ["Farro", "Farro", "Frumento", "Agrumi"]
+    assert "chiave_proposta" not in lette[0]
+
+
 def test_leggi_excel_colonna_mancante(tmp_path):
-    percorso = crea_excel(tmp_path / "chiavi.xlsx", [("000020", "Farro")],
-                          intestazione=("codice_alimento", "nome_alimento"))
-    with pytest.raises(DiscrepanzaChiaviError, match="colonne mancanti.*chiave"):
+    percorso = crea_excel(tmp_path / "chiavi.xlsx", intestazione=INTESTAZIONE[:4])
+    with pytest.raises(DiscrepanzaChiaviError, match="colonne mancanti.*chiave_proposta"):
         leggi_excel(percorso)
+
+
+def test_foglio_descrizioni_mancante(tmp_path):
+    percorso = crea_excel(tmp_path / "chiavi.xlsx", descrizioni=None)
+    with pytest.raises(DiscrepanzaChiaviError, match="foglio 'descrizioni' assente"):
+        leggi_descrizioni(percorso)
+
+
+def test_leggi_descrizioni_toglie_spazi_e_vuote_diventano_none(tmp_path):
+    descrizioni = DESCRIZIONI + [("Agrumi", "   ")]
+    lette = leggi_descrizioni(crea_excel(tmp_path / "chiavi.xlsx", descrizioni=descrizioni))
+    assert [(r["chiave"], r["descrizione"]) for r in lette] == [
+        ("Farro", "Cereale antico"), ("Frumento", "Grano duro"), ("Agrumi", None),
+    ]
+
+
+def descr(*valori):
+    return [{"chiave": k, "descrizione": d, "riga": i} for i, (k, d) in enumerate(valori, start=2)]
+
+
+def test_verifica_descrizioni_chiave_senza_descrizione_ammessa():
+    excel = righe(*[r[:3] for r in RIGHE])
+    descrizioni = descr(("Farro", "Cereale"))
+    assert verifica_descrizioni(excel, descrizioni) == []
+    assert descrizioni_per_chiave(excel, descrizioni) == {
+        "Farro": "Cereale", "Frumento": None, "Agrumi": None,
+    }
+
+
+@pytest.mark.parametrize(
+    ("descrizioni", "atteso"),
+    [
+        (descr(("Farro", "a"), ("Farro", "b")), "chiave 'Farro' duplicata (già alla riga 2)"),
+        (descr(("Riso", "a")), "chiave 'Riso' non usata da nessun alimento"),
+        (descr((None, "a")), "chiave vuota"),
+        (descr(("Farro ", "a")), "con spazi all'inizio o alla fine"),
+    ],
+)
+def test_verifica_descrizioni_errori(descrizioni, atteso):
+    errori = verifica_descrizioni(righe(*[r[:3] for r in RIGHE]), descrizioni)
+    assert len(errori) == 1 and atteso in errori[0], errori
 
 
 def test_leggi_anagrafica(motore_sqlite):
@@ -141,8 +200,16 @@ def test_esegui_scrive_json(tmp_path, motore_sqlite):
     assert conteggio == {"Agrumi": 1, "Farro": 2, "Frumento": 1}
 
 
+def test_esegui_bloccato_da_descrizione_di_chiave_non_usata(tmp_path, motore_sqlite):
+    excel = crea_excel(tmp_path / "chiavi.xlsx", descrizioni=DESCRIZIONI + [("Riso", "x")])
+    destinazione = tmp_path / "conteggio_chiavi.json"
+    with pytest.raises(DiscrepanzaChiaviError, match="'Riso' non usata"):
+        esegui(excel, destinazione, motore_sqlite)
+    assert not destinazione.exists()
+
+
 def test_esegui_con_discrepanza_non_tocca_il_json(tmp_path, motore_sqlite):
-    righe_errate = [("000020", "Farro", "Farro")] + RIGHE[1:]
+    righe_errate = [("000020", "Farro", "Farro", "Cereali e derivati")] + RIGHE[1:]
     excel = crea_excel(tmp_path / "chiavi.xlsx", righe_errate)
     destinazione = tmp_path / "conteggio_chiavi.json"
     destinazione.write_text('{"vecchio": 1}\n', encoding="utf-8")

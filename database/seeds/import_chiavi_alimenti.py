@@ -1,15 +1,20 @@
-"""Importa le chiavi degli alimenti da ``data/chiavi/chiavi_alimenti.xlsx``.
+"""Importa chiavi e descrizioni da ``data/chiavi/chiavi_alimenti_descrizioni.xlsx``.
 
-Popola ``chiave`` (catalogo, id interno e nome unico) e ``chiave_alimento``
-(una chiave per alimento). Le chiavi sono abbinate per nome: un nome nuovo crea
-una chiave, una chiave non più usata viene eliminata.
+Popola ``chiave`` (catalogo: id interno, nome unico, descrizione facoltativa) e
+``chiave_alimento`` (una chiave per alimento, letta dalla colonna
+``chiave_proposta`` del foglio ``complessivo``). Le descrizioni vengono dal
+foglio ``descrizioni``; una chiave senza descrizione riceve ``NULL``. Le chiavi
+sono abbinate per nome: un nome nuovo crea una chiave, una chiave non più usata
+viene eliminata, una descrizione cambiata aggiorna la chiave.
 
 Regole bloccanti (nessuna scrittura se una è violata), condivise con
 ``chiavi.conteggio_chiavi``:
 - l'Excel contiene esattamente gli alimenti di ``anagrafica_alimenti``, una
   volta ciascuno, con codice e nome identici al database;
 - ogni alimento ha una chiave non vuota e senza spazi ai bordi;
-- non esistono chiavi che differiscono solo per maiuscole o spazi.
+- non esistono chiavi che differiscono solo per maiuscole o spazi;
+- nel foglio ``descrizioni`` ogni chiave compare una sola volta ed è usata da
+  almeno un alimento.
 
 Tutto avviene in una sola transazione; prima del commit il contenuto delle
 tabelle viene riletto e confrontato con il piano.
@@ -26,8 +31,11 @@ from chiavi.conteggio_chiavi import (
     CHIAVI_DIR,
     EXCEL_CHIAVI,
     DiscrepanzaChiaviError,
+    descrizioni_per_chiave,
+    leggi_descrizioni,
     leggi_excel,
     verifica,
+    verifica_descrizioni,
 )
 from database.seeds.report_importazione import (
     metadati_report, salva_report, verifica_ripartizione,
@@ -49,14 +57,17 @@ def _leggi_assegnazioni(sessione):
     return dict(righe)
 
 
-def _verifica_persistenza(sessione, attese, riepilogo):
+def _verifica_persistenza(sessione, attese, testi, riepilogo):
     presenti = _leggi_assegnazioni(sessione)
-    catalogo = set(sessione.scalars(select(Chiave.nome)))
+    catalogo = dict(sessione.execute(select(Chiave.nome, Chiave.descrizione)).all())
     differenze = sorted(
         codice for codice in attese.keys() | presenti.keys()
         if attese.get(codice) != presenti.get(codice)
     )
-    chiavi_diverse = sorted(catalogo ^ set(attese.values()))
+    chiavi_diverse = sorted(
+        nome for nome in catalogo.keys() | testi.keys()
+        if nome not in catalogo or nome not in testi or catalogo[nome] != testi[nome]
+    )
     esito = "fallito" if differenze or chiavi_diverse else "superato"
     riepilogo["controlli"]["persistenza"] = {
         "esito": esito,
@@ -83,6 +94,7 @@ def _riepilogo_iniziale(percorso, dry_run):
         "chiavi_nel_file": 0,
         "alimenti_in_anagrafica": 0,
         **{voce: {TABELLA_CHIAVE: 0, TABELLA_ASSOCIAZIONE: 0} for voce in contatori},
+        "chiavi_senza_descrizione": [],
         "chiavi_da_eliminare": [],
         "chiavi_eliminate": [],
         "commit_eseguito": False,
@@ -98,6 +110,7 @@ def importa_chiavi(percorso=EXCEL_CHIAVI, dry_run=False):
     sessione = None
     try:
         righe = leggi_excel(percorso)
+        descrizioni = leggi_descrizioni(percorso)
         if not righe:
             raise DiscrepanzaChiaviError(["nessun alimento nell'Excel"])
         attese = {riga["codice_alimento"]: riga["chiave"] for riga in righe}
@@ -109,20 +122,29 @@ def importa_chiavi(percorso=EXCEL_CHIAVI, dry_run=False):
             select(Angrafica_alimenti.codice_alimento, Angrafica_alimenti.nome_alimento)
         ).all())
         riepilogo["alimenti_in_anagrafica"] = len(anagrafica)
-        errori = verifica(righe, anagrafica)
+        errori = verifica(righe, anagrafica) + verifica_descrizioni(righe, descrizioni)
         if errori:
             raise DiscrepanzaChiaviError(errori)
         riepilogo["controlli"]["corrispondenza_anagrafica"] = {"esito": "superato"}
 
         riepilogo["fase"] = "piano"
-        nomi_attesi = set(attese.values())
+        testi = descrizioni_per_chiave(righe, descrizioni)
+        nomi_attesi = set(testi)
         riepilogo["chiavi_nel_file"] = len(nomi_attesi)
+        riepilogo["chiavi_senza_descrizione"] = sorted(n for n, t in testi.items() if t is None)
         catalogo = {chiave.nome: chiave for chiave in sessione.scalars(select(Chiave))}
         nomi_da_creare = sorted(nomi_attesi - catalogo.keys())
+        nomi_da_aggiornare = sorted(
+            nome for nome in nomi_attesi & catalogo.keys()
+            if catalogo[nome].descrizione != testi[nome]
+        )
         nomi_da_eliminare = sorted(catalogo.keys() - nomi_attesi)
         riepilogo["righe_previsti"][TABELLA_CHIAVE] = len(nomi_attesi)
         riepilogo["righe_da_creare"][TABELLA_CHIAVE] = len(nomi_da_creare)
-        riepilogo["righe_invariati"][TABELLA_CHIAVE] = len(nomi_attesi) - len(nomi_da_creare)
+        riepilogo["righe_da_aggiornare"][TABELLA_CHIAVE] = len(nomi_da_aggiornare)
+        riepilogo["righe_invariati"][TABELLA_CHIAVE] = (
+            len(nomi_attesi) - len(nomi_da_creare) - len(nomi_da_aggiornare)
+        )
         riepilogo["chiavi_da_eliminare"] = nomi_da_eliminare
 
         assegnate = _leggi_assegnazioni(sessione)
@@ -148,8 +170,10 @@ def importa_chiavi(percorso=EXCEL_CHIAVI, dry_run=False):
         else:
             riepilogo["fase"] = "scrittura"
             for nome in nomi_da_creare:
-                catalogo[nome] = Chiave(nome=nome)
+                catalogo[nome] = Chiave(nome=nome, descrizione=testi[nome])
                 sessione.add(catalogo[nome])
+            for nome in nomi_da_aggiornare:
+                catalogo[nome].descrizione = testi[nome]
             sessione.flush()
             for codice, nome in operazioni:
                 associazione = sessione.get(ChiaveAlimento, codice)
@@ -164,7 +188,7 @@ def importa_chiavi(percorso=EXCEL_CHIAVI, dry_run=False):
             sessione.expire_all()
 
             riepilogo["fase"] = "verifica_persistenza"
-            _verifica_persistenza(sessione, attese, riepilogo)
+            _verifica_persistenza(sessione, attese, testi, riepilogo)
             riepilogo["fase"] = "commit"
             sessione.commit()
             riepilogo["commit_eseguito"] = True
@@ -212,7 +236,9 @@ def main(argv=None):
     )
     print(
         f"  chiave: {creati[TABELLA_CHIAVE]} {etichette[0]}, "
-        f"{len(eliminate)} {etichette[2]}, {invariati[TABELLA_CHIAVE]} invariate"
+        f"{aggiornati[TABELLA_CHIAVE]} {etichette[1]} (descrizione), "
+        f"{len(eliminate)} {etichette[2]}, {invariati[TABELLA_CHIAVE]} invariate; "
+        f"{len(riepilogo['chiavi_senza_descrizione'])} senza descrizione"
     )
     print(
         f"  chiave_alimento: {creati[TABELLA_ASSOCIAZIONE]} {etichette[0]}, "

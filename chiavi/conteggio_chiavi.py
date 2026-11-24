@@ -1,11 +1,19 @@
-"""Conta gli alimenti associati a ogni chiave di ``data/chiavi/chiavi_alimenti.xlsx``.
+"""Conta gli alimenti associati a ogni chiave di ``data/chiavi/chiavi_alimenti_descrizioni.xlsx``.
 
-L'Excel è compilato a mano: ogni alimento ha una sola chiave, una chiave può
-essere condivisa da più alimenti. Prima di scrivere il conteggio l'Excel viene
-confrontato con ``anagrafica_alimenti`` (letta in una transazione di sola
-lettura): codici e nomi devono coincidere esattamente, senza normalizzazioni.
-Se c'è anche una sola discrepanza l'esecuzione si interrompe con l'elenco
-completo degli errori e il JSON non viene scritto né modificato.
+L'Excel è compilato a mano:
+
+- foglio ``complessivo``: un alimento per riga; la chiave è nella colonna
+  ``chiave_proposta`` (la colonna ``chiave`` conserva la versione precedente e
+  non è usata). Ogni alimento ha una sola chiave, una chiave può essere
+  condivisa da più alimenti;
+- foglio ``descrizioni``: una descrizione per chiave (colonne ``chiave`` e
+  ``descrizione``). Una chiave senza descrizione è ammessa.
+
+Prima di scrivere il conteggio l'Excel viene confrontato con
+``anagrafica_alimenti`` (letta in una transazione di sola lettura): codici e
+nomi devono coincidere esattamente, senza normalizzazioni. Se c'è anche una
+sola discrepanza l'esecuzione si interrompe con l'elenco completo degli errori
+e il JSON non viene scritto né modificato.
 
 Uso: ``python -m chiavi.conteggio_chiavi``
 """
@@ -27,10 +35,14 @@ from data_extraction.project_path import DATA_DIR
 
 
 CHIAVI_DIR = DATA_DIR / "chiavi"
-EXCEL_CHIAVI = CHIAVI_DIR / "chiavi_alimenti.xlsx"
+EXCEL_CHIAVI = CHIAVI_DIR / "chiavi_alimenti_descrizioni.xlsx"
 JSON_CONTEGGIO = CHIAVI_DIR / "conteggio_chiavi.json"
 
-COLONNE_OBBLIGATORIE = ("codice_alimento", "nome_alimento", "chiave")
+FOGLIO_ALIMENTI = "complessivo"
+FOGLIO_DESCRIZIONI = "descrizioni"
+COLONNA_CHIAVE = "chiave_proposta"
+COLONNE_ALIMENTI = ("codice_alimento", "nome_alimento", COLONNA_CHIAVE)
+COLONNE_DESCRIZIONI = ("chiave", "descrizione")
 QUERY_ANAGRAFICA = text(
     "SELECT codice_alimento, nome_alimento FROM anagrafica_alimenti"
 )
@@ -55,35 +67,58 @@ def _testo(valore):
     return testo if testo.strip() else None
 
 
-def leggi_excel(percorso=EXCEL_CHIAVI):
-    """Restituisce le righe dell'Excel come dizionari con numero di riga.
+def _leggi_foglio(libro, nome_foglio, colonne):
+    """Righe non vuote del foglio come dizionari ``{colonna: valore, "riga": n}``."""
+    if nome_foglio not in libro.sheetnames:
+        raise DiscrepanzaChiaviError([f"foglio '{nome_foglio}' assente nell'Excel"])
+    righe = libro[nome_foglio].iter_rows(values_only=True)
+    intestazione = [_testo(cella) for cella in next(righe, ())]
+    mancanti = [c for c in colonne if c not in intestazione]
+    if mancanti:
+        raise DiscrepanzaChiaviError(
+            [f"colonne mancanti nel foglio '{nome_foglio}': {', '.join(mancanti)}"]
+        )
+    indici = {c: intestazione.index(c) for c in colonne}
+    risultato = []
+    for numero, riga in enumerate(righe, start=2):
+        if all(_testo(cella) is None for cella in riga):
+            continue
+        valori = {
+            colonna: _testo(riga[indice]) if indice < len(riga) else None
+            for colonna, indice in indici.items()
+        }
+        valori["riga"] = numero
+        risultato.append(valori)
+    return risultato
 
-    Usa il primo foglio; le righe completamente vuote sono ignorate.
+
+def leggi_excel(percorso=EXCEL_CHIAVI):
+    """Alimenti del foglio ``complessivo``; la chiave è letta da ``chiave_proposta``.
+
+    Ogni riga ha le voci ``codice_alimento``, ``nome_alimento``, ``chiave`` e
+    ``riga``; le righe completamente vuote sono ignorate.
     """
     libro = load_workbook(percorso, read_only=True, data_only=True)
     try:
-        foglio = libro.worksheets[0]
-        righe = foglio.iter_rows(values_only=True)
-        intestazione = [_testo(cella) for cella in next(righe, ())]
-        mancanti = [c for c in COLONNE_OBBLIGATORIE if c not in intestazione]
-        if mancanti:
-            raise DiscrepanzaChiaviError(
-                [f"colonne mancanti nell'Excel: {', '.join(mancanti)}"]
-            )
-        indici = {c: intestazione.index(c) for c in COLONNE_OBBLIGATORIE}
-        risultato = []
-        for numero, riga in enumerate(righe, start=2):
-            if all(_testo(cella) is None for cella in riga):
-                continue
-            valori = {
-                colonna: _testo(riga[indice]) if indice < len(riga) else None
-                for colonna, indice in indici.items()
-            }
-            valori["riga"] = numero
-            risultato.append(valori)
-        return risultato
+        righe = _leggi_foglio(libro, FOGLIO_ALIMENTI, COLONNE_ALIMENTI)
     finally:
         libro.close()
+    for riga in righe:
+        riga["chiave"] = riga.pop(COLONNA_CHIAVE)
+    return righe
+
+
+def leggi_descrizioni(percorso=EXCEL_CHIAVI):
+    """Righe del foglio ``descrizioni``; la descrizione è senza spazi ai bordi o ``None``."""
+    libro = load_workbook(percorso, read_only=True, data_only=True)
+    try:
+        righe = _leggi_foglio(libro, FOGLIO_DESCRIZIONI, COLONNE_DESCRIZIONI)
+    finally:
+        libro.close()
+    for riga in righe:
+        if riga["descrizione"] is not None:
+            riga["descrizione"] = riga["descrizione"].strip()
+    return righe
 
 
 def leggi_anagrafica(motore=None):
@@ -134,6 +169,44 @@ def verifica(righe_excel, anagrafica):
     return errori
 
 
+def verifica_descrizioni(righe_excel, descrizioni):
+    """Errori del foglio ``descrizioni`` rispetto alle chiavi usate dagli alimenti.
+
+    Una chiave usata ma senza descrizione non è un errore.
+    """
+    errori = []
+    usate = {riga["chiave"] for riga in righe_excel}
+    viste = {}
+    prefisso = f"foglio '{FOGLIO_DESCRIZIONI}'"
+    for riga in descrizioni:
+        numero, chiave = riga["riga"], riga["chiave"]
+        if chiave is None:
+            errori.append(f"{prefisso}, riga {numero}: chiave vuota")
+            continue
+        if chiave in viste:
+            errori.append(
+                f"{prefisso}, riga {numero}: chiave {chiave!r} duplicata "
+                f"(già alla riga {viste[chiave]})"
+            )
+            continue
+        viste[chiave] = numero
+        if chiave != chiave.strip():
+            errori.append(
+                f"{prefisso}, riga {numero}: chiave {chiave!r} con spazi all'inizio o alla fine"
+            )
+        elif chiave not in usate:
+            errori.append(
+                f"{prefisso}, riga {numero}: chiave {chiave!r} non usata da nessun alimento"
+            )
+    return errori
+
+
+def descrizioni_per_chiave(righe_excel, descrizioni):
+    """``{chiave: descrizione o None}`` per ogni chiave usata dagli alimenti."""
+    testi = {riga["chiave"]: riga["descrizione"] for riga in descrizioni}
+    return {riga["chiave"]: testi.get(riga["chiave"]) for riga in righe_excel}
+
+
 def forma_normalizzata(chiave):
     """Chiave senza differenze di maiuscole e spazi, per scovare refusi."""
     return " ".join(chiave.split()).casefold()
@@ -178,7 +251,9 @@ def scrivi_json(conteggio, percorso=JSON_CONTEGGIO):
 def esegui(excel=EXCEL_CHIAVI, destinazione=JSON_CONTEGGIO, motore=None):
     """Verifica l'Excel contro il database e scrive il conteggio delle chiavi."""
     righe = leggi_excel(excel)
+    descrizioni = leggi_descrizioni(excel)
     errori = verifica(righe, leggi_anagrafica(motore))
+    errori += verifica_descrizioni(righe, descrizioni)
     if errori:
         raise DiscrepanzaChiaviError(errori)
     conteggio = conta_chiavi(righe)
