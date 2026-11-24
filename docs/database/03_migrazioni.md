@@ -180,7 +180,7 @@ non importata nei metadata può essere interpretata come rimossa e generare un
 
 ### `f6a2c8d4e1b5` — Tabella `embedding_chiave`
 
-**Non ancora applicata** (24 novembre 2026); segue la revisione `e5f1b9c3a7d2`.
+Applicata il 24 novembre 2026, dopo la revisione `e5f1b9c3a7d2`.
 Crea `embedding_chiave` (chiave primaria `id_chiave, modello`, chiave esterna
 verso `chiave` con `ON DELETE CASCADE`, colonna `embedding REAL[]`, vincoli CHECK
 su dimensione, testi e impronta; su PostgreSQL anche
@@ -188,6 +188,7 @@ su dimensione, testi e impronta; su PostgreSQL anche
 downgrade rimuove la tabella con i dati.
 
 Verifiche eseguite: test su SQLite di upgrade, schema conforme al modello e
-downgrade; SQL PostgreSQL generato in modalità offline. Non provata su una copia
-PostgreSQL isolata. Contenuto e popolamento in
+downgrade; SQL PostgreSQL generato in modalità offline; dopo l'applicazione a
+`nutrizione_db`, vincolo sull'array presente e nessuna differenza fra modello e
+schema. Non provata su una copia PostgreSQL isolata. Contenuto e popolamento in
 [Embedding delle chiavi](16_embedding_chiavi.md).

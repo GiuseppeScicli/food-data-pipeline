@@ -6,12 +6,21 @@ Tabella `embedding_chiave` definita dalla migrazione `f6a2c8d4e1b5`, con il
 modello `EmbeddingChiave`, l'importatore `database/seeds/import_embedding_chiavi.py`
 e il controllo `database/checks/verifica_embedding_chiavi.py`.
 
-Stato al 24 novembre 2026: codice e test pronti, **migrazione e importazione
-non ancora applicate a `nutrizione_db`** (revisione corrente `e5f1b9c3a7d2`).
-Il parquet generato (464 embedding di `qwen3-embedding:4b`, 2560 dimensioni) è
-stato confrontato in sola lettura con le chiavi del database: nessuna
-discrepanza. Dopo l'applicazione vanno aggiornati questo paragrafo e
-[Migrazioni](03_migrazioni.md).
+Stato di `nutrizione_db` dopo la migrazione e l'importazione del 24 novembre 2026:
+
+| Voce | Valore |
+|---|---:|
+| Righe di `embedding_chiave` (modello `qwen3-embedding:4b`) | 464 |
+| Dimensione dei vettori | 2560 |
+| Chiavi con descrizione senza embedding | 0 |
+| Chiavi senza descrizione, e quindi senza embedding (`Dolce verde`) | 1 |
+| Spazio occupato dalla tabella | circa 5,8 MB |
+
+La simulazione e l'importazione hanno creato 464 righe; la riesecuzione ha
+restituito 464 righe invariate. Il controllo `verifica_embedding_chiavi` è stato
+superato e i vettori letti dal database sono identici, valore per valore, a
+quelli del parquet. Digest del modello:
+`df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907`.
 
 ## Significato dei dati
 
@@ -110,4 +119,6 @@ PostgreSQL compilato (`REAL[]` e vincolo sull'array), importazione,
 idempotenza, aggiornamento, eliminazione, simulazione, rifiuti e controllo.
 Non provati da pytest, per l'assenza di `TEST_DATABASE_URL`: il tipo `REAL[]`
 e il vincolo sull'array eseguiti su PostgreSQL. Il SQL della migrazione è stato
-generato in modalità offline (`alembic upgrade e5f1b9c3a7d2:f6a2c8d4e1b5 --sql`).
+generato in modalità offline (`alembic upgrade e5f1b9c3a7d2:f6a2c8d4e1b5 --sql`);
+dopo l'applicazione a `nutrizione_db` il vincolo `ck_embedding_chiave_vettore`
+è presente e lo schema non differisce dal modello.
