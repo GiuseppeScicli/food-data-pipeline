@@ -12,3 +12,5 @@ scipy
 matplotlib
 scikit-learn
 plotly
+pyarrow
+ollama
