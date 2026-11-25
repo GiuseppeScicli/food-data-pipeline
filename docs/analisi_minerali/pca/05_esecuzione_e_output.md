@@ -35,7 +35,7 @@ grafici della PCA dei macronutrienti non cambiano.
 |---|---|
 | `punteggi.csv` | Una riga per alimento: codice, nome, categoria, i cinque valori in mg (tracce = 0,0001), i cinque valori standardizzati (`z <minerale>`), punteggi `PC1`..`PC5`. |
 | `componenti.csv` | Una riga per componente: varianza spiegata (autovalore), percentuale e cumulata, `loading <minerale>` e `correlazione <minerale>`. |
-| `loadings.xlsx` | Per confrontare le componenti: fogli `Loadings` e `Correlazioni` con una riga per minerale e una colonna per componente (sotto il nome, la % di varianza spiegata; colori da rosso −1 a blu +1) e foglio `Varianza`. Stessi valori di `componenti.csv`. |
+| `loadings.xlsx` | Per confrontare le componenti: fogli `Loadings` e `Correlazioni` con una riga per minerale e una colonna per componente (sotto il nome, la % di varianza spiegata; celle colorate in base al valore assoluto) e foglio `Varianza`. Fasce: correlazioni 0,3 / 0,5 / 0,7; loadings 1, 1,5 e 2 volte 1/√p (massimo 0,95), perché la loro scala dipende dal numero di variabili. Stessi valori di `componenti.csv`. |
 | `errori.json` | Alimenti esclusi: una voce per valore problematico (una sola per gli alimenti senza corpominerale), conteggi per motivo, per alimento e per minerale. |
 | `riepilogo.json` | `stato` e `motivo`; parametri; conteggi (anche alimenti usati per categoria); `statistiche_descrittive` (con la quota di varianza che ogni minerale avrebbe senza standardizzazione); `standardizzazione` (medie e deviazioni standard); `matrice_correlazione`; `risultati`; `biplot`; `biplot_3d`; percorsi. Scritto anche in caso di errore. |
 | `grafici/biplot_pc1_pc2.png` | Biplot di PC1 e PC2. |

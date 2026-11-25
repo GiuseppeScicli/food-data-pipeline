@@ -12,7 +12,9 @@ Produce nella cartella di output (default ``data/analysis/semantica/pca``):
 - ``errori.json``: chiavi escluse con il motivo;
 - ``riepilogo.json``: parametri, conteggi, componenti per soglia di varianza, stato finale;
 - ``grafici/varianza_spiegata.png``: prime N componenti, come nei macronutrienti;
-- ``grafici/varianza_cumulata.png``: cumulata su tutte le componenti con le soglie.
+- ``grafici/varianza_cumulata.png``: cumulata su tutte le componenti con le soglie;
+- ``grafici/proiezione_3d_pc1_pc2_pc3.html``: proiezione 3D interattiva delle chiavi
+  (senza frecce dei loadings, prive di significato per gli embedding).
 
 Le scelte sono descritte in docs/analisi_semantica/pca/.
 """
@@ -38,6 +40,7 @@ from analisi.semantica.clustering_gerarchico.caricamento import (
 from analisi.semantica.embedding.client import MODELLO_PREDEFINITO
 from analisi.semantica.pca.calcolo import SOGLIE_PREDEFINITE, componenti_per_soglia
 from analisi.semantica.pca.grafici import grafico_varianza_cumulata, grafico_varianza_spiegata_prime
+from analisi.semantica.pca.grafici_interattivi import proiezione_3d
 
 
 RADICE_PROGETTO = Path(__file__).resolve().parents[3]
@@ -58,6 +61,7 @@ def percorsi_output(cartella) -> dict[str, Path]:
         "grafici": {
             "varianza": cartella / "grafici" / "varianza_spiegata.png",
             "cumulata": cartella / "grafici" / "varianza_cumulata.png",
+            "proiezione_3d": cartella / "grafici" / "proiezione_3d_pc1_pc2_pc3.html",
         },
     }
 
@@ -210,6 +214,19 @@ def esegui_analisi_pca(
             risultato.rapporto_varianza_spiegata, percorsi["grafici"]["cumulata"],
             soglie_raggiunte=per_soglia,
         )
+        if numero_componenti >= 3:
+            proiezione_3d(
+                risultato.punteggi, risultato.rapporto_varianza_spiegata, dati.chiavi["nome"],
+                dati.chiavi["numero_alimenti"], percorsi["grafici"]["proiezione_3d"],
+            )
+            riepilogo["proiezione_3d"] = {
+                "creato": True,
+                "percentuale_varianza_rappresentata": float(cumulata[2] * 100),
+                "nota": "solo punti delle chiavi: i loadings degli embedding non sono interpretabili",
+                "percorso": str(percorsi["grafici"]["proiezione_3d"]),
+            }
+        else:
+            riepilogo["proiezione_3d"] = {"creato": False, "motivo": "meno di tre componenti principali"}
     except Exception as errore:
         chiudi("fallito", f"{type(errore).__name__}: {errore}")
         raise

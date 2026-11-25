@@ -35,7 +35,8 @@ Esecuzione del 25 novembre 2026, modello `qwen3-embedding:4b` (2560 dimensioni).
 - La varianza è **molto distribuita**: PC1 spiega il 9,9 %, le prime tre meno
   del 19 %. Non esiste un piccolo numero di assi semantici dominanti: al
   contrario dei macronutrienti (89 % con due componenti), una proiezione 2D o 3D
-  delle chiavi mostrerebbe una parte piccola della loro struttura.
+  delle chiavi mostra una parte piccola della loro struttura: la proiezione 3D
+  (`grafici/proiezione_3d_pc1_pc2_pc3.html`) rappresenta il 18,5 % della varianza.
 - Tuttavia 159 componenti (il 6 % delle 2560 dimensioni) conservano il 90 %
   della varianza: gli embedding si possono ridurre molto perdendo poco, il che
   può rendere più rapido e meno rumoroso un clustering successivo. Il

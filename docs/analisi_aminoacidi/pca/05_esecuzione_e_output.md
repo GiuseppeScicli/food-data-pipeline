@@ -36,7 +36,7 @@ In `data/analysis/aminoacidi/pca/` (ignorata da Git, come tutto `data/`):
 |---|---|
 | `punteggi.csv` | Per alimento: codice, nome, categoria, valori originali, valori standardizzati (`z <variabile>`), punteggi PC1..PC9. |
 | `componenti.csv` | Per componente: varianza spiegata, percentuali, `loading <variabile>`, `correlazione <variabile>`. |
-| `loadings.xlsx` | Per confrontare le componenti: fogli `Loadings` e `Correlazioni` (una riga per variabile, una colonna per componente, % di varianza sotto il nome, colori da −1 a +1) e foglio `Varianza`. Stessi valori di `componenti.csv`. |
+| `loadings.xlsx` | Per confrontare le componenti: fogli `Loadings` e `Correlazioni` (una riga per variabile, una colonna per componente, % di varianza sotto il nome, celle colorate in base al valore assoluto) e foglio `Varianza`. Fasce: correlazioni 0,3 / 0,5 / 0,7; loadings 1, 1,5 e 2 volte 1/√p (massimo 0,95), perché la loro scala dipende dal numero di variabili. Stessi valori di `componenti.csv`. |
 | `errori.json` | Alimenti esclusi: una voce per valore problematico, con aminoacido, motivo e valore originale; conteggi per motivo e per aminoacido. |
 | `riepilogo.json` | Stato (`completato`, `non_eseguito`, `fallito`), parametri, conteggi (con `categorie_escluse` e `numero_alimenti_esclusi_per_categoria`), tracce, alimenti con sole tracce, statistiche descrittive (con mediana e alimenti con tracce per variabile, come nei minerali), standardizzazione, matrice di correlazione, risultati, gruppi etichettati del biplot. |
 | `grafici/biplot_pc1_pc2.png` | Biplot PC1–PC2. |

@@ -68,8 +68,14 @@ def test_produce_tutti_gli_output(tmp_path):
     # I punteggi sono centrati: media nulla su ogni componente.
     assert np.allclose(punteggi[["PC1", "PC2", "PC3"]].mean(), 0.0, atol=1e-12)
 
-    for percorso in percorsi["grafici"].values():
-        assert percorso.read_bytes()[:4] == b"\x89PNG"
+    for nome in ("varianza", "cumulata"):
+        assert percorsi["grafici"][nome].read_bytes()[:4] == b"\x89PNG"
+    html = percorsi["grafici"]["proiezione_3d"].read_text(encoding="utf-8")
+    assert "Chiave 01" in html and "scatter3d" in html
+    assert riepilogo["proiezione_3d"]["creato"] is True
+    assert riepilogo["proiezione_3d"]["percentuale_varianza_rappresentata"] == pytest.approx(
+        risultati["percentuale_cumulata_prime_componenti"]["3"]
+    )
     salvato = json.loads(percorsi["json_riepilogo"].read_text(encoding="utf-8"))
     assert salvato["stato"] == "completato"
     errori = json.loads(percorsi["json_errori"].read_text(encoding="utf-8"))
@@ -94,6 +100,15 @@ def test_vettori_tutti_uguali_registrano_stato_fallito(tmp_path):
     salvato = json.loads(modulo.percorsi_output(tmp_path)["json_riepilogo"].read_text(encoding="utf-8"))
     assert salvato["stato"] == "fallito"
     assert "varianza totale" in salvato["motivo"]
+
+
+def test_con_due_componenti_la_proiezione_3d_non_e_creata(tmp_path):
+    riepilogo = modulo.esegui_analisi_pca(
+        _dati(numero_chiavi=2), tmp_path, componenti_grafico=5, componenti_punteggi=3,
+    )
+    assert riepilogo["stato"] == "completato"
+    assert riepilogo["proiezione_3d"] == {"creato": False, "motivo": "meno di tre componenti principali"}
+    assert not modulo.percorsi_output(tmp_path)["grafici"]["proiezione_3d"].exists()
 
 
 def test_riga_di_comando_usa_la_cartella_indicata(tmp_path, monkeypatch, capsys):

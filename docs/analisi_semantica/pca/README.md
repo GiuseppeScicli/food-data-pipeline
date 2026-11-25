@@ -3,7 +3,8 @@
 Analisi delle componenti principali degli embedding delle chiavi degli alimenti
 (nome + descrizione del sapore). Serve a capire **quante dimensioni** servono
 davvero per descrivere gli embedding, non a interpretare le singole componenti:
-per questo non c'è biplot, ma solo i grafici della varianza spiegata.
+per questo non c'è biplot (frecce dei loadings), ma i grafici della varianza
+spiegata e una proiezione 3D interattiva delle chiavi su PC1–PC3.
 
 Segue la [PCA dei macronutrienti](../../analisi_macronutrienti/pca/README.md),
 di cui riusa il calcolo (`esegui_pca`), e legge gli embedding come il

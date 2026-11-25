@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from analisi.semantica.pca.grafici import grafico_varianza_cumulata, grafico_varianza_spiegata_prime
+from analisi.semantica.pca.grafici_interattivi import proiezione_3d
 
 
 pytestmark = pytest.mark.unit
@@ -45,3 +46,25 @@ def test_rapporto_non_valido(tmp_path, rapporto):
 def test_numero_componenti_non_valido(tmp_path):
     with pytest.raises(ValueError, match="almeno 1"):
         grafico_varianza_spiegata_prime(_rapporto(), tmp_path / "v.png", numero_componenti=0)
+
+
+def test_proiezione_3d_crea_un_html_con_le_chiavi(tmp_path):
+    punteggi = np.random.default_rng(0).standard_normal((5, 4))
+    figura, percorso = proiezione_3d(
+        punteggi, _rapporto(4), [f"Chiave {i}" for i in range(5)], [1, 2, 3, 4, 5],
+        tmp_path / "g" / "p.html",
+    )
+    assert "<html" in percorso.read_text(encoding="utf-8")[:200].lower()
+    (traccia,) = figura.data  # solo i punti: nessuna freccia dei loadings
+    assert traccia.type == "scatter3d"
+    assert np.allclose(traccia.z, punteggi[:, 2])
+    assert "Chiave 3" in traccia.text[3] and "Alimenti: 4" in traccia.text[3]
+    assert figura.layout.scene.xaxis.title.text.startswith("PC1 (")
+
+
+@pytest.mark.parametrize("colonne, nomi", [(2, 5), (4, 4)])
+def test_proiezione_3d_input_non_validi(tmp_path, colonne, nomi):
+    with pytest.raises(ValueError):
+        proiezione_3d(np.zeros((5, colonne)), _rapporto(4)[:colonne], ["x"] * nomi, [1] * nomi,
+                      tmp_path / "p.html")
+    assert not any(tmp_path.iterdir())

@@ -8,7 +8,10 @@ from analisi.comune.excel_loadings import (
     PRIMA_RIGA_VALORI,
     RIGA_INTESTAZIONE,
     RIGA_VARIANZA,
+    SOGLIA_MASSIMA,
+    SOGLIE_CORRELAZIONI,
     scrivi_excel_loadings,
+    soglie_loadings,
 )
 
 
@@ -48,7 +51,6 @@ def test_loadings_ruotati_con_varianza_sotto_le_componenti(tmp_path):
     ]
     assert righe == [["Calcio (mg)", 0.6, -0.8], ["Ferro (mg)", 0.8, 0.6]]
     assert foglio.freeze_panes == f"B{PRIMA_RIGA_VALORI}"
-    assert len(foglio.conditional_formatting) == 1
 
 
 def test_correlazioni_e_varianza(tmp_path):
@@ -77,3 +79,32 @@ def test_tabella_senza_loadings_non_scrive_nulla(tmp_path):
     with pytest.raises(ValueError, match="loading"):
         scrivi_excel_loadings(tabella, tmp_path / "l.xlsx", titolo="PCA", nota_dati="z")
     assert not (tmp_path / "l.xlsx").exists()
+
+
+def _formule_fasce(foglio):
+    """Formule delle regole condizionali, nell'ordine in cui Excel le valuta."""
+    regole = [r for intervallo in foglio.conditional_formatting for r in intervallo.rules]
+    return sorted(regole, key=lambda r: r.priority)
+
+
+def test_colori_sul_valore_assoluto_dalla_fascia_piu_alta(tmp_path):
+    percorso = tmp_path / "loadings.xlsx"
+    scrivi_excel_loadings(_componenti(), percorso, titolo="PCA prova", nota_dati="dati z")
+    libro = load_workbook(percorso)
+
+    regole = _formule_fasce(libro["Correlazioni"])
+    soglie = [float(r.formula[0].split(">=")[1]) for r in regole]
+    assert soglie == sorted(SOGLIE_CORRELAZIONI, reverse=True)
+    assert all(r.formula[0].startswith(f"ABS(B{PRIMA_RIGA_VALORI})") for r in regole)
+    assert all(r.stopIfTrue for r in regole)
+    assert regole[0].dxf.font.b is True
+
+    loadings = _formule_fasce(libro["Loadings"])
+    soglie = [float(r.formula[0].split(">=")[1]) for r in loadings]
+    assert soglie == pytest.approx(sorted(soglie_loadings(2), reverse=True), abs=1e-6)
+    assert "1/√p = 0,71" in libro["Loadings"]["A5"].value
+
+
+def test_soglie_loadings_dipendono_dal_numero_di_variabili():
+    assert soglie_loadings(9) == pytest.approx((1 / 3, 0.5, 2 / 3))
+    assert soglie_loadings(4) == pytest.approx((0.5, 0.75, SOGLIA_MASSIMA))

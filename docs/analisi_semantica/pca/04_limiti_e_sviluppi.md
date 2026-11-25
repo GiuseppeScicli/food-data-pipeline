@@ -16,9 +16,12 @@
 
 - Clustering semantico sulle prime 159 componenti (90 %) e confronto con quello
   sugli embedding completi.
-- Proiezione 2D/3D delle chiavi sulle prime componenti, colorata per cluster,
-  sapendo che rappresenta meno del 19 % della varianza.
+- **Da fare quando sarà scelto il numero di cluster K** del clustering
+  semantico: colorare la proiezione 3D (oggi un solo colore) secondo i cluster
+  di quella partizione, ricordando che rappresenta meno del 19 % della varianza.
+  Finché K non è scelto la proiezione resta monocromatica.
 
 ## Versioni
 
 - Versione 1 (25 novembre 2026): prima esecuzione.
+- Versione 2 (25 novembre 2026): aggiunta la proiezione 3D interattiva PC1–PC3.

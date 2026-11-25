@@ -36,7 +36,7 @@ In `data/analysis/vitamine/pca/` (ignorata da Git, come tutto `data/`):
 |---|---|
 | `punteggi.csv` | Per alimento: codice, nome, categoria, valori originali, valori standardizzati (`z <vitamina>`), punteggi PC1..PC5. |
 | `componenti.csv` | Per componente: varianza spiegata, percentuali, `loading <vitamina>`, `correlazione <vitamina>`. |
-| `loadings.xlsx` | Per confrontare le componenti: fogli `Loadings` e `Correlazioni` (una riga per vitamina, una colonna per componente, % di varianza sotto il nome, colori da −1 a +1) e foglio `Varianza`. Stessi valori di `componenti.csv`. |
+| `loadings.xlsx` | Per confrontare le componenti: fogli `Loadings` e `Correlazioni` (una riga per vitamina, una colonna per componente, % di varianza sotto il nome, celle colorate in base al valore assoluto) e foglio `Varianza`. Fasce: correlazioni 0,3 / 0,5 / 0,7; loadings 1, 1,5 e 2 volte 1/√p (massimo 0,95), perché la loro scala dipende dal numero di variabili. Stessi valori di `componenti.csv`. |
 | `errori.json` | Alimenti esclusi: una voce per valore problematico, con vitamina, motivo e valore originale; conteggi per motivo e per vitamina. |
 | `riepilogo.json` | Stato (`completato`, `non_eseguito`, `fallito`), parametri, conteggi, tracce per vitamina (`alimenti_con_tracce_per_vitamina`), alimenti con sole tracce, statistiche descrittive, standardizzazione, matrice di correlazione, risultati, gruppi etichettati del biplot. |
 | `grafici/biplot_pc1_pc2.png` | Biplot PC1–PC2. |

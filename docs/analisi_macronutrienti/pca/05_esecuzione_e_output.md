@@ -34,7 +34,7 @@ database: si può usare e testare con qualsiasi tabella alimenti × nutrienti.
 |---|---|
 | `punteggi.csv` | Una riga per alimento: codice, nome, categoria, `fibra_imputata` (vero/falso), i cinque valori usati (fibra già imputata), punteggi `PC1`..`PC5`. |
 | `componenti.csv` | Una riga per componente: varianza spiegata, percentuale e percentuale cumulata, una colonna `loading <nutriente>` per nutriente. |
-| `loadings.xlsx` | Per confrontare le componenti: foglio `Loadings` con una riga per nutriente e una colonna per componente (% di varianza sotto il nome, colori da −1 a +1) e foglio `Varianza`. Stessi valori di `componenti.csv`; non c'è il foglio `Correlazioni` perché la PCA non è standardizzata. |
+| `loadings.xlsx` | Per confrontare le componenti: foglio `Loadings` con una riga per nutriente e una colonna per componente (% di varianza sotto il nome, celle colorate in base al valore assoluto) e foglio `Varianza`. Fasce dei loadings: 1, 1,5 e 2 volte 1/√p (massimo 0,95). Stessi valori di `componenti.csv`; non c'è il foglio `Correlazioni` perché la PCA non è standardizzata. |
 | `errori.json` | Alimenti esclusi per dati, con conteggio per motivo e descrizione dei motivi. |
 | `riepilogo.json` | `stato` (`completato`, `non_eseguito`, `fallito`) e `motivo`; parametri; conteggi; `imputazione` (mediane per categoria, valori imputati); `statistiche_descrittive`; `risultati` (varianza totale, controllo, varianza e loadings per componente, medie); `biplot` (fattore delle frecce, gruppi etichettati); `biplot_3d` (creato o no, fattore delle frecce); percorsi. Scritto anche in caso di errore. |
 | `grafici/biplot_pc1_pc2.png` | Biplot di PC1 e PC2 ([come è costruito](02_metodo.md#biplot-pc1pc2)). |
