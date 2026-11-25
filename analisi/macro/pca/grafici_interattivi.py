@@ -17,6 +17,7 @@ QUOTA_PUNTA = 0.05  # lunghezza del cono rispetto alla distanza massima dall'ori
 QUOTA_PUNTA_MASSIMA = 0.4  # il cono non supera questa quota della freccia
 QUOTA_ETICHETTA = 1.08  # posizione del nome del nutriente rispetto alla punta
 QUOTA_FRECCIA_CON_NOME = 0.2  # frecce più corte (rispetto alla più lunga) senza nome sul grafico
+NOTA_VALORI_BIPLOT_3D = "Valori in g per 100 g, centrati e non standardizzati; stessa scala sui tre assi."
 
 
 def _percentuale(valore) -> str:
@@ -40,6 +41,7 @@ def _testo_hover(nome, categoria, valori, nutrienti, punteggi, imputato) -> str:
 def biplot_3d(
     punteggi, componenti, rapporto_varianza, nutrienti, categorie, nomi, valori, imputati,
     percorso, *, fattore_frecce, titolo="Biplot 3D PC1–PC2–PC3",
+    nota_valori=NOTA_VALORI_BIPLOT_3D,
 ) -> tuple[go.Figure, Path]:
     """Punteggi su PC1, PC2 e PC3 per categoria e frecce dei loadings × ``fattore_frecce``.
 
@@ -149,8 +151,7 @@ def biplot_3d(
         margin={"l": 0, "r": 0, "t": 60, "b": 80},
         annotations=[{
             "text": "<br>".join(filter(None, [
-                "Valori in g per 100 g, centrati e non standardizzati; stessa scala sui tre assi. "
-                f"Frecce: loadings × {_numero(fattore_frecce)} (fattore unico).",
+                f"{nota_valori} Frecce: loadings × {_numero(fattore_frecce)} (fattore unico).",
                 (
                     f"Frecce quasi nulle, senza nome: {', '.join(nutrienti_brevi)}."
                     if nutrienti_brevi else ""

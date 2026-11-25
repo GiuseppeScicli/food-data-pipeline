@@ -23,6 +23,7 @@ gli strumenti di test (pytest, pytest-cov).
 - [Stato di cottura degli alimenti](../data_cottura/README.md)
 - [Chiavi degli alimenti](../chiavi/README.md)
 - [Analisi dei macronutrienti](analisi_macronutrienti/README.md): [clustering gerarchico](analisi_macronutrienti/clustering_gerarchico/README.md), [PCA](analisi_macronutrienti/pca/README.md), [k-means](analisi_macronutrienti/kmeans/README.md), [confronto k-means vs gerarchico](analisi_macronutrienti/confronto_kmeans_gerarchico/README.md)
+- [Analisi dei minerali](analisi_minerali/README.md): [PCA](analisi_minerali/pca/README.md)
 - [Analisi semantica](analisi_semantica/README.md): [embedding delle chiavi](analisi_semantica/embedding/README.md), [clustering gerarchico](analisi_semantica/clustering_gerarchico/README.md), [PCA](analisi_semantica/pca/README.md), [k-means](analisi_semantica/clustering_kmeans/README.md), [confronto k-means vs gerarchico](analisi_semantica/confronto_kmeans_gerarchico/README.md)
 - [Playbackground: prototipi del motore logico](playbackground/README.md)
 - [Telemetria dei test](../test-metrics/README.md)

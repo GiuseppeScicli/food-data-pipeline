@@ -63,6 +63,15 @@ def test_nessun_imputato_nessuna_voce_rombo(tmp_path):
     assert not any("rombo" in (t.name or "") for t in figura.data)
 
 
+@pytest.mark.regression
+def test_nota_predefinita_invariata_e_personalizzabile(tmp_path):
+    figura, _ = biplot_3d(*_input(), tmp_path / "a.html", fattore_frecce=1.0)
+    nota = figura.layout.annotations[0].text
+    assert nota.startswith("Valori in g per 100 g, centrati e non standardizzati; stessa scala sui tre assi. ")
+    figura, _ = biplot_3d(*_input(), tmp_path / "b.html", fattore_frecce=1.0, nota_valori="Altra nota.")
+    assert figura.layout.annotations[0].text.startswith("Altra nota. Frecce:")
+
+
 def test_input_non_validi(tmp_path):
     punteggi, componenti, *resto = _input()
     with pytest.raises(ValueError, match="tre componenti"):

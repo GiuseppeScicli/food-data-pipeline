@@ -20,6 +20,7 @@ COLORE_LINEA = "#246a86"
 COLORE_TESTO = "#164559"
 COLORE_FRECCE = "#1f1f1f"
 LUNGHEZZA_MASSIMA_ETICHETTA = 34
+NOTA_VALORI_BIPLOT = "Valori in g per 100 g, non standardizzati."
 
 
 def _percentuale(valore) -> str:
@@ -44,6 +45,7 @@ def colori_categorie(categorie) -> dict[str, str]:
 def biplot(
     punteggi, componenti, rapporto_varianza, nutrienti, categorie, nomi, imputati,
     percorso, *, fattore_frecce, gruppi_etichette=(), titolo="Biplot PC1–PC2",
+    nota_valori=NOTA_VALORI_BIPLOT,
 ) -> tuple[Path, list[bool]]:
     """Punteggi su PC1 e PC2 colorati per categoria e frecce dei loadings × ``fattore_frecce``.
 
@@ -125,7 +127,7 @@ def biplot(
         figura.text(
             0.01, 0.005,
             f"Frecce: loadings × {fattore_frecce:.1f}".replace(".", ",")
-            + " (stesso fattore per tutti i nutrienti). Valori in g per 100 g, non standardizzati.",
+            + f" (stesso fattore per tutti i nutrienti). {nota_valori}",
             fontsize=9, color="#555555",
         )
         return _salva(figura, percorso), etichettati
