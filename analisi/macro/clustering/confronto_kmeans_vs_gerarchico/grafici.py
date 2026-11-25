@@ -23,7 +23,10 @@ COLORE_AMI = PALETTE[9]
 SERIE = (("ari", "ARI (Adjusted Rand Index)", COLORE_ARI), ("ami", "AMI (Adjusted Mutual Information)", COLORE_AMI))
 
 
-def grafico_ari_ami(voci: list[dict], percorso) -> Path:
+TITOLO_PREDEFINITO = "Accordo tra k-means e gerarchico (complete) al variare di K"
+
+
+def grafico_ari_ami(voci: list[dict], percorso, *, titolo=TITOLO_PREDEFINITO) -> Path:
     """Salva il grafico di ARI e AMI per i K di ``voci`` (asse Y fisso da 0 a 1)."""
     if not voci:
         raise ValueError("Nessun K da rappresentare.")
@@ -37,10 +40,7 @@ def grafico_ari_ami(voci: list[dict], percorso) -> Path:
 
     figura, asse = plt.subplots(figsize=(14, 7), layout="constrained")
     try:
-        figura.suptitle(
-            "Accordo tra k-means e gerarchico (complete) al variare di K",
-            fontsize=16, fontweight="bold",
-        )
+        figura.suptitle(titolo, fontsize=16, fontweight="bold")
         for soglia, testo in SOGLIE_INTERPRETAZIONE:
             asse.axhline(soglia, color=GRIGIO, linestyle="--", linewidth=1, zorder=1)
             asse.annotate(
