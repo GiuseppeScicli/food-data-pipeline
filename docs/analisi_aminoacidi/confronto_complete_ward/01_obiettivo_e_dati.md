@@ -12,8 +12,8 @@ coincidono e quali no.
 - **Righe**: partizioni del [clustering gerarchico](../clustering_gerarchico/README.md)
   con linkage `complete`.
 - **Colonne**: partizioni dello stesso clustering con linkage `ward`.
-- Stessi 154 alimenti (quelli della [PCA degli aminoacidi](../pca/README.md),
-  comprese le 12 bevande alcoliche con sole tracce), stessi valori
+- Stessi 142 alimenti (quelli della [PCA degli aminoacidi](../pca/README.md),
+  bevande alcoliche escluse), stessi valori
   standardizzati, stessa distanza euclidea: cambia solo il metodo di fusione.
 
 Le partizioni sono ricalcolate dai dati con `costruisci_storia` dell'Excel del

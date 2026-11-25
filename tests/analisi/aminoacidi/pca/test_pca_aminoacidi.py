@@ -22,6 +22,8 @@ def test_produce_tutti_gli_output(tmp_path, dati_sintetici):
     assert riepilogo["standardizzato"] is True
     assert riepilogo["variabili"] == list(VARIABILI)
     assert riepilogo["numero_alimenti_utilizzati"] == 14
+    assert riepilogo["categorie_escluse"] == ["Bevande alcoliche"]
+    assert riepilogo["numero_alimenti_esclusi_per_categoria"] == {"Bevande alcoliche": 12}
     assert riepilogo["numero_alimenti_esclusi_per_dati"] == 2
     assert riepilogo["alimenti_esclusi_per_motivo"] == {
         "corpoaminoacidi_assente": 1, "riga_nutriente_assente": 1}

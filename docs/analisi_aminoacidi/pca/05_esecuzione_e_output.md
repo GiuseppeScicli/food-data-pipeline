@@ -37,7 +37,7 @@ In `data/analysis/aminoacidi/pca/` (ignorata da Git, come tutto `data/`):
 | `punteggi.csv` | Per alimento: codice, nome, categoria, valori originali, valori standardizzati (`z <variabile>`), punteggi PC1..PC9. |
 | `componenti.csv` | Per componente: varianza spiegata, percentuali, `loading <variabile>`, `correlazione <variabile>`. |
 | `errori.json` | Alimenti esclusi: una voce per valore problematico, con aminoacido, motivo e valore originale; conteggi per motivo e per aminoacido. |
-| `riepilogo.json` | Stato (`completato`, `non_eseguito`, `fallito`), parametri, conteggi, tracce, alimenti con sole tracce, statistiche descrittive (con mediana e alimenti con tracce per variabile, come nei minerali), standardizzazione, matrice di correlazione, risultati, gruppi etichettati del biplot. |
+| `riepilogo.json` | Stato (`completato`, `non_eseguito`, `fallito`), parametri, conteggi (con `categorie_escluse` e `numero_alimenti_esclusi_per_categoria`), tracce, alimenti con sole tracce, statistiche descrittive (con mediana e alimenti con tracce per variabile, come nei minerali), standardizzazione, matrice di correlazione, risultati, gruppi etichettati del biplot. |
 | `grafici/biplot_pc1_pc2.png` | Biplot PC1–PC2. |
 | `grafici/biplot_3d_pc1_pc2_pc3.html` | Biplot 3D interattivo. |
 | `grafici/varianza_spiegata.png` | Varianza spiegata e cumulata. |

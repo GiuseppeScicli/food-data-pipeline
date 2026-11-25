@@ -23,7 +23,8 @@ def test_produce_tutti_gli_output(tmp_path, dati_sintetici):
     assert riepilogo["standardizzato"] is True
     assert riepilogo["metodo_linkage"] == "complete"
     assert riepilogo["variabili"] == list(VARIABILI)
-    assert riepilogo["categorie_escluse"] == []
+    assert riepilogo["categorie_escluse"] == ["Bevande alcoliche"]
+    assert riepilogo["numero_alimenti_esclusi_per_categoria"] == {"Bevande alcoliche": 12}
     assert riepilogo["numero_alimenti_utilizzati"] == 14
     assert riepilogo["numero_alimenti_esclusi_per_dati"] == 2
     assert riepilogo["alimenti_solo_tracce"]["numero"] == 2

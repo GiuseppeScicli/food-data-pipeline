@@ -18,6 +18,7 @@ from app.models.alimenti import (
     Valore_aminoacido,
 )
 from analisi.aminoacidi.caricamento import (
+    CATEGORIE_ESCLUSE,
     COMPONENTI,
     MOTIVO_CORPO_ASSENTE,
     VALORE_TRACCE,
@@ -90,7 +91,7 @@ def motore():
 
 def test_matrice_con_i_non_cotti_completi(motore):
     dati = carica_aminoacidi(motore)
-    assert dati.valori["codice_alimento"].tolist() == ["000001", "000003", "000008", "000009"]
+    assert dati.valori["codice_alimento"].tolist() == ["000001", "000003", "000008"]
     assert list(dati.valori.columns) == ["codice_alimento", "nome_alimento", "categoria", *VARIABILI]
     assert dati.variabili == list(VARIABILI)
     assert len(dati.variabili) == 9
@@ -115,7 +116,7 @@ def test_aminoacidi_fuori_dalla_selezione_non_contano(motore):
 
 
 def test_tracce_valgono_valore_tracce_anche_nelle_somme(motore):
-    dati = carica_aminoacidi(motore)
+    dati = carica_aminoacidi(motore, categorie_escluse=())
     pane = dati.valori.set_index("codice_alimento").loc["000003"]
     assert pane["Triptofano"] == VALORE_TRACCE
     assert pane["Metionina + Cistina"] == pytest.approx(COMPLETI["Metionina"] + VALORE_TRACCE)
@@ -126,7 +127,7 @@ def test_tracce_valgono_valore_tracce_anche_nelle_somme(motore):
 @pytest.mark.regression
 def test_tracce_contate_per_variabile_se_almeno_una_componente_in_tracce(motore):
     # Nel pane solo la Cistina è in tracce: conta per Metionina + Cistina, non per Fenilalanina + Tirosina.
-    tracce = carica_aminoacidi(motore).numero_tracce_variabili
+    tracce = carica_aminoacidi(motore, categorie_escluse=()).numero_tracce_variabili
     assert set(tracce) == set(VARIABILI)
     assert tracce["Metionina + Cistina"] == 2  # pane e vino
     assert tracce["Triptofano"] == 2  # pane e vino
@@ -135,7 +136,8 @@ def test_tracce_contate_per_variabile_se_almeno_una_componente_in_tracce(motore)
 
 
 def test_alimento_con_sole_tracce_incluso_e_registrato(motore):
-    dati = carica_aminoacidi(motore)
+    # Senza esclusione per categoria il vino (sole tracce) entra ed è registrato.
+    dati = carica_aminoacidi(motore, categorie_escluse=())
     assert dati.codici_solo_tracce == ["000009"]
     vino = dati.valori.set_index("codice_alimento").loc["000009"]
     assert vino["Istidina"] == VALORE_TRACCE
@@ -157,6 +159,36 @@ def test_mancanti_e_valori_non_validi_escludono_con_motivo(motore):
     assert (per_codice["000007"]["aminoacido"], per_codice["000007"]["motivo"]) == (
         "Valina", "valore_negativo")
     assert all(v["descrizione_motivo"] for v in dati.esclusi)
+
+
+def test_categorie_escluse_predefinite():
+    assert CATEGORIE_ESCLUSE == ("Bevande alcoliche",)
+
+
+@pytest.mark.regression
+def test_bevande_alcoliche_escluse_senza_essere_errori(motore):
+    # Proteine in tracce: il profilo per 100 g di proteine non è definito.
+    dati = carica_aminoacidi(motore)
+    assert "000009" not in dati.valori["codice_alimento"].tolist()
+    assert "000009" not in dati.codici_esclusi
+    assert dati.esclusi_per_categoria == {"Bevande alcoliche": 1}
+    assert dati.codici_solo_tracce == []
+    assert dati.numero_tracce["Cistina"] == 1  # solo il pane
+    assert dati.numero_tracce["Lisina"] == 0
+    assert dati.numero_tracce_variabili["Fenilalanina + Tirosina"] == 0
+
+
+def test_senza_categorie_escluse_nessun_conteggio(motore):
+    dati = carica_aminoacidi(motore, categorie_escluse=())
+    assert dati.esclusi_per_categoria == {}
+    assert "000009" in dati.valori["codice_alimento"].tolist()
+
+
+def test_categoria_da_escludere_inesistente_blocca(motore):
+    with pytest.raises(DatiNonCoerentiError, match="Inesistente"):
+        carica_aminoacidi(motore, categorie_escluse=("Inesistente",))
+    with pytest.raises(TypeError):
+        carica_aminoacidi(motore, categorie_escluse="Bevande alcoliche")
 
 
 def test_cotti_esclusi_senza_essere_errori(motore):

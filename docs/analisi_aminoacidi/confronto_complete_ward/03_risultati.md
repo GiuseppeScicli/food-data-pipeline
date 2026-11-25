@@ -1,51 +1,51 @@
 # Risultati dell'esecuzione
 
-Esecuzione del 25 novembre 2026 sul database operativo, in sola lettura: 154
-alimenti, nove variabili standardizzate, K da 2 a 65. Verifiche con i due
-`fusioni_clustering.csv`: `coincide`. I valori esatti sono in
-`data/analysis/aminoacidi/clustering_confronto/riepilogo.json`.
+Esecuzione del 25 novembre 2026 sul database operativo, in sola lettura: 142
+alimenti (bevande alcoliche escluse), nove variabili standardizzate, K da 2 a
+65. Verifiche con i due `fusioni_clustering.csv`: `coincide`. I valori esatti
+sono in `data/analysis/aminoacidi/clustering_confronto/riepilogo.json`.
 
 ## ARI e AMI per K
 
 | K | ARI | AMI | Quota concordante | Lettura |
 |---|---|---|---|---|
-| 2 | 1,000 | 1,000 | 100 % | Identiche: 12 bevande contro 142 altri alimenti. |
-| 3 | 0,266 | 0,463 | 70,1 % | Complete stacca le banane; Ward divide i 142 in 97 e 45. |
-| 4 | 0,186 | 0,379 | 61,0 % | Minimo: complete stacca 8 tra frutta e verdure, Ward i legumi con i formaggi. |
-| 5 | 0,254 | 0,497 | 61,7 % | Gli 8 tra frutta e verdure ora sono anche in Ward. |
-| 6 | 0,330 | 0,503 | 63,0 % | |
-| 8 | 0,428 | 0,610 | 63,6 % | |
-| 9 | 0,577 | 0,700 | 71,4 % | Complete divide il suo grande gruppo: da qui accordo buono. |
-| 10 | 0,543 | 0,710 | 68,8 % | |
-| 15 | 0,600 | 0,785 | 73,4 % | |
-| 20 | 0,635 | 0,801 | 72,7 % | |
-| 25 | 0,705 | 0,810 | 79,2 % | |
-| 30 | 0,695 | 0,798 | 77,3 % | |
-| 40 | 0,761 | 0,853 | 85,7 % | |
-| 50 | 0,685 | 0,820 | 78,6 % | |
-| 65 | 0,818 | 0,869 | 89,6 % | Massimi di ARI e AMI (escluso K = 2). |
+| 2 | 0,001 | 0,001 | 52,1 % | Complete stacca le banane, Ward divide 73 contro 69. |
+| 3 | 0,154 | 0,310 | 57,0 % | Entrambi staccano 7–8 tra frutta e verdure; il grande gruppo di complete (134) resta intero. |
+| 4 | 0,092 | 0,226 | 46,5 % | Minimo: complete stacca la macadamia, Ward le uova con pesce e frattaglie. |
+| 5 | 0,190 | 0,410 | 62,7 % | Complete separa 30 vegetali, Ward le banane. |
+| 6 | 0,289 | 0,416 | 56,3 % | |
+| 8 | 0,574 | 0,666 | 66,2 % | Da qui accordo buono. |
+| 9 | 0,771 | 0,767 | 81,7 % | Complete divide carni e pesce come Ward a K = 4. |
+| 10 | 0,784 | 0,773 | 85,2 % | |
+| 15 | 0,532 | 0,711 | 71,1 % | |
+| 20 | 0,532 | 0,722 | 64,8 % | |
+| 25 | 0,548 | 0,745 | 69,0 % | |
+| 30 | 0,563 | 0,775 | 73,9 % | |
+| 40 | 0,514 | 0,746 | 71,1 % | |
+| 50 | 0,718 | 0,840 | 84,5 % | |
+| 63 | 0,851 | 0,876 | 93,0 % | Massimi di ARI e AMI. |
+| 65 | 0,833 | 0,858 | 90,1 % | |
 
-Per intervalli: da K = 3 a 9 ARI tra 0,19 e 0,58; da K = 10 a 33 ARI tra 0,54
-e 0,73, AMI tra 0,71 e 0,83; da K = 34 a 65 ARI tra 0,65 e 0,82, AMI tra 0,80 e
-0,87. Il riepilogo indica come K con ARI e AMI massimi K = 2, dove l'accordo è
-perfetto per costruzione (vedi [Metodo](02_metodo.md)); il massimo sui K
-successivi è a K = 65.
+Per intervalli: da K = 2 a 7 ARI tra 0,00 e 0,48; a K = 8–10 tra 0,57 e 0,78;
+da K = 11 a 65 ARI tra 0,43 e 0,85, AMI tra 0,71 e 0,88. Il riepilogo indica
+come K con ARI e AMI massimi K = 63.
 
 ## Lettura
 
-- I due linkage concordano sul gruppo delle bevande con sole tracce, che resta
-  intatto a ogni K, e sugli 8 tra frutta e verdure poco proteiche (uva,
-  arance, pomodori, asparagi di bosco, cavolo cappuccio, funghi porcini,
-  peperoni, pesche), che complete separa a K = 4 e Ward a K = 5.
-- A K piccoli il disaccordo viene dal grande gruppo di complete (141 alimenti a
-  K = 3, 112 a K = 6), che Ward divide subito per tipo di alimento: carni e
-  pesce, cereali e frutta secca, legumi con formaggi.
-- Complete isola alimenti singoli (banane a K = 3, macadamia a K = 5, uva a
-  K = 7) che Ward lascia nei gruppi grandi più a lungo; le banane sono isolate
-  anche da Ward da K = 7.
-- Rispetto ai minerali l'accordo è più alto e arriva prima (ARI ≥ 0,5 da K = 9
-  invece che da K ≈ 45): il profilo degli aminoacidi ha gruppi più netti.
-- Abbinamenti deboli (Jaccard < 0,2): 172 su 2 144 coppie, al massimo 3 per K
+- Senza le bevande non c'è più l'accordo perfetto a K = 2 della versione 1, che
+  era dovuto al gruppo di profili identici: l'accordo a K piccoli misura ora la
+  differenza reale tra i due metodi, ed è basso.
+- I due linkage concordano sul gruppo di frutta e verdure poco proteiche
+  (uva, pomodori, pesche, cavolo cappuccio, funghi porcini, asparagi di bosco,
+  peperoni; Ward vi aggiunge le arance), separato da entrambi a K = 3.
+- A K piccoli il disaccordo viene dal grande gruppo di complete (134 alimenti
+  a K = 3, 96 a K = 6), che Ward divide subito in proteine animali e vegetali.
+- Complete isola alimenti singoli (banane a K = 2, macadamia a K = 4, uva a
+  K = 7) che Ward stacca più tardi (banane a K = 5, uva a K = 10).
+- A K = 9–10 l'accordo è il più alto prima dei K grandi (ARI 0,77–0,78): le due
+  partizioni distinguono carni e pesce, uova e latticini, legumi, cereali e
+  frutta secca, frutta e verdure.
+- Abbinamenti deboli (Jaccard < 0,2): 160 su 2 144 coppie, al massimo 2 per K
   fino a K = 16.
 
 Le composizioni dei cluster abbinati sono nell'[Excel degli abbinamenti](06_excel.md)

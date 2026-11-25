@@ -13,12 +13,19 @@ Queste regole valgono sia per la PCA sia per il
 
 ## Alimenti
 
-- Si usano **tutti gli alimenti non cotti** (`cottura_alimento.stato_cottura = false`),
-  di ogni categoria. Se un alimento non ha la riga di cottura l'esecuzione si
-  blocca (`DatiNonCoerentiError`).
-- Nessuna categoria è esclusa a priori. In particolare le **bevande alcoliche**
-  restano, a differenza del clustering dei macronutrienti: è una scelta
-  esplicita, con le conseguenze descritte in [Limiti](04_limiti_e_sviluppi.md).
+- Si usano gli **alimenti non cotti** (`cottura_alimento.stato_cottura = false`).
+  Se un alimento non ha la riga di cottura l'esecuzione si blocca
+  (`DatiNonCoerentiError`).
+- Sono escluse le categorie in `CATEGORIE_ESCLUSE`, cioè le **bevande
+  alcoliche** (13 alimenti non cotti). Le loro proteine sono in tracce, quindi
+  un profilo "per 100 g di proteine" non è definito: il CREA riporta tutte le
+  componenti come `tr`, che con `VALORE_TRACCE` diventerebbero un profilo
+  costante vicino a zero, lontanissimo da ogni altro alimento. Nella versione 1
+  le 12 bevande con dati determinavano da sole PC1 (72,9 %) e la prima
+  divisione del dendrogramma. Gli esclusi per categoria sono contati a parte
+  (`numero_alimenti_esclusi_per_categoria` nel riepilogo), non sono errori di
+  dati. Se una categoria indicata non esiste nell'anagrafica l'esecuzione si
+  blocca.
 
 ## Variabili
 
@@ -61,9 +68,9 @@ Le tracce sono contate in due modi, entrambi nel riepilogo:
   somma conta l'alimento con **almeno una** delle due componenti in tracce,
   perché il suo valore contiene 0,0001.
 
-Le **12 bevande alcoliche** con dati sugli aminoacidi hanno **tutte** le
-componenti in tracce: entrano nell'analisi con un profilo costante (0,0001 nelle
-variabili singole, 0,0002 nelle somme). Sono elencate in `riepilogo.json`
+Con le bevande alcoliche escluse, nell'ultima esecuzione nessun alimento usato
+ha componenti in tracce. Gli alimenti con **tutte** le componenti in tracce
+(profilo costante) sarebbero comunque elencati in `riepilogo.json`
 (`alimenti_solo_tracce`).
 
 ## Esclusioni
@@ -73,7 +80,7 @@ problematico è registrato in `errori.json` con il motivo, se:
 
 | Motivo | Significato | Alimenti (ultima esecuzione) |
 |---|---|---|
-| `corpoaminoacidi_assente` | Nessuna riga in `corpoaminoacidi`: nessun aminoacido nel database | 588 |
+| `corpoaminoacidi_assente` | Nessuna riga in `corpoaminoacidi`: nessun aminoacido nel database | 587 |
 | `riga_nutriente_assente` | Manca la riga di una delle undici componenti | 37 |
 | `valore_mancante` | Riga senza valore numerico né tracce | 0 |
 | `valore_negativo`, `valore_non_finito` | Valore impossibile | 0 |
@@ -88,12 +95,13 @@ cistina 12, triptofano 10, istidina 8, tirosina 5, metionina 3.
 | Anagrafica | 900 |
 | Cotti, esclusi | 121 |
 | Non cotti | 779 |
-| Senza aminoacidi | 588 |
+| Bevande alcoliche, escluse per categoria | 13 |
+| Senza aminoacidi | 587 |
 | Con aminoacidi ma componenti mancanti | 37 |
-| **Usati** | **154** (142 completi + 12 con sole tracce) |
+| **Usati** | **142** |
 
 Alimenti usati per categoria: carni fresche 36, cereali e derivati 19, legumi
-14, prodotti della pesca 13, bevande alcoliche 12, formaggi e latticini 11,
+14, prodotti della pesca 13, formaggi e latticini 11,
 verdure e ortaggi 11, frutta secca a guscio e semi oleaginosi 10, carni
 trasformate e conservate 9, uova 5, frutta 4, frattaglie 3, latte e yogurt 3,
 dolci 3, prodotti vari 1.

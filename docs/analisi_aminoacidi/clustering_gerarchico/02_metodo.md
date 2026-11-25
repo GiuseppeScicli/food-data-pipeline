@@ -38,8 +38,9 @@ metodo diverso è rifiutato (stato `non_eseguito`). Gli output vanno in una
 cartella per metodo. Il confronto tra i due linkage è in
 [Confronto complete vs ward](../confronto_complete_ward/README.md).
 
-Gli alimenti con profilo identico (le 12 bevande con sole tracce) hanno
-distanza zero tra loro e si uniscono nelle prime fusioni.
+Gli alimenti con profilo identico (per esempio con sole tracce) hanno
+distanza zero tra loro e si uniscono nelle prime fusioni; con le bevande
+alcoliche escluse, nell'ultima esecuzione non ce ne sono.
 
 ## Indicatori, dendrogrammi, numerazione dei cluster
 

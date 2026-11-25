@@ -6,8 +6,13 @@ dei motivi di esclusione e l'eccezione del caricamento dei macronutrienti
 query sono proprie perché leggono le tabelle degli aminoacidi. Regole (motivate
 in docs/analisi_aminoacidi/pca/01_obiettivo_e_dati.md):
 
-- si usano tutti gli alimenti non cotti (``cottura_alimento.stato_cottura = false``),
-  di ogni categoria; se un alimento non ha la riga di cottura l'esecuzione si blocca;
+- si usano gli alimenti non cotti (``cottura_alimento.stato_cottura = false``);
+  se un alimento non ha la riga di cottura l'esecuzione si blocca;
+- si escludono gli alimenti delle categorie in ``CATEGORIE_ESCLUSE`` (le
+  bevande alcoliche: proteine in tracce, quindi profilo per 100 g di proteine
+  non definito); se una categoria indicata non esiste nell'anagrafica
+  l'esecuzione si blocca. Gli esclusi per categoria sono contati a parte, non
+  sono errori di dati;
 - le variabili sono nove (``VARIABILI``): sette aminoacidi singoli e due somme,
   Metionina + Cistina e Fenilalanina + Tirosina, costruite dalle undici
   componenti in ``COMPONENTI``;
@@ -56,6 +61,9 @@ VARIABILI = {
 
 COMPONENTI = tuple(c for componenti in VARIABILI.values() for c in componenti)
 
+CATEGORIE_ESCLUSE = ("Bevande alcoliche",)
+"""Categorie escluse per scelta: le proteine sono in tracce e il profilo per 100 g di proteine non è definito."""
+
 UNITA = "g per 100 g di proteine"
 
 MOTIVO_CORPO_ASSENTE = "corpoaminoacidi_assente"
@@ -91,6 +99,7 @@ QUERY_VALORI = sa.text(
 COLONNE_ANAGRAFICA = ("codice_alimento", "nome_alimento", "categoria")
 
 __all__ = [
+    "CATEGORIE_ESCLUSE",
     "COMPONENTI",
     "DESCRIZIONE_MOTIVI",
     "MOTIVO_CORPO_ASSENTE",
@@ -119,6 +128,8 @@ class DatiAminoacidi:
     """Per variabile dell'analisi, quanti alimenti utilizzati hanno almeno una componente in tracce."""
     codici_solo_tracce: list[str] = field(default_factory=list)
     """Alimenti utilizzati con tutte le componenti in tracce (profilo costante)."""
+    esclusi_per_categoria: dict[str, int] = field(default_factory=dict)
+    """Alimenti non cotti esclusi per scelta di categoria (non sono errori di dati)."""
 
     @property
     def codici_esclusi(self) -> list[str]:
@@ -158,12 +169,17 @@ def _verifica_variabili(variabili) -> dict[str, tuple[str, ...]]:
     return normalizzate
 
 
-def carica_aminoacidi(motore=None, variabili=VARIABILI) -> DatiAminoacidi:
-    """Legge le componenti di tutti gli alimenti non cotti; esclude chi ne ha anche una mancante."""
+def carica_aminoacidi(
+    motore=None, variabili=VARIABILI, categorie_escluse=CATEGORIE_ESCLUSE,
+) -> DatiAminoacidi:
+    """Legge le componenti degli alimenti non cotti e non esclusi per categoria; esclude chi ne ha anche una mancante."""
     if motore is None:
         from app.core.database import engine as motore
 
     variabili = _verifica_variabili(variabili)
+    if isinstance(categorie_escluse, str):
+        raise TypeError("categorie_escluse deve essere una sequenza di nomi, non una stringa.")
+    categorie_escluse = tuple(categorie_escluse)
     componenti = tuple(c for gruppo in variabili.values() for c in gruppo)
 
     presenti, alimenti, con_corpo, righe_valori = _leggi(motore, componenti)
@@ -180,8 +196,20 @@ def carica_aminoacidi(motore=None, variabili=VARIABILI) -> DatiAminoacidi:
             + (" ..." if len(senza_cottura) > 20 else "")
         )
 
+    categorie_presenti = {categoria for _, _, categoria, _ in alimenti}
+    categorie_inesistenti = [c for c in categorie_escluse if c not in categorie_presenti]
+    if categorie_inesistenti:
+        raise DatiNonCoerentiError(
+            "Categorie da escludere assenti dall'anagrafica: " + ", ".join(categorie_inesistenti)
+        )
+
     anagrafica = {codice: (nome, categoria) for codice, nome, categoria, _ in alimenti}
     non_cotti = sorted(codice for codice, _, _, stato in alimenti if not stato)
+    esclusi_per_categoria = {
+        categoria: sum(1 for codice in non_cotti if anagrafica[codice][1] == categoria)
+        for categoria in categorie_escluse
+    }
+    selezionati = [codice for codice in non_cotti if anagrafica[codice][1] not in categorie_escluse]
 
     per_alimento: dict[str, dict[str, tuple]] = {}
     for codice, aminoacido, valore, valore_testuale in righe_valori:
@@ -197,7 +225,7 @@ def carica_aminoacidi(motore=None, variabili=VARIABILI) -> DatiAminoacidi:
     tracce = dict.fromkeys(componenti, 0)
     tracce_variabili = dict.fromkeys(variabili, 0)
     solo_tracce = []
-    for codice in non_cotti:
+    for codice in selezionati:
         nome, categoria = anagrafica[codice]
         voce_base = {"codice_alimento": codice, "nome_alimento": nome, "categoria": categoria}
         if codice not in con_corpo:
@@ -258,4 +286,5 @@ def carica_aminoacidi(motore=None, variabili=VARIABILI) -> DatiAminoacidi:
         numero_tracce=tracce,
         numero_tracce_variabili=tracce_variabili,
         codici_solo_tracce=solo_tracce,
+        esclusi_per_categoria=esclusi_per_categoria,
     )

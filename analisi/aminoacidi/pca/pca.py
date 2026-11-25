@@ -1,5 +1,7 @@
 """PCA standardizzata degli alimenti non cotti su nove variabili di aminoacidi essenziali.
 
+Le bevande alcoliche sono escluse (proteine in tracce: profilo non definito).
+
 Variabili: Istidina, Isoleucina, Leucina, Lisina, Treonina, Triptofano, Valina,
 Metionina + Cistina, Fenilalanina + Tirosina (g per 100 g di proteine).
 
@@ -132,6 +134,8 @@ def esegui_analisi_pca(dati: DatiAminoacidi, cartella_output) -> dict:
         "numero_alimenti_anagrafica": dati.numero_alimenti_anagrafica,
         "numero_alimenti_cotti_esclusi": dati.numero_alimenti_cotti,
         "numero_alimenti_non_cotti": dati.numero_alimenti_anagrafica - dati.numero_alimenti_cotti,
+        "categorie_escluse": list(dati.esclusi_per_categoria),
+        "numero_alimenti_esclusi_per_categoria": dati.esclusi_per_categoria,
         "numero_alimenti_esclusi_per_dati": len(dati.codici_esclusi),
         "numero_alimenti_utilizzati": len(codici),
         "esclusi_per_motivo": conteggi["conteggio_per_motivo"],

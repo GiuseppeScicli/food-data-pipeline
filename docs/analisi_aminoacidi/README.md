@@ -32,12 +32,17 @@ e l'intero confronto complete vs ward. Le regole sui dati sono in
 
 ## Alimenti
 
-900 in anagrafica, 121 cotti esclusi, 779 non cotti, **154 usati**: 142 con
-tutte le undici componenti numeriche e 12 bevande alcoliche con tutte le
-componenti in tracce. 625 esclusi per dati: 588 senza alcun aminoacido nel
-database, 37 con almeno una componente mancante.
+900 in anagrafica, 121 cotti esclusi, 779 non cotti, 13 bevande alcoliche
+escluse per categoria, **142 usati**, tutti con le undici componenti numeriche.
+624 esclusi per dati: 587 senza alcun aminoacido nel database, 37 con almeno
+una componente mancante.
+
+Le bevande alcoliche sono escluse dalla versione 2: hanno le proteine in
+tracce, quindi il loro profilo per 100 g di proteine non è definito. Nella
+versione 1 entravano con tutte le componenti a 0,0001 e determinavano da sole
+la prima componente e la prima divisione del dendrogramma.
 
 Prima di leggere i risultati vedere i limiti: il campione non è casuale (la
-riga degli aminoacidi esiste soprattutto per gli alimenti proteici) e le 12
-bevande con sole tracce determinano la prima componente e la prima divisione
-del dendrogramma ([limiti della PCA](pca/04_limiti_e_sviluppi.md)).
+riga degli aminoacidi esiste soprattutto per gli alimenti proteici) e gli
+alimenti poco proteici (frutta e verdure) hanno profili più variabili e pesano
+molto sulle prime componenti ([limiti della PCA](pca/04_limiti_e_sviluppi.md)).

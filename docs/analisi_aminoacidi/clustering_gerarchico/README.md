@@ -16,17 +16,19 @@ e legge i dati direttamente dal database, in sola lettura.
 - Versione 2: nove variabili standardizzate, distanza euclidea, linkage
   completo e Ward (`--tutti`), come nei minerali; statistiche descrittive con
   mediana e tracce per variabile; funzioni comuni in `analisi/comune/`.
-- Alimenti: gli stessi della PCA, **154 usati** (di cui 12 bevande alcoliche
-  con sole tracce); 121 cotti e 625 esclusi per dati.
-- Scomposizione della varianza T = W + B verificata a tutte le 153 fusioni,
+- Versione 3: bevande alcoliche escluse per categoria, come nella PCA.
+- Alimenti: gli stessi della PCA, **142 usati**; 121 cotti, 13 bevande
+  alcoliche escluse per categoria e 624 esclusi per dati.
+- Scomposizione della varianza T = W + B verificata a tutte le 141 fusioni,
   per entrambi i linkage.
 - Output dell'ultima esecuzione (25 novembre 2026), per ciascun linkage: CSV
   delle fusioni, CSV dei valori originali e standardizzati, 3 grafici degli
   indicatori, 64 dendrogrammi (K = 2..65) ed Excel delle divisioni da K = 2 a
   65, verificato contro il CSV.
-- Per entrambi i linkage la prima divisione separa le 12 bevande (R² = 0,60);
-  poi complete stacca alimenti singoli, Ward gruppi grandi per tipo di
-  alimento. La scelta di K e l'interpretazione dei gruppi restano da fare: gli
+- Complete stacca prima alimenti singoli o piccoli gruppi di frutta e verdure
+  (banane, 7 tra frutta e verdure, macadamia; R² 0,39 a K = 5); Ward divide
+  subito in carni, pesce e uova (73) contro cereali, legumi, frutta secca e
+  vegetali (69), poi stacca gli 8 tra frutta e verdure poco proteiche. La scelta di K e l'interpretazione dei gruppi restano da fare: gli
   indicatori sono in [Risultati](04_risultati.md), il confronto dei due linkage
   in [Confronto complete vs ward](../confronto_complete_ward/README.md).
 

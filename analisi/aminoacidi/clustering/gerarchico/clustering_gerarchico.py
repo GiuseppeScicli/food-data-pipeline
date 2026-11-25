@@ -3,8 +3,8 @@
 Variabili: Istidina, Isoleucina, Leucina, Lisina, Treonina, Triptofano, Valina,
 Metionina + Cistina, Fenilalanina + Tirosina (g per 100 g di proteine). Gli
 alimenti sono gli stessi della PCA degli aminoacidi (``carica_aminoacidi``: non
-cotti, tracce = 0.0001, nessuna imputazione) e i valori sono standardizzati con
-la stessa funzione della PCA. Distanza euclidea; linkage ``complete`` o ``ward``.
+cotti, bevande alcoliche escluse, tracce = 0.0001, nessuna imputazione) e i
+valori sono standardizzati con la stessa funzione della PCA. Distanza euclidea; linkage ``complete`` o ``ward``.
 
 Uso (dalla radice del repository, legge il database in sola lettura):
 
@@ -112,7 +112,8 @@ def esegui_clustering(dati: DatiAminoacidi, cartella_output, *, metodo=METODO_PR
         "numero_alimenti_anagrafica": dati.numero_alimenti_anagrafica,
         "numero_alimenti_cotti_esclusi": dati.numero_alimenti_cotti,
         "numero_alimenti_non_cotti": dati.numero_alimenti_anagrafica - dati.numero_alimenti_cotti,
-        "categorie_escluse": [],
+        "categorie_escluse": list(dati.esclusi_per_categoria),
+        "numero_alimenti_esclusi_per_categoria": dati.esclusi_per_categoria,
         "numero_alimenti_esclusi_per_dati": len(dati.codici_esclusi),
         "numero_alimenti_utilizzati": len(codici),
         "esclusi_per_motivo": conteggi["conteggio_per_motivo"],

@@ -15,13 +15,15 @@ legge i dati direttamente dal database, in sola lettura.
 
 ## Stato attuale
 
-- Versione 1: nove variabili standardizzate (sette aminoacidi e due somme),
-  `sklearn.decomposition.PCA` con tutte e nove le componenti.
-- Alimenti: 900 in anagrafica, 121 cotti esclusi, 779 non cotti, **154 usati**
-  (di cui 12 bevande alcoliche con sole tracce); 625 esclusi per dati (588
+- Versione 2: nove variabili standardizzate (sette aminoacidi e due somme),
+  `sklearn.decomposition.PCA` con tutte e nove le componenti, **bevande
+  alcoliche escluse** (proteine in tracce: profilo non definito).
+- Alimenti: 900 in anagrafica, 121 cotti esclusi, 779 non cotti, 13 bevande
+  alcoliche escluse per categoria, **142 usati**; 624 esclusi per dati (587
   senza alcun aminoacido, 37 con almeno una componente mancante).
-- PC1 spiega il 72,9 % della varianza, PC1 + PC2 l'81,5 %, le prime tre l'87,4 %.
-  PC1 è dominata dalla separazione tra le 12 bevande e tutti gli altri alimenti.
+- PC1 spiega il 36,8 % della varianza, PC1 + PC2 il 53,9 %, le prime tre il
+  66,4 %. PC1 separa frutta e verdure poco proteiche da uova, latte, carni e
+  pesce; PC2 è la lisina (proteine animali) contro i cereali.
 - Varianza totale = 9 (numero di variabili), uguale alla somma delle varianze spiegate.
 - Output dell'ultima esecuzione (25 novembre 2026): biplot PC1–PC2, biplot 3D
   interattivo PC1–PC2–PC3 (HTML), grafico della varianza spiegata, CSV dei

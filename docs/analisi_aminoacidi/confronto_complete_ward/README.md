@@ -16,21 +16,22 @@ e usa il procedimento comune di [`analisi/comune/confronto_linkage/`](../../../a
 
 ## Stato attuale
 
-- Versione 1: complete (righe) contro ward (colonne), stessi 154 alimenti e
+- Versione 2: complete (righe) contro ward (colonne), stessi 142 alimenti
+  (bevande alcoliche escluse) e
   stesse nove variabili standardizzate, K da 2 a 65 (pagina 3D da 2 a 16, assi
   PC1–PC3 della PCA degli aminoacidi).
 - Partizioni ricalcolate e verificate: coincidono con i `fusioni_clustering.csv`
   dei due metodi.
 - Output dell'ultima esecuzione (25 novembre 2026): Excel
   `confronto_complete_ward_K2_K65.xlsx` (5 fogli), grafico `ari_ami_per_k.png`,
-  Excel `abbinamenti_cluster_K2_K65.xlsx` (65 fogli, 2 144 coppie, 172 deboli),
+  Excel `abbinamenti_cluster_K2_K65.xlsx` (65 fogli, 2 144 coppie, 160 deboli),
   pagina `confronto_3d_K2_K16.html` e `riepilogo.json`.
-- In sintesi: a K = 2 le partizioni coincidono (ARI = AMI = 1: entrambi
-  staccano le 12 bevande con sole tracce); da K = 3 a 8 accordo basso o
-  moderato (ARI 0,19–0,43), perché complete stacca alimenti singoli e Ward
-  divide i 142 in gruppi grandi; da K = 9 accordo buono (ARI 0,54–0,73, AMI
-  0,70–0,83 fino a K = 33); da K ≈ 34 ARI 0,65–0,82 e AMI 0,80–0,87, con i
-  massimi a K = 65 (ARI 0,818, AMI 0,869). Vedi [Risultati](03_risultati.md).
+- In sintesi: senza le bevande non c'è più l'accordo perfetto artificiale a
+  K = 2 (ARI 0,001: complete stacca le banane, Ward divide 73 contro 69); da
+  K = 3 a 7 accordo scarso o moderato (ARI 0,09–0,48), perché complete stacca
+  alimenti singoli e Ward gruppi grandi; a K = 8–10 accordo buono (ARI
+  0,57–0,78); da K = 11 a 65 ARI 0,43–0,85 e AMI 0,71–0,88, con i massimi a
+  K = 63 (ARI 0,851, AMI 0,876). Vedi [Risultati](03_risultati.md).
 
 ## Indice
 
