@@ -9,6 +9,7 @@ Produce nella cartella di output (default ``data/analysis/macronutrienti/pca``):
 
 - ``punteggi.csv``: per alimento categoria, valori usati, flag di imputazione, punteggi;
 - ``componenti.csv``: per componente varianza spiegata e loadings;
+- ``loadings.xlsx``: loadings con una colonna per componente, per confrontarle, e varianza spiegata;
 - ``errori.json``: alimenti esclusi con il motivo, per nutriente;
 - ``riepilogo.json``: parametri, conteggi, imputazioni, risultati, stato finale;
 - ``grafici/biplot_pc1_pc2.png`` e ``grafici/varianza_spiegata.png``;
@@ -30,6 +31,7 @@ import numpy as np
 import pandas as pd
 import sklearn
 
+from analisi.comune.excel_loadings import scrivi_excel_loadings
 from analisi.macro.pca.calcolo import (
     QUOTA_FRECCE,
     QUOTA_VICINANZA,
@@ -51,6 +53,10 @@ from analisi.macro.pca.grafici_interattivi import biplot_3d
 
 RADICE_PROGETTO = Path(__file__).resolve().parents[3]
 CARTELLA_OUTPUT_PREDEFINITA = RADICE_PROGETTO / "data" / "analysis" / "macronutrienti" / "pca"
+NOTA_MACRO = (
+    "PCA su dati non standardizzati (g per 100 g): i nutrienti con varianza maggiore "
+    "pesano di più sulle componenti."
+)
 NUMERO_ETICHETTE_BIPLOT = 10
 
 
@@ -59,6 +65,7 @@ def percorsi_output(cartella) -> dict[str, Path]:
     return {
         "csv_punteggi": cartella / "punteggi.csv",
         "csv_componenti": cartella / "componenti.csv",
+        "xlsx_loadings": cartella / "loadings.xlsx",
         "json_errori": cartella / "errori.json",
         "json_riepilogo": cartella / "riepilogo.json",
         "grafici": {
@@ -203,6 +210,9 @@ def esegui_analisi_pca(dati: DatiPCA, cartella_output) -> dict:
         percorsi["csv_punteggi"].parent.mkdir(parents=True, exist_ok=True)
         punteggi.to_csv(percorsi["csv_punteggi"], index=False, encoding="utf-8")
         componenti.to_csv(percorsi["csv_componenti"], index=False, encoding="utf-8")
+        scrivi_excel_loadings(
+            componenti, percorsi["xlsx_loadings"], titolo="PCA Macronutrienti", nota_dati=NOTA_MACRO,
+        )
 
         nomi_pc = _nomi_componenti(len(risultato.varianza_spiegata))
         riepilogo["risultati"] = {

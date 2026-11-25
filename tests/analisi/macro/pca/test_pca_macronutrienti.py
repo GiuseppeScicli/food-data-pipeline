@@ -5,7 +5,9 @@ import json
 import numpy as np
 import pandas as pd
 import pytest
+from openpyxl import load_workbook
 
+from analisi.comune.excel_loadings import PRIMA_RIGA_VALORI
 from analisi.macro.pca import pca as modulo
 from analisi.macro.pca.caricamento import NUTRIENTI_PCA, DatiPCA
 
@@ -77,6 +79,11 @@ def test_produce_tutti_gli_output(tmp_path):
     assert punteggi[FIBRA].notna().all()
     assert {"PC1", "PC5", "categoria"} <= set(punteggi.columns)
     componenti = pd.read_csv(percorsi["csv_componenti"])
+    libro = load_workbook(percorsi["xlsx_loadings"])
+    assert libro.sheetnames == ["Loadings", "Varianza"]
+    colonna_pc1 = [c.value for c in libro["Loadings"]["B"]][PRIMA_RIGA_VALORI - 1:]
+    attesi = [componenti.loc[0, c] for c in componenti.columns if c.startswith("loading ")]
+    assert colonna_pc1 == pytest.approx(attesi)
     assert componenti["componente"].tolist() == ["PC1", "PC2", "PC3", "PC4", "PC5"]
     assert componenti["percentuale_varianza_spiegata"].sum() == pytest.approx(100.0)
     for percorso in percorsi["grafici"].values():

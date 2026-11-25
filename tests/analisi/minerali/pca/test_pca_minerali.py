@@ -5,7 +5,9 @@ import json
 import numpy as np
 import pandas as pd
 import pytest
+from openpyxl import load_workbook
 
+from analisi.comune.excel_loadings import PRIMA_RIGA_VALORI
 from analisi.minerali.pca import pca as modulo
 from analisi.minerali.pca.caricamento import MINERALI_PCA, DatiPCAMinerali
 
@@ -82,6 +84,11 @@ def test_produce_tutti_gli_output(tmp_path):
     assert punteggi["z Calcio (mg)"].std(ddof=1) == pytest.approx(1.0)
     assert punteggi.loc[4, "Sodio (mg)"] == pytest.approx(0.0001)
     tabella = pd.read_csv(percorsi["csv_componenti"])
+    libro = load_workbook(percorsi["xlsx_loadings"])
+    assert libro.sheetnames == ["Loadings", "Correlazioni", "Varianza"]
+    colonna_pc1 = [c.value for c in libro["Loadings"]["B"]][PRIMA_RIGA_VALORI - 1:]
+    attesi = [tabella.loc[0, c] for c in tabella.columns if c.startswith("loading ")]
+    assert colonna_pc1 == pytest.approx(attesi)
     assert tabella["componente"].tolist() == ["PC1", "PC2", "PC3", "PC4", "PC5"]
     assert tabella["percentuale_varianza_spiegata"].sum() == pytest.approx(100.0)
     assert "correlazione Ferro (mg)" in tabella.columns

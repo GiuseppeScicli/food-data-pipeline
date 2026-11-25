@@ -4,7 +4,9 @@ import json
 
 import pandas as pd
 import pytest
+from openpyxl import load_workbook
 
+from analisi.comune.excel_loadings import PRIMA_RIGA_VALORI
 from analisi.vitamine.caricamento import VALORE_TRACCE, VITAMINE
 from analisi.vitamine.pca import pca as modulo
 
@@ -58,6 +60,11 @@ def test_produce_tutti_gli_output(tmp_path, dati_sintetici):
     tracce = punteggi[punteggi["codice_alimento"].isin(["000012", "000013"])]
     assert tracce["PC1"].nunique() == 1
     tabella = pd.read_csv(percorsi["csv_componenti"])
+    libro = load_workbook(percorsi["xlsx_loadings"])
+    assert libro.sheetnames == ["Loadings", "Correlazioni", "Varianza"]
+    colonna_pc1 = [c.value for c in libro["Loadings"]["B"]][PRIMA_RIGA_VALORI - 1:]
+    attesi = [tabella.loc[0, c] for c in tabella.columns if c.startswith("loading ")]
+    assert colonna_pc1 == pytest.approx(attesi)
     assert len(tabella) == NUMERO_VITAMINE
     assert tabella["percentuale_varianza_spiegata"].sum() == pytest.approx(100.0)
     assert (tabella["correlazione Riboflavina (mg)"] ** 2).sum() == pytest.approx(1.0)

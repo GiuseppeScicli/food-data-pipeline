@@ -12,6 +12,7 @@ Produce nella cartella di output (default ``data/analysis/vitamine/pca``):
 
 - ``punteggi.csv``: per alimento categoria, valori originali, valori standardizzati, punteggi;
 - ``componenti.csv``: per componente varianza spiegata, loadings e correlazioni con le variabili;
+- ``loadings.xlsx``: loadings (e correlazioni) con una colonna per componente, per confrontarle;
 - ``errori.json``: alimenti esclusi con il motivo, per vitamina;
 - ``riepilogo.json``: parametri, standardizzazione, conteggi, correlazioni, risultati, stato finale;
 - ``grafici/biplot_pc1_pc2.png`` e ``grafici/varianza_spiegata.png``;
@@ -44,6 +45,7 @@ from analisi.vitamine.pca.grafici import (
     biplot_vitamine,
     grafico_varianza_vitamine,
 )
+from analisi.comune.excel_loadings import NOTA_STANDARDIZZATI, scrivi_excel_loadings
 from analisi.comune.output import percorsi_leggibili, scrivi_json
 from analisi.comune.statistiche import parametri_standardizzazione
 from analisi.minerali.pca.calcolo import (
@@ -65,6 +67,7 @@ def percorsi_output(cartella) -> dict[str, Path]:
     return {
         "csv_punteggi": cartella / "punteggi.csv",
         "csv_componenti": cartella / "componenti.csv",
+        "xlsx_loadings": cartella / "loadings.xlsx",
         "json_errori": cartella / "errori.json",
         "json_riepilogo": cartella / "riepilogo.json",
         "grafici": {
@@ -176,6 +179,9 @@ def esegui_analisi_pca(dati: DatiVitamine, cartella_output) -> dict:
         percorsi["csv_punteggi"].parent.mkdir(parents=True, exist_ok=True)
         punteggi.to_csv(percorsi["csv_punteggi"], index=False, encoding="utf-8")
         componenti.to_csv(percorsi["csv_componenti"], index=False, encoding="utf-8")
+        scrivi_excel_loadings(
+            componenti, percorsi["xlsx_loadings"], titolo="PCA Vitamine", nota_dati=NOTA_STANDARDIZZATI,
+        )
 
         correlazioni_pc = risultato.correlazioni_variabili_componenti()
         nomi_pc = _nomi_componenti(len(pca.varianza_spiegata))
