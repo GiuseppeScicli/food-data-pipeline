@@ -20,6 +20,7 @@ COLORE_LINEA = "#246a86"
 COLORE_TESTO = "#164559"
 COLORE_FRECCE = "#1f1f1f"
 LUNGHEZZA_MASSIMA_ETICHETTA = 34
+QUOTA_MARGINE_FRECCE = 1.15  # i limiti degli assi arrivano oltre la punta delle frecce
 NOTA_VALORI_BIPLOT = "Valori in g per 100 g, non standardizzati."
 
 
@@ -99,6 +100,13 @@ def biplot(
                     fontsize=11, fontweight="bold", color=COLORE_FRECCE, zorder=6,
                     bbox={"boxstyle": "round,pad=0.2", "fc": "white", "ec": "none", "alpha": 0.85},
                 )
+
+        # Le frecce (annotate) non estendono i limiti degli assi e una freccia con la
+        # punta fuori dagli assi non viene disegnata: si includono le punte, con
+        # margine per il nome, nei limiti dei dati.
+        punte = componenti[:2].T * fattore_frecce
+        asse.update_datalim(np.vstack([punte * QUOTA_MARGINE_FRECCE, [[0.0, 0.0]]]))
+        asse.autoscale_view()
 
         asse.axhline(0, color="#8a8a8a", linewidth=0.8, zorder=1)
         asse.axvline(0, color="#8a8a8a", linewidth=0.8, zorder=1)

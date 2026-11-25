@@ -1,0 +1,94 @@
+# Obiettivo e dati
+
+## Obiettivo
+
+Descrivere le differenze tra alimenti nella **qualità delle proteine**, cioè
+nella composizione in aminoacidi essenziali, indipendentemente da quante
+proteine contengono: i valori del CREA sono espressi per 100 g di proteine, non
+per 100 g di alimento.
+
+Queste regole valgono sia per la PCA sia per il
+[clustering gerarchico](../clustering_gerarchico/README.md): entrambe usano
+`carica_aminoacidi` di [`analisi/aminoacidi/caricamento.py`](../../../analisi/aminoacidi/caricamento.py).
+
+## Alimenti
+
+- Si usano **tutti gli alimenti non cotti** (`cottura_alimento.stato_cottura = false`),
+  di ogni categoria. Se un alimento non ha la riga di cottura l'esecuzione si
+  blocca (`DatiNonCoerentiError`).
+- Nessuna categoria è esclusa a priori. In particolare le **bevande alcoliche**
+  restano, a differenza del clustering dei macronutrienti: è una scelta
+  esplicita, con le conseguenze descritte in [Limiti](04_limiti_e_sviluppi.md).
+
+## Variabili
+
+Nove variabili, costruite da undici aminoacidi della tabella `aminoacido`:
+
+| Variabile | Componenti |
+|---|---|
+| Istidina, Isoleucina, Leucina, Lisina, Treonina, Triptofano, Valina | l'aminoacido omonimo |
+| Metionina + Cistina | Metionina + Cistina |
+| Fenilalanina + Tirosina | Fenilalanina + Tirosina |
+
+Le due somme seguono la convenzione nutrizionale degli aminoacidi solforati e
+aromatici: la cistina e la tirosina possono sostituire in parte metionina e
+fenilalanina, quindi si valutano insieme.
+
+Non sono usati gli aminoacidi non essenziali (acido aspartico, acido
+glutammico, alanina, arginina, glicina, prolina, serina), né le righe
+`Aminoacido limitante` (testuale) e `Indice Chimico`.
+
+### Unità
+
+Nel database l'unità degli aminoacidi è `Non specificata` e i CSV sorgente
+lasciano vuoto il campo. La sezione delle tabelle del CREA è indicata come
+"Aminoacidi (% di proteine)", quindi i valori sono **g per 100 g di proteine**;
+l'ordine di grandezza è coerente (leucina media 7,3, triptofano 1,0). La
+standardizzazione rende comunque il risultato indipendente dall'unità.
+
+## Tracce
+
+`valore_testuale = 'tr'` vale `VALORE_TRACCE = 0,0001`, come nei
+macronutrienti (`_converti` è riusata senza modifiche). Le tracce entrano anche
+nelle somme: Metionina 1,8 + Cistina `tr` = 1,8001.
+
+Le **12 bevande alcoliche** con dati sugli aminoacidi hanno **tutte** le
+componenti in tracce: entrano nell'analisi con un profilo costante (0,0001 nelle
+variabili singole, 0,0002 nelle somme). Sono elencate in `riepilogo.json`
+(`alimenti_solo_tracce`).
+
+## Esclusioni
+
+Nessuna imputazione. Un alimento non cotto è escluso, e ogni valore
+problematico è registrato in `errori.json` con il motivo, se:
+
+| Motivo | Significato | Alimenti (ultima esecuzione) |
+|---|---|---|
+| `corpoaminoacidi_assente` | Nessuna riga in `corpoaminoacidi`: nessun aminoacido nel database | 588 |
+| `riga_nutriente_assente` | Manca la riga di una delle undici componenti | 37 |
+| `valore_mancante` | Riga senza valore numerico né tracce | 0 |
+| `valore_negativo`, `valore_non_finito` | Valore impossibile | 0 |
+
+I 37 alimenti con componenti mancanti hanno 54 valori assenti: lisina 16,
+cistina 12, triptofano 10, istidina 8, tirosina 5, metionina 3.
+
+## Copertura
+
+| | Alimenti |
+|---|---|
+| Anagrafica | 900 |
+| Cotti, esclusi | 121 |
+| Non cotti | 779 |
+| Senza aminoacidi | 588 |
+| Con aminoacidi ma componenti mancanti | 37 |
+| **Usati** | **154** (142 completi + 12 con sole tracce) |
+
+Alimenti usati per categoria: carni fresche 36, cereali e derivati 19, legumi
+14, prodotti della pesca 13, bevande alcoliche 12, formaggi e latticini 11,
+verdure e ortaggi 11, frutta secca a guscio e semi oleaginosi 10, carni
+trasformate e conservate 9, uova 5, frutta 4, frattaglie 3, latte e yogurt 3,
+dolci 3, prodotti vari 1.
+
+---
+
+[Indice della PCA](README.md)

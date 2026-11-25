@@ -1,0 +1,31 @@
+# Limiti e possibili estensioni
+
+I limiti sui dati sono gli stessi della PCA (campione non casuale, unità non
+registrata nel database, tracce convenzionali, dati composizionali): vedi
+[Limiti della PCA](../pca/04_limiti_e_sviluppi.md). In più, per il clustering:
+
+- **Bevande alcoliche.** Con profilo costante e lontano da tutti gli altri, le
+  12 bevande formano sempre un cluster a sé e la prima divisione (R² = 0,60) le
+  separa dal resto. Inoltre aumentano le deviazioni standard usate per
+  standardizzare, quindi riducono le distanze tra gli altri alimenti.
+- **Linkage completo e singoli alimenti.** Alcune delle prime divisioni
+  staccano un solo alimento (banane a K = 3, macadamia a K = 5): il linkage
+  completo è sensibile agli alimenti con profilo estremo.
+- **Scelta di K.** Non è stata fatta: gli indicatori vanno letti insieme alla
+  composizione dei gruppi nell'Excel.
+
+## Possibili estensioni
+
+- Variante senza le bevande alcoliche, o senza gli alimenti con sole tracce.
+- Linkage di Ward o medio, con `--metodo`, per confronto.
+- Confronto dei cluster con l'aminoacido limitante e l'indice chimico.
+
+## Storia delle versioni
+
+| Versione | Data | Modifiche |
+|---|---|---|
+| 1 | 25 novembre 2026 | Prima versione: nove variabili standardizzate, distanza euclidea, linkage completo, bevande alcoliche incluse, Excel con valori standardizzati e originali. |
+
+---
+
+[Indice del clustering](README.md)
