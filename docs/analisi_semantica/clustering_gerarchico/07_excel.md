@@ -1,6 +1,6 @@
 # Excel delle partizioni
 
-`fusioni_clustering/composizione_cluster_K2_K20_gerarchico.xlsx`, generato da
+`fusioni_clustering/composizione_cluster_K2_K65_gerarchico.xlsx`, generato da
 `excel_cluster` e sovrascritto a ogni esecuzione: non va modificato a mano.
 Struttura, numerazione e colori sono quelli dell'Excel dei macronutrienti.
 
@@ -9,7 +9,7 @@ Struttura, numerazione e colori sono quelli dell'Excel dei macronutrienti.
 - **Storia**: una riga per K con cluster diviso, numerosità del cluster diviso,
   del figlio che conserva il numero e del nuovo cluster, distanza coseno, W prima
   e dopo, riduzione di W, R².
-- **K=2 … K=20**:
+- **K=2 … K=65** (65 fogli in tutto, con la Storia):
   - righe 1–3: divisione che ha prodotto la partizione, variazione di W, R²;
   - colonne A–D: elenco delle chiavi (cluster colorato, id, nome, numero di
     alimenti), ordinate per cluster e nome;

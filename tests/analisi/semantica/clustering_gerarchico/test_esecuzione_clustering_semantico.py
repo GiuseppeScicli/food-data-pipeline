@@ -60,7 +60,8 @@ def test_produce_tutti_gli_output(dati_sintetici, tmp_path):
 
 
 def test_k_massimo_limitato_al_numero_di_chiavi(dati_sintetici, tmp_path):
-    riepilogo = esegui_clustering(dati_sintetici, tmp_path, k_massimo=20)
+    # Il default (65) supera le 9 chiavi sintetiche: K si ferma al numero di chiavi.
+    riepilogo = esegui_clustering(dati_sintetici, tmp_path)
     assert riepilogo["numero_dendrogrammi"] == 8
     assert riepilogo["partizioni"][-1]["k"] == 9
 

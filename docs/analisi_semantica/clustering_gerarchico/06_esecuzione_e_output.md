@@ -18,7 +18,7 @@ python -m analisi.semantica.clustering_gerarchico.excel_cluster
 | --- | --- | --- |
 | `--metodo` | `complete` | `single`, `complete`, `average` o `weighted` |
 | `--modello` | `qwen3-embedding:4b` | modello degli embedding da leggere |
-| `--k-max` | `20` | numero massimo di cluster per dendrogrammi, grafici e partizioni |
+| `--k-max` | `65` | numero massimo di cluster per dendrogrammi, grafici e partizioni |
 | `--cartella-output` | `data/analysis/semantica/clustering_gerarchico/<metodo>` | cartella dei risultati |
 
 L'Excel accetta `--k-min`, `--k-max`, `--metodo`, `--modello` e `--cartella-metodo`;
@@ -36,8 +36,8 @@ In `data/analysis/semantica/clustering_gerarchico/<metodo>/`:
 | `grafici/indicatori_distanze.png` | distanza coseno di fusione e sue variazioni al variare di K |
 | `grafici/indicatori_varianza.png` | varianza intracluster e sue variazioni |
 | `grafici/indicatori_bilanciamento.png` | numerosità dei cluster |
-| `dendrogrammi/dendrogramma_{K}_cluster.png` | K = 2..20, nomi delle chiavi colorati per cluster |
-| `fusioni_clustering/composizione_cluster_K2_K20_gerarchico.xlsx` | vedi [Excel](07_excel.md) |
+| `dendrogrammi/dendrogramma_{K}_cluster.png` | K = 2..65, nomi delle chiavi colorati per cluster; legenda sotto i nomi, su 17 colonne |
+| `fusioni_clustering/composizione_cluster_K2_K65_gerarchico.xlsx` | vedi [Excel](07_excel.md) |
 
 `riepilogo.json` ed `errori.json` vengono scritti anche quando l'esecuzione
 fallisce (stato `fallito` o `non_eseguito`). Gli output di cartelle diverse per
@@ -46,3 +46,8 @@ non vengono toccati.
 
 I dendrogrammi sono larghi (circa 7 600 pixel) per rendere leggibili i 464 nomi:
 vanno aperti con lo zoom.
+
+Il margine sotto l'asse dipende dalle righe di legenda richieste dal K massimo
+dell'esecuzione (K cluster più la voce dei collegamenti, 17 per riga: 4 righe
+con K = 65) ed è lo stesso per tutti i K, così assi e dimensioni restano
+confrontabili tra un dendrogramma e l'altro.

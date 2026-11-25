@@ -30,3 +30,9 @@
 
 - Versione 1 (24 novembre 2026): distanza coseno, `complete`, K = 2..20,
   `qwen3-embedding:4b`, dendrogrammi con i nomi delle chiavi.
+- Versione 2 (25 novembre 2026): K = 2..65 come nel clustering dei
+  macronutrienti (65 colori della palette), 64 dendrogrammi e Excel
+  `composizione_cluster_K2_K65_gerarchico.xlsx` (il vecchio K2–K20 è stato
+  rimosso); legenda dei dendrogrammi su 17 colonne con margine inferiore
+  calcolato dalle righe necessarie, per non sovrapporla ai nomi delle chiavi.
+  Calcolo invariato: le partizioni fino a K = 20 coincidono con la versione 1.

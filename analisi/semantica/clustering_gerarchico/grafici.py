@@ -16,6 +16,8 @@ import matplotlib
 matplotlib.use("Agg")  # nessuna finestra: i grafici sono solo salvati su file
 
 import matplotlib.pyplot as plt  # noqa: E402
+import math  # noqa: E402
+
 import numpy as np  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 from scipy.cluster.hierarchy import dendrogram, is_valid_linkage  # noqa: E402
@@ -28,7 +30,15 @@ from analisi.macro.clustering.gerarchico.grafici import GRUPPI_INDICATORI  # noq
 from analisi.macro.clustering.gerarchico.palette import GRIGIO, PALETTE  # noqa: E402
 
 
-K_MASSIMO = 20
+K_MASSIMO = 65
+
+# Impaginazione dei dendrogrammi: la legenda sta sotto i nomi delle chiavi
+# (ruotati di 90°) e il margine inferiore cresce con le righe di legenda che
+# servono al K più alto, così legenda e nomi non si sovrappongono.
+ALTEZZA_FIGURA = 13.0  # pollici
+COLONNE_LEGENDA = 17
+SPAZIO_ETICHETTE = 2.55  # pollici sotto l'asse per i nomi e il titolo dell'asse x
+ALTEZZA_RIGA_LEGENDA = 0.24  # pollici per riga di legenda (fontsize 10)
 
 _SOSTITUZIONI_ETICHETTE = {
     "distanza": "Distanza coseno di fusione",
@@ -60,6 +70,16 @@ def colori_nodi_per_partizione(matrice, k_massimo):
         yield k, colori
 
 
+def margine_inferiore_dendrogrammi(k_massimo):
+    """Frazione dell'altezza della figura riservata a nomi delle chiavi e legenda.
+
+    Dipende dalle righe di legenda del K più alto (K cluster più la voce dei
+    collegamenti), ed è la stessa per tutti i K di un'esecuzione.
+    """
+    righe = math.ceil((k_massimo + 1) / COLONNE_LEGENDA)
+    return (SPAZIO_ETICHETTE + righe * ALTEZZA_RIGA_LEGENDA) / ALTEZZA_FIGURA
+
+
 def crea_dendrogrammi_colorati(matrice_linkage, nomi, cartella, *, titolo, k_massimo=K_MASSIMO):
     """Salva un PNG per K = 2..min(k_massimo, n) con i nomi delle chiavi; restituisce {K: percorso}.
 
@@ -85,9 +105,10 @@ def crea_dendrogrammi_colorati(matrice_linkage, nomi, cartella, *, titolo, k_mas
     ordine = dendrogram(matrice, no_plot=True)["leaves"]
     limite_y = max(float(matrice[:, 2].max()) * 1.05, 1e-6)
     larghezza = max(20.0, 0.11 * n)
+    margine_inferiore = margine_inferiore_dendrogrammi(min(k_massimo, n))
     percorsi = {}
     for k, colori in colori_nodi_per_partizione(matrice, k_massimo):
-        figura, asse = plt.subplots(figsize=(larghezza, 13))
+        figura, asse = plt.subplots(figsize=(larghezza, ALTEZZA_FIGURA))
         try:
             dendrogram(
                 matrice, labels=nomi, leaf_rotation=90, leaf_font_size=6, ax=asse,
@@ -111,8 +132,11 @@ def crea_dendrogrammi_colorati(matrice_linkage, nomi, cartella, *, titolo, k_mas
                 for i in range(k)
             ]
             legenda.append(Patch(color=GRIGIO, label="Collegamenti tra cluster"))
-            figura.legend(handles=legenda, loc="lower center", ncol=11, fontsize=10)
-            figura.subplots_adjust(left=0.03, right=0.995, bottom=0.24, top=0.94)
+            figura.legend(
+                handles=legenda, loc="lower center", bbox_to_anchor=(0.5, 0.005),
+                ncol=COLONNE_LEGENDA, fontsize=10,
+            )
+            figura.subplots_adjust(left=0.03, right=0.995, bottom=margine_inferiore, top=0.94)
             percorso = cartella / f"dendrogramma_{k}_cluster.png"
             figura.savefig(percorso, dpi=150)
             percorsi[k] = percorso

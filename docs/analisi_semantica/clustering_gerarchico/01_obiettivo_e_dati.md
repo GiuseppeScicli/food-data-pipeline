@@ -3,7 +3,7 @@
 ## Obiettivo
 
 Individuare gruppi di chiavi con un **profilo di sapore simile**, leggendo il
-dendrogramma dall'alto (da 2 a 20 cluster), per confrontarli in seguito con i
+dendrogramma dall'alto (da 2 a 65 cluster), per confrontarli in seguito con i
 raggruppamenti sui macronutrienti.
 
 L'unità di analisi è la **chiave**, non l'alimento: ogni chiave ha un solo

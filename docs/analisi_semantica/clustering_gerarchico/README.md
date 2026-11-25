@@ -11,12 +11,13 @@ e legge il database in sola lettura (tabelle `chiave`, `embedding_chiave`, `chia
 
 ## Stato attuale
 
-- Versione 1: 464 chiavi (899 alimenti), modello `qwen3-embedding:4b`,
-  distanza coseno, linkage `complete`, partizioni da K = 2 a K = 20.
+- Versione 2: 464 chiavi (899 alimenti), modello `qwen3-embedding:4b`,
+  distanza coseno, linkage `complete`, partizioni da K = 2 a K = 65.
 - Esclusa "Dolce verde" (senza descrizione, 1 alimento).
 - Scomposizione T = W + B verificata a ogni fusione (scarto massimo 5,6 · 10⁻¹⁶).
-- Output dell'ultima esecuzione (24 novembre 2026): CSV delle fusioni, 19
-  dendrogrammi, 3 grafici degli indicatori, Excel `composizione_cluster_K2_K20_gerarchico.xlsx`.
+- Output dell'ultima esecuzione (25 novembre 2026): CSV delle fusioni, 64
+  dendrogrammi, 3 grafici degli indicatori, Excel `composizione_cluster_K2_K65_gerarchico.xlsx`
+  (65 fogli).
 
 ## Indice
 

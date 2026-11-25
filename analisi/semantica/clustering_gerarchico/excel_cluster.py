@@ -1,4 +1,4 @@
-"""Excel di sola visualizzazione delle partizioni delle chiavi da K = 2 a K = 20 e delle divisioni.
+"""Excel di sola visualizzazione delle partizioni delle chiavi da K = 2 a K = 65 e delle divisioni.
 
 Il file è generato solo da questo modulo e sovrascritto a ogni esecuzione: non va
 modificato a mano. Struttura, numerazione e colori sono quelli dell'Excel del
@@ -11,7 +11,7 @@ deviazione standard intragruppo, similarità coseno media e chiave rappresentati
 Uso (dalla radice del repository, legge il database in sola lettura):
 
     python -m analisi.semantica.clustering_gerarchico.excel_cluster
-    python -m analisi.semantica.clustering_gerarchico.excel_cluster --k-min 2 --k-max 20 --metodo complete
+    python -m analisi.semantica.clustering_gerarchico.excel_cluster --k-min 2 --k-max 30 --metodo complete
 
 Prima di scrivere il file verifica che:
 - a ogni K ogni chiave compaia in un solo cluster;
@@ -57,7 +57,7 @@ from analisi.semantica.embedding.client import MODELLO_PREDEFINITO
 
 
 K_MIN_PREDEFINITO = 2
-K_MAX_PREDEFINITO = 20
+K_MAX_PREDEFINITO = 65
 
 FONT_TITOLO = Font(bold=True, size=14)
 FONT_INTESTAZIONE = Font(bold=True)

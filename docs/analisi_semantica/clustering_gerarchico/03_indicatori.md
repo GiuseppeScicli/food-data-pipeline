@@ -13,7 +13,7 @@ una riga per fusione in `fusioni_clustering.csv`:
 
 ## Indicatori dei cluster
 
-Per ogni cluster di ogni partizione (K = 2..20), in `riepilogo.json` e nell'Excel:
+Per ogni cluster di ogni partizione (K = 2..65), in `riepilogo.json` e nell'Excel:
 
 | Indicatore | Definizione |
 | --- | --- |

@@ -3,7 +3,7 @@
 Uso (dalla radice del repository, legge il database in sola lettura):
 
     python -m analisi.semantica.clustering_gerarchico.clustering_gerarchico
-    python -m analisi.semantica.clustering_gerarchico.clustering_gerarchico --metodo average --k-max 20
+    python -m analisi.semantica.clustering_gerarchico.clustering_gerarchico --metodo average --k-max 30
 
 Produce nella cartella di output (default
 ``data/analysis/semantica/clustering_gerarchico/<metodo>``):
@@ -12,7 +12,7 @@ Produce nella cartella di output (default
 - ``errori.json``: chiavi escluse con il motivo;
 - ``riepilogo.json``: parametri, conteggi, similarità tra le coppie, partizioni fino a K massimo, stato finale;
 - ``grafici/indicatori_{distanze,varianza,bilanciamento}.png``;
-- ``dendrogrammi/dendrogramma_{K}_cluster.png`` per K = 2..20 (default).
+- ``dendrogrammi/dendrogramma_{K}_cluster.png`` per K = 2..65 (default).
 
 L'Excel delle partizioni si genera con ``analisi.semantica.clustering_gerarchico.excel_cluster``.
 Le scelte sono descritte in docs/analisi_semantica/clustering_gerarchico/.
