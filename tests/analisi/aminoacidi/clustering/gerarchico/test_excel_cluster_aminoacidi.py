@@ -103,3 +103,18 @@ def test_csv_diverso_blocca_senza_scrivere(tmp_path, dati_sintetici):
 def test_k_max_fuori_intervallo(dati_sintetici):
     with pytest.raises(ValueError, match="k_max"):
         modulo.costruisci_storia(dati_sintetici(), N + 1)
+
+
+@pytest.mark.smoke
+def test_riga_di_comando_genera_l_excel_di_entrambi_i_linkage(tmp_path, monkeypatch, capsys, dati_sintetici):
+    dati = dati_sintetici()
+    monkeypatch.setattr(modulo, "carica_aminoacidi", lambda: dati)
+    for metodo in ("complete", "ward"):
+        esegui_clustering(dati, tmp_path / metodo, metodo=metodo)
+    assert modulo.main(["--tutti", "--k-max", "4", "--cartella-base", str(tmp_path)]) == 0
+    for metodo in ("complete", "ward"):
+        percorso = tmp_path / metodo / "fusioni_clustering" / "composizione_cluster_K2_K4_gerarchico.xlsx"
+        assert load_workbook(percorso).sheetnames == ["Storia", "K=2", "K=3", "K=4"]
+    uscita = capsys.readouterr().out
+    assert uscita.count("Composizioni verificate rispetto a fusioni_clustering.csv.") == 2
+    assert "Excel ward generato" in uscita

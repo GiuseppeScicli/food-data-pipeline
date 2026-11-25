@@ -1,24 +1,26 @@
 """Excel di sola visualizzazione dei cluster abbinati tra complete e ward, uno accanto all'altro.
 
 Stessa struttura dell'Excel degli abbinamenti del confronto dei macronutrienti,
-per cinque minerali. Fogli:
+per le variabili di un'analisi standardizzata (minerali, aminoacidi). Fogli:
 
 - "Riepilogo abbinamenti": una riga per coppia abbinata (assegnazione
   ungherese) con numerosità, alimenti in comune, Jaccard, segnale di
-  abbinamento debole e medie in mg dei due cluster;
+  abbinamento debole e medie dei due cluster nelle unità originali;
 - "K=2" … "K=65": un blocco per coppia, complete a sinistra e ward a destra.
   Prima gli alimenti in comune (stesso alimento sulla stessa riga), poi quelli
   solo complete e solo ward; la colonna "Stato" li distingue.
 
-I valori sono i minerali in mg per 100 g (tracce = 0,0001), non standardizzati,
-per leggere i cluster nelle unità del CREA. Numeri e colori dei cluster sono
-quelli degli Excel dei due metodi.
+I valori sono quelli originali (tracce = 0,0001), non standardizzati, per
+leggere i cluster nelle unità del CREA: l'unità e le etichette delle colonne le
+sceglie il chiamante. Numeri e colori dei cluster sono quelli degli Excel dei
+due metodi.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
@@ -35,7 +37,7 @@ from analisi.macro.clustering.gerarchico.excel_cluster import (
     _intestazione,
     _larghezze,
 )
-from analisi.minerali.clustering.confronto_complete_vs_ward.stati import (
+from analisi.comune.confronto_linkage.stati import (
     CHIAVI_INDICI,
     COLORI_STATO,
     IN_COMUNE,
@@ -53,10 +55,6 @@ def percorso_excel(cartella, k_min, k_max) -> Path:
     return Path(cartella) / NOME_FILE.format(k_min=k_min, k_max=k_max)
 
 
-def _etichetta(minerale):
-    return minerale.replace(" (mg)", " (mg/100 g)")
-
-
 def _cella_stato(cella, stato):
     cella.value = stato
     cella.fill = PatternFill("solid", fgColor=COLORI_STATO[stato].lstrip("#"))
@@ -64,7 +62,7 @@ def _cella_stato(cella, stato):
     cella.alignment = Alignment(horizontal="center")
 
 
-def _foglio_riepilogo(libro, abbinamenti, minerali):
+def _foglio_riepilogo(libro, abbinamenti, etichette, unita):
     foglio = libro.active
     foglio.title = "Riepilogo abbinamenti"
     foglio["A1"] = f"Cluster abbinati tra linkage {NOME_RIGHE.lower()} e {NOME_COLONNE.lower()}"
@@ -73,9 +71,8 @@ def _foglio_riepilogo(libro, abbinamenti, minerali):
         "Abbinamento uno a uno dei cluster che massimizza gli alimenti in comune "
         "(assegnazione ungherese). Jaccard = in comune / unione dei due cluster; "
         f"abbinamento debole se Jaccard < {str(SOGLIA_JACCARD_DEBOLE).replace('.', ',')} "
-        f"(righe rosate). Medie in mg per 100 g. {NOTA_FILE}"
+        f"(righe rosate). Medie in {unita}. {NOTA_FILE}"
     )
-    etichette = [_etichetta(m) for m in minerali]
     a, b = NOME_RIGHE.lower(), NOME_COLONNE.lower()
     titoli = [
         "K", f"Cluster {a}", f"Cluster {b}", f"Alimenti {a}", f"Alimenti {b}",
@@ -107,7 +104,7 @@ def _foglio_riepilogo(libro, abbinamenti, minerali):
             riga += 1
     foglio.freeze_panes = "D5"
     larghezze = {"A": 6, "B": 11, "C": 9, "D": 13, "E": 10, "F": 10, "G": 13, "H": 10, "I": 9, "J": 8}
-    larghezze.update({get_column_letter(c): 20 for c in range(11, 11 + 2 * len(minerali))})
+    larghezze.update({get_column_letter(c): 20 for c in range(11, 11 + 2 * len(etichette))})
     _larghezze(foglio, larghezze)
 
 
@@ -119,8 +116,8 @@ def _scrivi_alimento(foglio, riga, colonna, numero_cluster, indice, codici, nomi
         foglio.cell(riga, colonna + 3 + j, float(valore)).number_format = "0.00"
 
 
-def _foglio_k(libro, k, coppie, codici, nomi, valori, minerali):
-    colonna_destra = 2 + 3 + len(minerali) + 1  # stato, lato sinistro, una colonna vuota
+def _foglio_k(libro, k, coppie, codici, nomi, valori, etichette, unita):
+    colonna_destra = 2 + 3 + len(etichette) + 1  # stato, lato sinistro, una colonna vuota
     foglio = libro.create_sheet(f"K={k}")
     foglio["A1"] = (
         f"Coppie abbinate con K = {k}: {NOME_RIGHE.lower()} a sinistra, {NOME_COLONNE.lower()} a destra"
@@ -130,9 +127,8 @@ def _foglio_k(libro, k, coppie, codici, nomi, valori, minerali):
     foglio["A2"] = (
         f"{len(coppie)} coppie, {deboli} deboli. In ogni blocco prima gli alimenti in comune "
         f"(stesso alimento sulla stessa riga), poi quelli {SOLO_RIGHE} e {SOLO_COLONNE}, "
-        f"in ordine di nome. Valori in mg per 100 g. {NOTA_FILE}"
+        f"in ordine di nome. Valori in {unita}. {NOTA_FILE}"
     )
-    etichette = [_etichetta(m) for m in minerali]
     ordine = lambda indici: sorted(indici, key=lambda i: (nomi[i], codici[i]))  # noqa: E731
     riga = 4
     for coppia in coppie:
@@ -166,30 +162,37 @@ def _foglio_k(libro, k, coppie, codici, nomi, valori, minerali):
         larghezze[get_column_letter(inizio)] = 18
         larghezze[get_column_letter(inizio + 1)] = 9
         larghezze[get_column_letter(inizio + 2)] = 44
-        larghezze.update({get_column_letter(inizio + 3 + j): 16 for j in range(len(minerali))})
+        larghezze.update({get_column_letter(inizio + 3 + j): 16 for j in range(len(etichette))})
     _larghezze(foglio, larghezze)
 
 
-def scrivi_excel_abbinamenti(abbinamenti: dict, dati, percorso) -> int:
+def scrivi_excel_abbinamenti(abbinamenti: dict, codici, nomi, valori, etichette, percorso, *, unita) -> int:
     """Scrive il riepilogo e un foglio per K; restituisce il numero di fogli.
 
-    ``abbinamenti`` è il risultato di ``abbinamenti_per_k`` calcolato con i
-    valori in mg degli alimenti di ``dati`` (``DatiPCAMinerali``), nello stesso ordine.
+    ``abbinamenti`` è il risultato di ``abbinamenti_per_k`` calcolato con
+    ``valori`` (valori originali, una riga per alimento, una colonna per
+    variabile, nello stesso ordine di ``codici`` e ``nomi``). ``etichette`` sono
+    le intestazioni delle colonne delle variabili, unità compresa; ``unita`` è
+    l'unità scritta nelle note (per esempio ``"mg per 100 g"``).
     """
     if not abbinamenti:
         raise ValueError("Nessun abbinamento da scrivere.")
-    minerali = dati.minerali
-    codici = dati.valori["codice_alimento"].astype(str).tolist()
-    nomi = dati.valori["nome_alimento"].tolist()
-    valori = dati.valori[minerali].to_numpy(dtype=float)
+    codici = [str(c) for c in codici]
+    nomi = list(nomi)
+    etichette = list(etichette)
+    valori = np.asarray(valori, dtype=float)
+    if valori.ndim != 2 or valori.shape[1] != len(etichette):
+        raise ValueError("valori deve avere una colonna per etichetta.")
+    if not len(valori) == len(codici) == len(nomi):
+        raise ValueError("Valori, codici e nomi hanno lunghezze diverse.")
     for coppie in abbinamenti.values():
         for coppia in coppie:
-            if len(coppia["centroide_kmeans"]) != len(minerali):
-                raise ValueError("Le medie delle coppie devono avere un valore per minerale.")
+            if len(coppia["centroide_kmeans"]) != len(etichette):
+                raise ValueError("Le medie delle coppie devono avere un valore per variabile.")
     libro = Workbook()
-    _foglio_riepilogo(libro, abbinamenti, minerali)
+    _foglio_riepilogo(libro, abbinamenti, etichette, unita)
     for k in sorted(abbinamenti):
-        _foglio_k(libro, k, abbinamenti[k], codici, nomi, valori, minerali)
+        _foglio_k(libro, k, abbinamenti[k], codici, nomi, valori, etichette, unita)
     percorso = Path(percorso)
     percorso.parent.mkdir(parents=True, exist_ok=True)
     libro.save(percorso)

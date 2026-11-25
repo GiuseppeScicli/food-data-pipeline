@@ -1,16 +1,19 @@
 """Clustering gerarchico degli alimenti non cotti su nove variabili di aminoacidi essenziali, standardizzate.
 
 Variabili: Istidina, Isoleucina, Leucina, Lisina, Treonina, Triptofano, Valina,
-Metionina + Cistina, Fenilalanina + Tirosina (g per 100 g di proteine), ciascuna
-standardizzata come nella PCA degli aminoacidi.
+Metionina + Cistina, Fenilalanina + Tirosina (g per 100 g di proteine). Gli
+alimenti sono gli stessi della PCA degli aminoacidi (``carica_aminoacidi``: non
+cotti, tracce = 0.0001, nessuna imputazione) e i valori sono standardizzati con
+la stessa funzione della PCA. Distanza euclidea; linkage ``complete`` o ``ward``.
 
 Uso (dalla radice del repository, legge il database in sola lettura):
 
     python -m analisi.aminoacidi.clustering.gerarchico.clustering_gerarchico
-    python -m analisi.aminoacidi.clustering.gerarchico.clustering_gerarchico --cartella-output <dir>
+    python -m analisi.aminoacidi.clustering.gerarchico.clustering_gerarchico --metodo ward
+    python -m analisi.aminoacidi.clustering.gerarchico.clustering_gerarchico --tutti
 
-Produce nella cartella di output (default
-``data/analysis/aminoacidi/clustering_gerarchico/complete``):
+Produce in ogni cartella di output (default
+``data/analysis/aminoacidi/clustering_gerarchico/<metodo>``):
 
 - ``fusioni_clustering.csv``: una riga per fusione con partizione e indicatori (su valori standardizzati);
 - ``valori_alimenti.csv``: per alimento valori originali e standardizzati usati nel clustering;
@@ -36,11 +39,12 @@ import pandas as pd
 from analisi.aminoacidi.caricamento import UNITA, VALORE_TRACCE, DatiAminoacidi, carica_aminoacidi
 from analisi.aminoacidi.comune import (
     descrizione_solo_tracce,
-    parametri_standardizzazione,
     scrivi_errori,
-    scrivi_json,
     standardizza_variabili,
+    statistiche_descrittive,
 )
+from analisi.comune.output import percorsi_leggibili, scrivi_json
+from analisi.comune.statistiche import parametri_standardizzazione
 from analisi.macro.clustering.gerarchico.calcolo import (
     aggiungi_nomi_alle_fusioni,
     calcola_linkage,
@@ -55,6 +59,7 @@ from analisi.macro.clustering.gerarchico.grafici import (
 
 RADICE_PROGETTO = Path(__file__).resolve().parents[4]
 CARTELLA_BASE_OUTPUT = RADICE_PROGETTO / "data" / "analysis" / "aminoacidi" / "clustering_gerarchico"
+METODI = ("complete", "ward")
 METODO_PREDEFINITO = "complete"
 
 
@@ -71,32 +76,6 @@ def percorsi_output(cartella) -> dict[str, Path]:
             "varianza": cartella / "grafici" / "indicatori_varianza.png",
             "bilanciamento": cartella / "grafici" / "indicatori_bilanciamento.png",
         },
-    }
-
-
-def statistiche_descrittive(dati: DatiAminoacidi) -> dict:
-    """Media, deviazione standard (n − 1), minimo, massimo per variabile sui valori originali.
-
-    ``quota_varianza_non_standardizzata`` mostra quanto ciascuna variabile
-    peserebbe nella distanza euclidea senza standardizzazione (somma delle
-    quote = 1): dopo la standardizzazione ogni variabile pesa 1/9.
-    """
-    variabili = dati.variabili
-    matrice = dati.valori[variabili].to_numpy(dtype=float)
-    if len(matrice) == 0:
-        return {}
-    varianze = matrice.var(axis=0, ddof=1) if len(matrice) > 1 else np.zeros(matrice.shape[1])
-    totale = float(varianze.sum())
-    return {
-        nome: {
-            "media": float(matrice[:, j].mean()),
-            "deviazione_standard": float(np.sqrt(varianze[j])),
-            "minimo": float(matrice[:, j].min()),
-            "massimo": float(matrice[:, j].max()),
-            "quota_varianza_non_standardizzata": float(varianze[j] / totale) if totale > 0 else None,
-            "alimenti_con_valore_zero": int((matrice[:, j] == 0).sum()),
-        }
-        for j, nome in enumerate(variabili)
     }
 
 
@@ -129,7 +108,7 @@ def esegui_clustering(dati: DatiAminoacidi, cartella_output, *, metodo=METODO_PR
         "unita": f"{UNITA} (prima della standardizzazione)",
         "variabili": variabili,
         "valore_tracce": VALORE_TRACCE,
-        "imputazione": "nessuna: alimenti con una componente mancante esclusi",
+        "imputazione": "nessuna: alimenti con una componente mancante esclusi (stessi alimenti della PCA)",
         "numero_alimenti_anagrafica": dati.numero_alimenti_anagrafica,
         "numero_alimenti_cotti_esclusi": dati.numero_alimenti_cotti,
         "numero_alimenti_non_cotti": dati.numero_alimenti_anagrafica - dati.numero_alimenti_cotti,
@@ -143,15 +122,16 @@ def esegui_clustering(dati: DatiAminoacidi, cartella_output, *, metodo=METODO_PR
         "alimenti_solo_tracce": descrizione_solo_tracce(dati),
         "alimenti_utilizzati_per_categoria": dict(sorted(Counter(dati.valori["categoria"]).items())),
         "statistiche_descrittive": statistiche_descrittive(dati),
-        "percorsi": {
-            nome: str(p) if isinstance(p, Path) else {k: str(v) for k, v in p.items()}
-            for nome, p in percorsi.items()
-        },
+        "percorsi": percorsi_leggibili(percorsi),
     }
 
     def chiudi(stato, motivo=None):
         scrivi_json(percorsi["json_riepilogo"], {"stato": stato, "motivo": motivo, **riepilogo})
 
+    if metodo not in METODI:
+        motivo = f"Metodo di linkage non previsto: {metodo!r} (ammessi: {', '.join(METODI)})."
+        chiudi("non_eseguito", motivo)
+        raise ValueError(motivo)
     if len(codici) < 2:
         motivo = "Dopo le esclusioni restano meno di due alimenti."
         chiudi("non_eseguito", motivo)
@@ -183,11 +163,12 @@ def esegui_clustering(dati: DatiAminoacidi, cartella_output, *, metodo=METODO_PR
         )
         riepilogo["numero_fusioni"] = len(fusioni)
 
-        grafici_indicatori(fusioni, percorsi["grafici"], k_massimo=min(K_MASSIMO, len(codici)))
+        k_massimo = min(K_MASSIMO, len(codici))
+        grafici_indicatori(fusioni, percorsi["grafici"], k_massimo=k_massimo)
         dendrogrammi = crea_dendrogrammi_colorati(
             matrice_linkage, codici, percorsi["dendrogrammi"],
             titolo=f"Clustering gerarchico degli aminoacidi essenziali, standardizzati ({metodo})",
-            k_massimo=min(K_MASSIMO, len(codici)),
+            k_massimo=k_massimo,
         )
     except Exception as errore:
         chiudi("fallito", f"{type(errore).__name__}: {errore}")
@@ -200,22 +181,28 @@ def esegui_clustering(dati: DatiAminoacidi, cartella_output, *, metodo=METODO_PR
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--metodo", default=METODO_PREDEFINITO, help="metodo di linkage (default: complete)")
+    gruppo = parser.add_mutually_exclusive_group()
+    gruppo.add_argument("--metodo", choices=METODI, default=METODO_PREDEFINITO,
+                        help="metodo di linkage (default: complete)")
+    gruppo.add_argument("--tutti", action="store_true", help="esegue sia complete sia ward")
     parser.add_argument(
-        "--cartella-output", type=Path, default=None,
-        help="cartella dei risultati (default: data/analysis/aminoacidi/clustering_gerarchico/<metodo>)",
+        "--cartella-base", type=Path, default=CARTELLA_BASE_OUTPUT,
+        help="cartella che contiene una sottocartella per metodo "
+             "(default: data/analysis/aminoacidi/clustering_gerarchico)",
     )
     argomenti = parser.parse_args(argv)
-    cartella = argomenti.cartella_output or CARTELLA_BASE_OUTPUT / argomenti.metodo
+    metodi = METODI if argomenti.tutti else (argomenti.metodo,)
 
     dati = carica_aminoacidi()
-    riepilogo = esegui_clustering(dati, cartella, metodo=argomenti.metodo)
-    print(
-        f"Clustering completato: {riepilogo['numero_alimenti_utilizzati']} alimenti "
-        f"({riepilogo['alimenti_solo_tracce']['numero']} con sole tracce), "
-        f"{riepilogo['numero_alimenti_esclusi_per_dati']} esclusi per dati, "
-        f"{riepilogo['numero_alimenti_cotti_esclusi']} cotti esclusi. Output in {cartella}"
-    )
+    for metodo in metodi:
+        cartella = argomenti.cartella_base / metodo
+        riepilogo = esegui_clustering(dati, cartella, metodo=metodo)
+        print(
+            f"Clustering {metodo} completato: {riepilogo['numero_alimenti_utilizzati']} alimenti "
+            f"({riepilogo['alimenti_solo_tracce']['numero']} con sole tracce), "
+            f"{riepilogo['numero_alimenti_esclusi_per_dati']} esclusi per dati, "
+            f"{riepilogo['numero_alimenti_cotti_esclusi']} cotti esclusi. Output in {cartella}"
+        )
     return 0
 
 

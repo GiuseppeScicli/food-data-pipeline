@@ -4,8 +4,12 @@ File di sola visualizzazione, rigenerato a ogni esecuzione di
 `excel_cluster`: non va modificato a mano.
 
 ```bash
-python -m analisi.aminoacidi.clustering.gerarchico.excel_cluster --k-min 2 --k-max 65
+python -m analisi.aminoacidi.clustering.gerarchico.excel_cluster --k-min 2 --k-max 65 --metodo complete
+python -m analisi.aminoacidi.clustering.gerarchico.excel_cluster --tutti
 ```
+
+Il file è in `<cartella del metodo>/fusioni_clustering/`, uno per linkage
+(`complete`, `ward`).
 
 ## Fogli
 

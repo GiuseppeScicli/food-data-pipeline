@@ -22,6 +22,7 @@
 | Versione | Data | Modifiche |
 |---|---|---|
 | 1 | 25 novembre 2026 | Prima versione: complete vs ward, K = 2..65, pagina 3D sugli assi PC1–PC3. |
+| 1.1 | 25 novembre 2026 | Procedimento e moduli di output spostati in `analisi/comune/confronto_linkage/`, condivisi con gli aminoacidi; output invariati. |
 
 ---
 

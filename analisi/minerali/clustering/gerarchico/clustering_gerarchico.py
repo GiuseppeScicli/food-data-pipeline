@@ -26,7 +26,6 @@ Le scelte statistiche sono descritte in docs/analisi_minerali/clustering_gerarch
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -35,6 +34,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from analisi.comune.output import percorsi_leggibili, scrivi_errori as _scrivi_errori, scrivi_json
+from analisi.comune.statistiche import (
+    parametri_standardizzazione,
+    standardizza_colonne,
+    statistiche_descrittive as _statistiche_descrittive,
+)
 from analisi.macro.clustering.gerarchico.calcolo import (
     aggiungi_nomi_alle_fusioni,
     calcola_linkage,
@@ -45,7 +50,6 @@ from analisi.macro.clustering.gerarchico.grafici import (
     crea_dendrogrammi_colorati,
     grafici_indicatori,
 )
-from analisi.minerali.pca.calcolo import standardizza
 from analisi.minerali.pca.caricamento import (
     DESCRIZIONE_MOTIVI,
     VALORE_TRACCE,
@@ -77,76 +81,22 @@ def percorsi_output(cartella) -> dict[str, Path]:
     }
 
 
-def scrivi_json(percorso, contenuto: dict) -> None:
-    percorso = Path(percorso)
-    percorso.parent.mkdir(parents=True, exist_ok=True)
-    with percorso.open("w", encoding="utf-8") as file_json:
-        json.dump(contenuto, file_json, ensure_ascii=False, indent=2)
-
-
 def standardizza_minerali(dati: DatiPCAMinerali):
     """(valori standardizzati, medie, deviazioni standard n − 1): la stessa standardizzazione della PCA."""
-    return standardizza(dati.valori[dati.minerali].to_numpy(dtype=float))
-
-
-def parametri_standardizzazione(minerali, medie, deviazioni) -> dict:
-    return {
-        minerale: {"media": float(medie[j]), "deviazione_standard": float(deviazioni[j])}
-        for j, minerale in enumerate(minerali)
-    }
-
-
-def riepilogo_esclusioni(dati: DatiPCAMinerali) -> dict:
-    """Valori problematici per motivo, alimenti esclusi per motivo, valori problematici per minerale."""
-    per_motivo = dict(Counter(v["motivo"] for v in dati.esclusi))
-    return {
-        "conteggio_per_motivo": per_motivo,
-        "alimenti_per_motivo": {
-            motivo: len({v["codice_alimento"] for v in dati.esclusi if v["motivo"] == motivo})
-            for motivo in per_motivo
-        },
-        "conteggio_per_minerale": dict(Counter(v["minerale"] for v in dati.esclusi if v["minerale"])),
-    }
+    return standardizza_colonne(dati.valori, dati.minerali)
 
 
 def scrivi_errori(dati: DatiPCAMinerali, percorso) -> dict:
-    conteggi = riepilogo_esclusioni(dati)
-    scrivi_json(percorso, {
-        "numero_alimenti_esclusi": len(dati.codici_esclusi),
-        "numero_valori_problematici": len(dati.esclusi),
-        **conteggi,
-        "descrizione_motivi": DESCRIZIONE_MOTIVI,
-        "esclusi": dati.esclusi,
-    })
-    return conteggi
+    """Scrive ``errori.json`` con le chiavi dei minerali e restituisce i conteggi."""
+    return _scrivi_errori(dati, percorso, campo="minerale", descrizioni=DESCRIZIONE_MOTIVI)
 
 
 def statistiche_descrittive(dati: DatiPCAMinerali) -> dict:
-    """Statistiche per minerale sui valori originali (mg per 100 g).
+    """Statistiche per minerale sui valori originali (mg per 100 g), comprese mediana e tracce.
 
-    ``quota_varianza_non_standardizzata`` mostra quanto ciascun minerale
-    peserebbe nella distanza euclidea senza standardizzazione (somma = 1):
-    dopo la standardizzazione ogni minerale pesa 1/5.
+    Dopo la standardizzazione ogni minerale pesa 1/5 nella distanza euclidea.
     """
-    minerali = dati.minerali
-    matrice = dati.valori[minerali].to_numpy(dtype=float)
-    if len(matrice) == 0:
-        return {}
-    varianze = matrice.var(axis=0, ddof=1) if len(matrice) > 1 else np.zeros(matrice.shape[1])
-    totale = float(varianze.sum())
-    return {
-        nome: {
-            "media": float(matrice[:, j].mean()),
-            "mediana": float(np.median(matrice[:, j])),
-            "deviazione_standard": float(np.sqrt(varianze[j])),
-            "minimo": float(matrice[:, j].min()),
-            "massimo": float(matrice[:, j].max()),
-            "quota_varianza_non_standardizzata": float(varianze[j] / totale) if totale > 0 else None,
-            "alimenti_con_valore_zero": int((matrice[:, j] == 0).sum()),
-            "alimenti_con_tracce": int(dati.numero_tracce.get(nome, 0)),
-        }
-        for j, nome in enumerate(minerali)
-    }
+    return _statistiche_descrittive(dati.valori, dati.minerali, dati.numero_tracce)
 
 
 def tabella_valori(dati: DatiPCAMinerali, standardizzati) -> pd.DataFrame:
@@ -190,10 +140,7 @@ def esegui_clustering(dati: DatiPCAMinerali, cartella_output, *, metodo=METODO_P
         "valori_mancanti_per_minerale": conteggi["conteggio_per_minerale"],
         "alimenti_utilizzati_per_categoria": dict(sorted(Counter(dati.valori["categoria"]).items())),
         "statistiche_descrittive": statistiche_descrittive(dati),
-        "percorsi": {
-            nome: str(p) if isinstance(p, Path) else {k: str(v) for k, v in p.items()}
-            for nome, p in percorsi.items()
-        },
+        "percorsi": percorsi_leggibili(percorsi),
     }
 
     def chiudi(stato, motivo=None):

@@ -123,6 +123,17 @@ def test_tracce_valgono_valore_tracce_anche_nelle_somme(motore):
     assert dati.numero_tracce["Lisina"] == 1  # solo il vino
 
 
+@pytest.mark.regression
+def test_tracce_contate_per_variabile_se_almeno_una_componente_in_tracce(motore):
+    # Nel pane solo la Cistina è in tracce: conta per Metionina + Cistina, non per Fenilalanina + Tirosina.
+    tracce = carica_aminoacidi(motore).numero_tracce_variabili
+    assert set(tracce) == set(VARIABILI)
+    assert tracce["Metionina + Cistina"] == 2  # pane e vino
+    assert tracce["Triptofano"] == 2  # pane e vino
+    assert tracce["Fenilalanina + Tirosina"] == 1  # solo il vino
+    assert tracce["Lisina"] == 1  # solo il vino
+
+
 def test_alimento_con_sole_tracce_incluso_e_registrato(motore):
     dati = carica_aminoacidi(motore)
     assert dati.codici_solo_tracce == ["000009"]

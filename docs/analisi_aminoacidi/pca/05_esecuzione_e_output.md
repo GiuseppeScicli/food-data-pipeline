@@ -18,7 +18,8 @@ di PC1 + PC2 e la cartella di output.
 | File | Ruolo |
 |---|---|
 | `analisi/aminoacidi/caricamento.py` | Lettura, somme, tracce, esclusioni (condiviso con il clustering). |
-| `analisi/aminoacidi/comune.py` | `errori.json`, alimenti con sole tracce, standardizzazione (condiviso). |
+| `analisi/aminoacidi/comune.py` | Adattamenti agli aminoacidi delle funzioni comuni (`errori.json`, statistiche descrittive, standardizzazione) e descrizione degli alimenti con sole tracce (condiviso con clustering e confronto). |
+| `analisi/comune/output.py`, `analisi/comune/statistiche.py` | Funzioni comuni a minerali e aminoacidi: JSON, file degli errori, statistiche descrittive, parametri di standardizzazione. |
 | `analisi/aminoacidi/pca/grafici.py` | Titoli e note dei grafici; il disegno è quello dei macronutrienti. |
 | `analisi/aminoacidi/pca/pca.py` | Orchestrazione, CSV, riepilogo, riga di comando. |
 
@@ -36,7 +37,7 @@ In `data/analysis/aminoacidi/pca/` (ignorata da Git, come tutto `data/`):
 | `punteggi.csv` | Per alimento: codice, nome, categoria, valori originali, valori standardizzati (`z <variabile>`), punteggi PC1..PC9. |
 | `componenti.csv` | Per componente: varianza spiegata, percentuali, `loading <variabile>`, `correlazione <variabile>`. |
 | `errori.json` | Alimenti esclusi: una voce per valore problematico, con aminoacido, motivo e valore originale; conteggi per motivo e per aminoacido. |
-| `riepilogo.json` | Stato (`completato`, `non_eseguito`, `fallito`), parametri, conteggi, tracce, alimenti con sole tracce, statistiche descrittive, standardizzazione, matrice di correlazione, risultati, gruppi etichettati del biplot. |
+| `riepilogo.json` | Stato (`completato`, `non_eseguito`, `fallito`), parametri, conteggi, tracce, alimenti con sole tracce, statistiche descrittive (con mediana e alimenti con tracce per variabile, come nei minerali), standardizzazione, matrice di correlazione, risultati, gruppi etichettati del biplot. |
 | `grafici/biplot_pc1_pc2.png` | Biplot PC1–PC2. |
 | `grafici/biplot_3d_pc1_pc2_pc3.html` | Biplot 3D interattivo. |
 | `grafici/varianza_spiegata.png` | Varianza spiegata e cumulata. |

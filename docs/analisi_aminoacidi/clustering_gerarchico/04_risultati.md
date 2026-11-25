@@ -1,8 +1,8 @@
 # Risultati dell'esecuzione
 
 Esecuzione del 25 novembre 2026 sul database operativo, in sola lettura: 154
-alimenti, nove variabili standardizzate, linkage completo. I valori esatti sono
-in `data/analysis/aminoacidi/clustering_gerarchico/complete/`.
+alimenti, nove variabili standardizzate, linkage completo e Ward. I valori
+esatti sono in `data/analysis/aminoacidi/clustering_gerarchico/<metodo>/`.
 
 ## Conteggi
 
@@ -12,7 +12,7 @@ in `data/analysis/aminoacidi/clustering_gerarchico/complete/`.
 - Varianza totale T = 8,942; scomposizione T = W + B verificata a tutte le 153
   fusioni.
 
-## Varianza spiegata dalle prime partizioni
+## Linkage completo: varianza spiegata dalle prime partizioni
 
 | K | W | R² | Divisione (lettura dall'alto) |
 |---|---|---|---|
@@ -29,6 +29,27 @@ La prima divisione da sola spiega il 60 % della varianza: è l'effetto delle
 bevande con profilo costante, descritto in [Limiti](05_limiti_e_sviluppi.md).
 Dalla terza in poi le divisioni separano gruppi con un profilo diverso
 (frutta e verdure poco proteiche, legumi) e alcuni singoli alimenti estremi.
+
+## Linkage di Ward
+
+Stessi alimenti, stessa varianza totale; scomposizione verificata a tutte le
+153 fusioni.
+
+| K | W | R² | Divisione (lettura dall'alto) |
+|---|---|---|---|
+| 2 | 3,544 | 0,604 | Le stesse 12 bevande alcoliche contro i 142 altri alimenti (partizione identica a complete). |
+| 3 | 2,591 | 0,710 | I 142 si dividono in 97 (carni, pesce, legumi) e 45 (cereali, frutta secca, verdure). |
+| 4 | 2,292 | 0,744 | Dai 97 si stacca un gruppo di 22 con 14 legumi e 6 formaggi. |
+| 5 | 2,030 | 0,773 | Dai 45 si staccano gli stessi 8 tra frutta e verdure che complete separa a K = 4. |
+| 6 | 1,794 | 0,799 | Dai 75 di carni e pesce si stacca un gruppo misto di 11 (uova, latte, verdure). |
+| 8 | 1,441 | 0,839 | |
+| 9 | 1,323 | 0,852 | |
+
+Ward forma subito gruppi grandi e omogenei per tipo di alimento, mentre il
+linkage completo stacca prima alimenti singoli (banane, macadamia, uva); per
+questo Ward spiega più varianza a K piccoli (R² 0,71 contro 0,63 a K = 3). A
+K = 9 i due linkage spiegano la stessa quota (0,852). Il confronto completo è
+in [Confronto complete vs ward](../confronto_complete_ward/README.md).
 
 Gli indicatori per K da 1 a 65 sono nei grafici
 `grafici/indicatori_{distanze,varianza,bilanciamento}.png`; le composizioni e

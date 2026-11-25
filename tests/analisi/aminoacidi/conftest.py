@@ -38,6 +38,7 @@ def crea_dati(numero_alimenti=14, *, solo_tracce=2, seme=5):
     return DatiAminoacidi(
         valori=valori, esclusi=esclusi, numero_alimenti_anagrafica=numero_alimenti + 8,
         numero_alimenti_cotti=6, numero_tracce=dict.fromkeys(COMPONENTI, solo_tracce),
+        numero_tracce_variabili=dict.fromkeys(VARIABILI, solo_tracce),
         codici_solo_tracce=codici_tracce,
     )
 

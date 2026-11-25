@@ -13,7 +13,10 @@ in docs/analisi_aminoacidi/pca/01_obiettivo_e_dati.md):
   componenti in ``COMPONENTI``;
 - i valori sono quelli per 100 g di proteine come pubblicati dal CREA; le
   tracce (``valore_testuale = 'tr'``) valgono ``VALORE_TRACCE`` come nell'analisi
-  dei macronutrienti, anche dentro le somme;
+  dei macronutrienti, anche dentro le somme (prima si sostituisce, poi si somma);
+- le tracce sono contate per componente (``numero_tracce``) e per variabile
+  (``numero_tracce_variabili``): un alimento conta per una variabile somma se
+  almeno una delle sue componenti è in tracce, perché il valore contiene 0,0001;
 - nessuna imputazione: un alimento senza corpoaminoacidi, o a cui manca anche
   una sola componente (riga assente o riga senza valore né tracce), è escluso;
   lo stesso per un valore negativo o non finito. Ogni esclusione è registrata
@@ -112,6 +115,8 @@ class DatiAminoacidi:
     numero_alimenti_cotti: int = 0
     numero_tracce: dict[str, int] = field(default_factory=dict)
     """Per componente (aminoacido del database), quanti alimenti utilizzati hanno tracce."""
+    numero_tracce_variabili: dict[str, int] = field(default_factory=dict)
+    """Per variabile dell'analisi, quanti alimenti utilizzati hanno almeno una componente in tracce."""
     codici_solo_tracce: list[str] = field(default_factory=list)
     """Alimenti utilizzati con tutte le componenti in tracce (profilo costante)."""
 
@@ -190,6 +195,7 @@ def carica_aminoacidi(motore=None, variabili=VARIABILI) -> DatiAminoacidi:
     righe_matrice = []
     esclusi = []
     tracce = dict.fromkeys(componenti, 0)
+    tracce_variabili = dict.fromkeys(variabili, 0)
     solo_tracce = []
     for codice in non_cotti:
         nome, categoria = anagrafica[codice]
@@ -231,6 +237,9 @@ def carica_aminoacidi(motore=None, variabili=VARIABILI) -> DatiAminoacidi:
             continue
         for componente in tracce_alimento:
             tracce[componente] += 1
+        for variabile, gruppo in variabili.items():
+            if any(c in tracce_alimento for c in gruppo):
+                tracce_variabili[variabile] += 1
         if len(tracce_alimento) == len(componenti):
             solo_tracce.append(codice)
         riga = dict(voce_base)
@@ -247,5 +256,6 @@ def carica_aminoacidi(motore=None, variabili=VARIABILI) -> DatiAminoacidi:
         numero_alimenti_anagrafica=len(alimenti),
         numero_alimenti_cotti=len(alimenti) - len(non_cotti),
         numero_tracce=tracce,
+        numero_tracce_variabili=tracce_variabili,
         codici_solo_tracce=solo_tracce,
     )

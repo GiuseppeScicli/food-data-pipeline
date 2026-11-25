@@ -1,4 +1,4 @@
-"""Excel di sola visualizzazione del confronto tra i linkage complete e ward dei minerali.
+"""Excel di sola visualizzazione del confronto tra i linkage complete e ward (minerali, aminoacidi).
 
 Stessi fogli dell'Excel del confronto k-means vs gerarchico dei macronutrienti,
 di cui riusa stili, mappa di calore e testo delle soglie; cambiano i nomi dei
@@ -38,7 +38,7 @@ from analisi.macro.clustering.gerarchico.excel_cluster import (
     _intestazione,
     _larghezze,
 )
-from analisi.minerali.clustering.confronto_complete_vs_ward.stati import NOME_COLONNE, NOME_RIGHE
+from analisi.comune.confronto_linkage.stati import NOME_COLONNE, NOME_RIGHE
 
 
 NOME_FILE = "confronto_complete_ward_K{k_min}_K{k_max}.xlsx"

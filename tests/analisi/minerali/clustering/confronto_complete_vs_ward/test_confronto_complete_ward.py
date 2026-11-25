@@ -6,10 +6,10 @@ import numpy as np
 import pytest
 from openpyxl import load_workbook
 
+from analisi.comune.confronto_linkage.grafici_interattivi import dati_pagina
+from analisi.comune.confronto_linkage.stati import coppia_leggibile
 from analisi.macro.clustering.confronto_kmeans_vs_gerarchico.calcolo import abbinamenti_per_k
 from analisi.minerali.clustering.confronto_complete_vs_ward import confronto as modulo
-from analisi.minerali.clustering.confronto_complete_vs_ward.grafici_interattivi import dati_pagina
-from analisi.minerali.clustering.confronto_complete_vs_ward.stati import coppia_leggibile
 from analisi.minerali.clustering.gerarchico.clustering_gerarchico import esegui_clustering
 from analisi.minerali.clustering.gerarchico.excel_cluster import costruisci_storia
 from analisi.minerali.pca.caricamento import MINERALI_PCA

@@ -1,5 +1,7 @@
 """Nomi dei due metodi, stati di un alimento in una coppia abbinata e loro colori.
 
+Comuni ai confronti complete vs ward di minerali e aminoacidi.
+
 I calcoli riusano ``analisi.macro.clustering.confronto_kmeans_vs_gerarchico.calcolo``,
 le cui chiavi interne parlano di "kmeans" (righe) e "gerarchico" (colonne): qui
 le righe sono il linkage ``complete`` e le colonne il linkage ``ward``. Le

@@ -13,8 +13,8 @@ su valori standardizzati:
 
 Uso (dalla radice del repository, legge il database in sola lettura):
 
-    python -m analisi.aminoacidi.clustering.gerarchico.excel_cluster
-    python -m analisi.aminoacidi.clustering.gerarchico.excel_cluster --k-min 2 --k-max 65 --metodo complete
+    python -m analisi.aminoacidi.clustering.gerarchico.excel_cluster --metodo complete
+    python -m analisi.aminoacidi.clustering.gerarchico.excel_cluster --tutti
 
 Prima di scrivere il file verifica che le partizioni siano coerenti e che
 coincidano con ``fusioni_clustering.csv`` della stessa cartella, se esiste.
@@ -35,6 +35,7 @@ from openpyxl.utils import get_column_letter
 from analisi.aminoacidi.caricamento import DatiAminoacidi, carica_aminoacidi
 from analisi.aminoacidi.clustering.gerarchico.clustering_gerarchico import (
     CARTELLA_BASE_OUTPUT,
+    METODI,
     METODO_PREDEFINITO,
     percorsi_output,
 )
@@ -224,23 +225,27 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--k-min", type=int, default=K_MIN_PREDEFINITO)
     parser.add_argument("--k-max", type=int, default=K_MAX_PREDEFINITO)
-    parser.add_argument("--metodo", default=METODO_PREDEFINITO)
+    gruppo = parser.add_mutually_exclusive_group()
+    gruppo.add_argument("--metodo", choices=METODI, default=METODO_PREDEFINITO)
+    gruppo.add_argument("--tutti", action="store_true", help="genera l'Excel sia per complete sia per ward")
     parser.add_argument(
-        "--cartella-metodo", type=Path, default=None,
-        help="cartella dei risultati del metodo (default: data/analysis/aminoacidi/clustering_gerarchico/<metodo>)",
+        "--cartella-base", type=Path, default=CARTELLA_BASE_OUTPUT,
+        help="cartella con una sottocartella per metodo (default: data/analysis/aminoacidi/clustering_gerarchico)",
     )
     argomenti = parser.parse_args(argv)
-    cartella = argomenti.cartella_metodo or CARTELLA_BASE_OUTPUT / argomenti.metodo
+    metodi = METODI if argomenti.tutti else (argomenti.metodo,)
 
-    esito = genera_excel(
-        carica_aminoacidi(), cartella,
-        k_min=argomenti.k_min, k_max=argomenti.k_max, metodo=argomenti.metodo,
-    )
-    print(f"Excel generato: {esito.percorso} ({esito.numero_fogli} fogli).")
-    if esito.verifica_csv == CSV_ASSENTE:
-        print("ATTENZIONE: fusioni_clustering.csv assente, confronto con il CSV non eseguito.")
-    else:
-        print("Composizioni verificate rispetto a fusioni_clustering.csv.")
+    dati = carica_aminoacidi()
+    for metodo in metodi:
+        esito = genera_excel(
+            dati, argomenti.cartella_base / metodo,
+            k_min=argomenti.k_min, k_max=argomenti.k_max, metodo=metodo,
+        )
+        print(f"Excel {metodo} generato: {esito.percorso} ({esito.numero_fogli} fogli).")
+        if esito.verifica_csv == CSV_ASSENTE:
+            print("ATTENZIONE: fusioni_clustering.csv assente, confronto con il CSV non eseguito.")
+        else:
+            print("Composizioni verificate rispetto a fusioni_clustering.csv.")
     return 0
 
 

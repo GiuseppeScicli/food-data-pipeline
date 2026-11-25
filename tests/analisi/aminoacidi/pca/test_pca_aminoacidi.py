@@ -40,6 +40,11 @@ def test_produce_tutti_gli_output(tmp_path, dati_sintetici):
     statistiche = riepilogo["statistiche_descrittive"]
     assert sum(s["quota_varianza_non_standardizzata"] for s in statistiche.values()) == pytest.approx(1.0)
     assert statistiche["Istidina"]["minimo"] == pytest.approx(VALORE_TRACCE)
+    # Stesse statistiche dei minerali: mediana e alimenti con tracce per variabile.
+    assert statistiche["Istidina"]["alimenti_con_tracce"] == 2
+    assert statistiche["Metionina + Cistina"]["alimenti_con_tracce"] == 2
+    valori = dati_sintetici().valori
+    assert statistiche["Lisina"]["mediana"] == pytest.approx(valori["Lisina"].median())
     assert any(g["etichettato"] for g in riepilogo["biplot"]["gruppi_etichettati"])
 
     punteggi = pd.read_csv(percorsi["csv_punteggi"], dtype={"codice_alimento": str})

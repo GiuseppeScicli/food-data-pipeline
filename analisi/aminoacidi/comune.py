@@ -1,51 +1,37 @@
-"""Funzioni condivise da PCA e clustering gerarchico degli aminoacidi: JSON, esclusioni, tracce."""
+"""Funzioni proprie degli aminoacidi condivise da PCA, clustering gerarchico e confronto.
+
+Le funzioni generiche (JSON, file degli errori, statistiche descrittive,
+standardizzazione) stanno in ``analisi.comune`` e sono le stesse dei minerali;
+qui restano solo gli adattamenti alle chiavi degli aminoacidi e la descrizione
+degli alimenti con sole tracce.
+"""
 
 from __future__ import annotations
 
-import json
-from collections import Counter
 from pathlib import Path
 
 from analisi.aminoacidi.caricamento import DESCRIZIONE_MOTIVI, VALORE_TRACCE, DatiAminoacidi
-from analisi.minerali.pca.calcolo import standardizza
+from analisi.comune.output import scrivi_errori as _scrivi_errori
+from analisi.comune.statistiche import standardizza_colonne
+from analisi.comune.statistiche import statistiche_descrittive as _statistiche_descrittive
 
 
-def scrivi_json(percorso: Path, contenuto: dict) -> None:
-    percorso = Path(percorso)
-    percorso.parent.mkdir(parents=True, exist_ok=True)
-    with percorso.open("w", encoding="utf-8") as file_json:
-        json.dump(contenuto, file_json, ensure_ascii=False, indent=2)
-
-
-def riepilogo_esclusioni(dati: DatiAminoacidi) -> dict:
-    """Valori problematici per motivo, alimenti esclusi per motivo, valori problematici per aminoacido."""
-    per_motivo = dict(Counter(v["motivo"] for v in dati.esclusi))
-    return {
-        "conteggio_per_motivo": per_motivo,
-        "alimenti_per_motivo": {
-            motivo: len({v["codice_alimento"] for v in dati.esclusi if v["motivo"] == motivo})
-            for motivo in per_motivo
-        },
-        "conteggio_per_aminoacido": dict(
-            Counter(v["aminoacido"] for v in dati.esclusi if v["aminoacido"])
-        ),
-    }
+CAMPO_ESCLUSIONI = "aminoacido"
+"""Campo delle voci di esclusione con il nome dell'aminoacido: dà le chiavi ``conteggio_per_aminoacido``."""
 
 
 def scrivi_errori(dati: DatiAminoacidi, percorso: Path) -> dict:
-    """Scrive ``errori.json`` e restituisce i conteggi di ``riepilogo_esclusioni``."""
-    conteggi = riepilogo_esclusioni(dati)
-    scrivi_json(
-        percorso,
-        {
-            "numero_alimenti_esclusi": len(dati.codici_esclusi),
-            "numero_valori_problematici": len(dati.esclusi),
-            **conteggi,
-            "descrizione_motivi": DESCRIZIONE_MOTIVI,
-            "esclusi": dati.esclusi,
-        },
-    )
-    return conteggi
+    """Scrive ``errori.json`` con le chiavi degli aminoacidi e restituisce i conteggi."""
+    return _scrivi_errori(dati, percorso, campo=CAMPO_ESCLUSIONI, descrizioni=DESCRIZIONE_MOTIVI)
+
+
+def statistiche_descrittive(dati: DatiAminoacidi) -> dict:
+    """Statistiche per variabile sui valori originali (g per 100 g di proteine), con mediana e tracce.
+
+    Le tracce sono contate per variabile: per una somma conta l'alimento con
+    almeno una componente in tracce (``numero_tracce_variabili``).
+    """
+    return _statistiche_descrittive(dati.valori, dati.variabili, dati.numero_tracce_variabili)
 
 
 def descrizione_solo_tracce(dati: DatiAminoacidi) -> dict:
@@ -71,14 +57,7 @@ def descrizione_solo_tracce(dati: DatiAminoacidi) -> dict:
 def standardizza_variabili(dati: DatiAminoacidi):
     """Restituisce (valori standardizzati, medie, deviazioni standard n − 1) delle variabili.
 
-    Stessa standardizzazione della PCA (``analisi.minerali.pca.calcolo.standardizza``):
-    il clustering e la PCA lavorano sugli stessi valori standardizzati.
+    Stessa standardizzazione della PCA: il clustering e la PCA lavorano sugli
+    stessi valori standardizzati.
     """
-    return standardizza(dati.valori[dati.variabili].to_numpy(dtype=float))
-
-
-def parametri_standardizzazione(variabili, medie, deviazioni) -> dict:
-    return {
-        variabile: {"media": float(medie[j]), "deviazione_standard": float(deviazioni[j])}
-        for j, variabile in enumerate(variabili)
-    }
+    return standardizza_colonne(dati.valori, dati.variabili)

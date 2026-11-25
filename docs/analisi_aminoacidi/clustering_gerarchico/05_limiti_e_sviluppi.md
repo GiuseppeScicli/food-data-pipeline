@@ -17,7 +17,7 @@ registrata nel database, tracce convenzionali, dati composizionali): vedi
 ## Possibili estensioni
 
 - Variante senza le bevande alcoliche, o senza gli alimenti con sole tracce.
-- Linkage di Ward o medio, con `--metodo`, per confronto.
+- Altri linkage (per esempio medio): oggi `--metodo` accetta solo `complete` e `ward`.
 - Confronto dei cluster con l'aminoacido limitante e l'indice chimico.
 
 ## Storia delle versioni
@@ -25,6 +25,7 @@ registrata nel database, tracce convenzionali, dati composizionali): vedi
 | Versione | Data | Modifiche |
 |---|---|---|
 | 1 | 25 novembre 2026 | Prima versione: nove variabili standardizzate, distanza euclidea, linkage completo, bevande alcoliche incluse, Excel con valori standardizzati e originali. |
+| 2 | 25 novembre 2026 | Linkage di Ward e opzione `--tutti`, controllo del metodo, riga di comando con `--cartella-base` come nei minerali; statistiche descrittive con mediana e tracce per variabile; funzioni comuni in `analisi/comune/`. |
 
 ---
 

@@ -53,6 +53,36 @@ def test_produce_tutti_gli_output(tmp_path, dati_sintetici):
     assert salvato["stato"] == "completato"
     errori = json.loads(percorsi["json_errori"].read_text(encoding="utf-8"))
     assert errori["numero_alimenti_esclusi"] == 2
+    assert errori["conteggio_per_aminoacido"] == {"Lisina": 1}
+
+    statistiche = riepilogo["statistiche_descrittive"]
+    assert set(statistiche) == set(VARIABILI)
+    assert set(statistiche["Lisina"]) == {
+        "media", "mediana", "deviazione_standard", "minimo", "massimo",
+        "quota_varianza_non_standardizzata", "alimenti_con_valore_zero", "alimenti_con_tracce",
+    }
+    assert statistiche["Fenilalanina + Tirosina"]["alimenti_con_tracce"] == 2
+    lisina = dati_sintetici().valori["Lisina"]
+    assert statistiche["Lisina"]["mediana"] == pytest.approx(lisina.median())
+
+
+def test_ward_produce_gli_output_con_il_proprio_linkage(tmp_path, dati_sintetici):
+    dati = dati_sintetici()
+    riepilogo = modulo.esegui_clustering(dati, tmp_path, metodo="ward")
+    assert riepilogo["stato"] == "completato"
+    assert riepilogo["metodo_linkage"] == "ward"
+    standardizzati, _, _ = modulo.standardizza_variabili(dati)
+    fusioni = pd.read_csv(modulo.percorsi_output(tmp_path)["csv_fusioni"])
+    assert np.allclose(fusioni["distanza"], calcola_linkage(standardizzati, "ward")[:, 2])
+
+
+@pytest.mark.regression
+def test_metodo_non_previsto_non_esegue_e_lo_registra(tmp_path, dati_sintetici):
+    with pytest.raises(ValueError, match="non previsto"):
+        modulo.esegui_clustering(dati_sintetici(), tmp_path, metodo="average")
+    salvato = json.loads(modulo.percorsi_output(tmp_path)["json_riepilogo"].read_text(encoding="utf-8"))
+    assert salvato["stato"] == "non_eseguito"
+    assert not modulo.percorsi_output(tmp_path)["csv_fusioni"].exists()
 
 
 def test_clustering_sui_valori_standardizzati(tmp_path, dati_sintetici):
@@ -90,8 +120,16 @@ def test_errore_durante_il_calcolo_registra_stato_fallito(tmp_path, monkeypatch,
     assert "guasto simulato" in salvato["motivo"]
 
 
-def test_riga_di_comando_usa_la_cartella_indicata(tmp_path, monkeypatch, capsys, dati_sintetici):
+def test_riga_di_comando_scrive_una_sottocartella_per_metodo(tmp_path, monkeypatch, capsys, dati_sintetici):
     monkeypatch.setattr(modulo, "carica_aminoacidi", lambda: dati_sintetici())
-    assert modulo.main(["--cartella-output", str(tmp_path / "out")]) == 0
-    assert (tmp_path / "out" / "riepilogo.json").is_file()
-    assert "Clustering completato: 14 alimenti (2 con sole tracce)" in capsys.readouterr().out
+    assert modulo.main(["--cartella-base", str(tmp_path / "out")]) == 0
+    assert (tmp_path / "out" / "complete" / "riepilogo.json").is_file()
+    assert not (tmp_path / "out" / "ward").exists()
+    assert "Clustering complete completato: 14 alimenti (2 con sole tracce)" in capsys.readouterr().out
+
+    assert modulo.main(["--tutti", "--cartella-base", str(tmp_path / "tutti")]) == 0
+    for metodo in ("complete", "ward"):
+        salvato = json.loads((tmp_path / "tutti" / metodo / "riepilogo.json").read_text(encoding="utf-8"))
+        assert salvato["metodo_linkage"] == metodo
+    with pytest.raises(SystemExit):
+        modulo.main(["--metodo", "average"])

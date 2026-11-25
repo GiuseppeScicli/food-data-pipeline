@@ -18,6 +18,13 @@ Dati sintetici condivisi con i test del clustering
 | `test_k_non_validi_non_eseguono` | `smoke` | K non validi: stato `non_eseguito`. |
 | `test_riga_di_comando` | `smoke` | Riga di comando con CSV assenti e messaggio di avviso. |
 
+Il test di regressione `tests/analisi/minerali/clustering/test_chiavi_output_minerali.py`
+(marker `regression`) controlla che, dopo il passaggio al modulo comune
+`analisi/comune`, PCA, clustering e confronto dei minerali scrivano le stesse
+chiavi in `riepilogo.json` ed `errori.json` (`conteggio_per_minerale`,
+statistiche con mediana e tracce) e gli stessi testi in Excel e pagina 3D. Le
+parti comuni sono provate in `tests/analisi/comune/` (marker `unit`).
+
 ---
 
 [Indice del confronto](README.md)

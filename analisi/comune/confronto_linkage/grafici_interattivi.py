@@ -2,13 +2,17 @@
 
 Stessa pagina del confronto dei macronutrienti (barra laterale per scegliere K
 e una coppia abbinata, alimenti colorati per stato, centroidi, altri alimenti
-in grigio; stessi stili), con due differenze dovute ai cinque minerali:
+in grigio; stessi stili), per un'analisi standardizzata con più di tre
+variabili (minerali, aminoacidi):
 
-- gli assi sono PC1, PC2 e PC3 della PCA dei minerali standardizzati
-  (i cinque minerali non si possono mostrare su tre assi); i centroidi sono le
-  medie dei punteggi degli alimenti del cluster;
-- al passaggio del mouse si vedono i valori originali in mg per 100 g e, per i
-  centroidi, le medie in mg.
+- gli assi sono PC1, PC2 e PC3 della PCA delle variabili standardizzate (le
+  variabili non si possono mostrare su tre assi); i centroidi sono le medie dei
+  punteggi degli alimenti del cluster;
+- al passaggio del mouse si vedono i valori originali e, per i centroidi, le
+  loro medie.
+
+I testi che nominano i dati (titolo, descrizione degli assi, unità) sono in
+``EtichetteGrafico3D`` e li sceglie il chiamante.
 
 Un solo file autonomo (plotly.js incluso, funziona offline).
 """
@@ -16,6 +20,7 @@ Un solo file autonomo (plotly.js incluso, funziona offline).
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -31,7 +36,7 @@ from analisi.macro.clustering.kmeans.grafici_interattivi import (
     DIMENSIONE_TITOLI_ASSI,
     MARGINE_ASSI,
 )
-from analisi.minerali.clustering.confronto_complete_vs_ward.stati import (
+from analisi.comune.confronto_linkage.stati import (
     CHIAVI_INDICI,
     COLORI_STATO,
     IN_COMUNE,
@@ -42,8 +47,36 @@ from analisi.minerali.clustering.confronto_complete_vs_ward.stati import (
 )
 
 
-TITOLO = f"Confronto 3D dei cluster abbinati: {NOME_RIGHE.lower()} vs {NOME_COLONNE.lower()} (minerali)"
 ID_DATI = "dati-confronto"
+
+
+@dataclass(frozen=True)
+class EtichetteGrafico3D:
+    """Testi della pagina che nominano i dati confrontati."""
+
+    nome_dati: str
+    """Per il titolo, tra parentesi: per esempio ``"minerali"``."""
+    titolo_scheda: str
+    """Titolo della scheda del browser."""
+    descrizione_assi: str
+    """Frase sugli assi, per esempio ``"prime tre componenti principali dei cinque minerali standardizzati"``."""
+    unita: str
+    """Unità dei valori mostrati al passaggio del mouse, per esempio ``"mg per 100 g"``."""
+
+    @property
+    def titolo(self) -> str:
+        return (
+            f"Confronto 3D dei cluster abbinati: {NOME_RIGHE.lower()} vs {NOME_COLONNE.lower()} "
+            f"({self.nome_dati})"
+        )
+
+
+TESTI_GENERICI = EtichetteGrafico3D(
+    nome_dati="variabili standardizzate",
+    titolo_scheda="Confronto 3D dei cluster",
+    descrizione_assi="prime tre componenti principali delle variabili standardizzate",
+    unita="unità originali",
+)
 
 
 def _layout(coordinate, titoli_assi) -> dict:
@@ -76,21 +109,23 @@ def _layout(coordinate, titoli_assi) -> dict:
     }
 
 
-def dati_pagina(abbinamenti: dict, coordinate, titoli_assi, valori_mg, minerali, codici, nomi) -> dict:
+def dati_pagina(abbinamenti: dict, coordinate, titoli_assi, valori, variabili, codici, nomi, *,
+                titolo=TESTI_GENERICI.titolo) -> dict:
     """Dati incorporati nella pagina (serializzabili in JSON).
 
     ``coordinate``: punteggi su tre componenti (una riga per alimento);
-    ``valori_mg``: valori originali dei minerali, mostrati al passaggio del mouse.
+    ``valori``: valori originali delle variabili, mostrati al passaggio del mouse.
     """
     coordinate = np.asarray(coordinate, dtype=float)
-    valori_mg = np.asarray(valori_mg, dtype=float)
+    valori = np.asarray(valori, dtype=float)
+    variabili = list(variabili)
     codici = [str(c) for c in codici]
     nomi = list(nomi)
     if coordinate.ndim != 2 or coordinate.shape[1] != 3 or len(titoli_assi) != 3:
         raise ValueError("Il grafico 3D richiede esattamente tre coordinate per alimento.")
-    if valori_mg.ndim != 2 or valori_mg.shape[1] != len(minerali):
-        raise ValueError("valori_mg deve avere una colonna per minerale.")
-    if not (len(coordinate) == len(valori_mg) == len(codici) == len(nomi)):
+    if valori.ndim != 2 or valori.shape[1] != len(variabili):
+        raise ValueError("valori deve avere una colonna per variabile.")
+    if not (len(coordinate) == len(valori) == len(codici) == len(nomi)):
         raise ValueError("Coordinate, valori, codici e nomi hanno lunghezze diverse.")
     if not abbinamenti:
         raise ValueError("Serve almeno un K con le coppie abbinate.")
@@ -115,22 +150,22 @@ def dati_pagina(abbinamenti: dict, coordinate, titoli_assi, valori_mg, minerali,
                 "comuni": coppia["in_comune"], "jaccard": coppia["jaccard"], "debole": bool(coppia["debole"]),
                 "posizione_a": coordinate[membri_a].mean(axis=0).round(4).tolist(),
                 "posizione_b": coordinate[membri_b].mean(axis=0).round(4).tolist(),
-                "medie_a": valori_mg[membri_a].mean(axis=0).round(4).tolist(),
-                "medie_b": valori_mg[membri_b].mean(axis=0).round(4).tolist(),
+                "medie_a": valori[membri_a].mean(axis=0).round(4).tolist(),
+                "medie_b": valori[membri_b].mean(axis=0).round(4).tolist(),
                 "indici": indici,
             })
         coppie_per_k[str(k)] = voci
     return {
-        "titolo": TITOLO,
+        "titolo": titolo,
         "nome_a": NOME_RIGHE,
         "nome_b": NOME_COLONNE,
         "stati": {"comune": IN_COMUNE, "solo_a": SOLO_RIGHE, "solo_b": SOLO_COLONNE},
-        "minerali": list(minerali),
+        "variabili": variabili,
         "assi": list(titoli_assi),
         "codici": codici,
         "nomi": nomi,
         "coordinate": np.round(coordinate, 4).tolist(),
-        "valori": np.round(valori_mg, 4).tolist(),
+        "valori": np.round(valori, 4).tolist(),
         "k": sorted(int(k) for k in abbinamenti),
         "coppie": coppie_per_k,
         "palette": PALETTE,
@@ -189,7 +224,7 @@ SCRIPT = """
   }
 
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const valoriMg = v => D.minerali.map((m, j) => m + ": " + numero(v[j])).join("<br>");
+  const valoriMg = v => D.variabili.map((m, j) => m + ": " + numero(v[j])).join("<br>");
   const punteggi = p => D.assi.map((n, j) => n + ": " + numero(p[j])).join("<br>");
 
   function testo(i, etichetta) {
@@ -273,17 +308,18 @@ SCRIPT = """
 """
 
 
-def pagina_confronto_3d(abbinamenti: dict, coordinate, titoli_assi, valori_mg, minerali, codici, nomi,
-                        percorso) -> Path:
+def pagina_confronto_3d(abbinamenti: dict, coordinate, titoli_assi, valori, variabili, codici, nomi,
+                        percorso, *, testi: EtichetteGrafico3D = TESTI_GENERICI) -> Path:
     """Scrive la pagina HTML autonoma e restituisce il percorso."""
-    dati = dati_pagina(abbinamenti, coordinate, titoli_assi, valori_mg, minerali, codici, nomi)
+    dati = dati_pagina(abbinamenti, coordinate, titoli_assi, valori, variabili, codici, nomi,
+                       titolo=testi.titolo)
     soglia = str(SOGLIA_JACCARD_DEBOLE).replace(".", ",")
     html = f"""<!doctype html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Confronto 3D dei cluster dei minerali</title>
+<title>{testi.titolo_scheda}</title>
 <style>{STILE}</style>
 <script>{get_plotlyjs()}</script>
 </head>
@@ -291,11 +327,11 @@ def pagina_confronto_3d(abbinamenti: dict, coordinate, titoli_assi, valori_mg, m
 <div id="pagina">
   <aside id="barra">
     <header>
-      <h1>{TITOLO}</h1>
+      <h1>{testi.titolo}</h1>
       <p>Scegli K e una coppia di cluster abbinati (assegnazione ungherese: massimo di alimenti in comune).
       Numeri e colori dei cluster sono quelli degli Excel dei due metodi. Coppia debole: Jaccard &lt; {soglia}.</p>
-      <p>Assi: prime tre componenti principali dei cinque minerali standardizzati, stessa scala.
-      Al passaggio del mouse i valori in mg per 100 g. Trascina per ruotare, rotella per lo zoom.</p>
+      <p>Assi: {testi.descrizione_assi}, stessa scala.
+      Al passaggio del mouse i valori in {testi.unita}. Trascina per ruotare, rotella per lo zoom.</p>
     </header>
     <div class="controllo">
       <label for="scelta-k">Numero di cluster</label>

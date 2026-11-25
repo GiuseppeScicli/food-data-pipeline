@@ -38,12 +38,14 @@ from analisi.aminoacidi.caricamento import (
     DatiAminoacidi,
     carica_aminoacidi,
 )
-from analisi.aminoacidi.comune import descrizione_solo_tracce, scrivi_errori, scrivi_json
+from analisi.aminoacidi.comune import descrizione_solo_tracce, scrivi_errori, statistiche_descrittive
 from analisi.aminoacidi.pca.grafici import (
     biplot_3d_aminoacidi,
     biplot_aminoacidi,
     grafico_varianza_aminoacidi,
 )
+from analisi.comune.output import percorsi_leggibili, scrivi_json
+from analisi.comune.statistiche import parametri_standardizzazione
 from analisi.minerali.pca.calcolo import (
     QUOTA_FRECCE,
     QUOTA_VICINANZA,
@@ -70,31 +72,6 @@ def percorsi_output(cartella) -> dict[str, Path]:
             "varianza": cartella / "grafici" / "varianza_spiegata.png",
             "biplot_3d": cartella / "grafici" / "biplot_3d_pc1_pc2_pc3.html",
         },
-    }
-
-
-def statistiche_descrittive(valori: pd.DataFrame, variabili) -> dict:
-    """Statistiche per variabile sui valori originali (g per 100 g di proteine).
-
-    ``quota_varianza_non_standardizzata`` mostra quanto ciascuna variabile
-    peserebbe in una PCA senza standardizzazione (somma delle quote = 1).
-    """
-    matrice = valori[list(variabili)].to_numpy(dtype=float)
-    if len(matrice) == 0:
-        return {}
-    varianze = matrice.var(axis=0, ddof=1) if len(matrice) > 1 else np.zeros(matrice.shape[1])
-    totale = float(varianze.sum())
-    return {
-        nome: {
-            "media": float(matrice[:, j].mean()),
-            "mediana": float(np.median(matrice[:, j])),
-            "deviazione_standard": float(np.sqrt(varianze[j])),
-            "minimo": float(matrice[:, j].min()),
-            "massimo": float(matrice[:, j].max()),
-            "quota_varianza_non_standardizzata": float(varianze[j] / totale) if totale > 0 else None,
-            "alimenti_con_valore_zero": int((matrice[:, j] == 0).sum()),
-        }
-        for j, nome in enumerate(variabili)
     }
 
 
@@ -163,10 +140,7 @@ def esegui_analisi_pca(dati: DatiAminoacidi, cartella_output) -> dict:
         "alimenti_con_tracce_per_aminoacido": dati.numero_tracce,
         "alimenti_solo_tracce": descrizione_solo_tracce(dati),
         "alimenti_utilizzati_per_categoria": dict(sorted(Counter(dati.valori["categoria"]).items())),
-        "percorsi": {
-            nome: str(p) if isinstance(p, Path) else {k: str(v) for k, v in p.items()}
-            for nome, p in percorsi.items()
-        },
+        "percorsi": percorsi_leggibili(percorsi),
     }
 
     def chiudi(stato, motivo=None):
@@ -181,17 +155,13 @@ def esegui_analisi_pca(dati: DatiAminoacidi, cartella_output) -> dict:
         valori = dati.valori
         if valori[variabili].isna().any().any():
             raise ValueError("Valori mancanti nella matrice degli aminoacidi.")
-        riepilogo["statistiche_descrittive"] = statistiche_descrittive(valori, variabili)
+        riepilogo["statistiche_descrittive"] = statistiche_descrittive(dati)
         originali = valori[variabili].to_numpy(dtype=float)
         risultato = esegui_pca_standardizzata(originali)
         pca = risultato.pca
-        riepilogo["standardizzazione"] = {
-            variabile: {
-                "media": float(risultato.medie[j]),
-                "deviazione_standard": float(risultato.deviazioni_standard[j]),
-            }
-            for j, variabile in enumerate(variabili)
-        }
+        riepilogo["standardizzazione"] = parametri_standardizzazione(
+            variabili, risultato.medie, risultato.deviazioni_standard
+        )
         correlazioni = np.corrcoef(originali, rowvar=False)
         riepilogo["matrice_correlazione"] = {
             a: {b: float(correlazioni[i, j]) for j, b in enumerate(variabili)}

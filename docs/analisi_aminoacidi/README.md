@@ -4,11 +4,16 @@ Analisi esplorative degli alimenti non cotti dell'anagrafica CREA sul profilo
 degli aminoacidi essenziali, in g per 100 g di proteine.
 
 - [PCA su nove variabili standardizzate](pca/README.md)
-- [Clustering gerarchico su nove variabili standardizzate](clustering_gerarchico/README.md)
+- [Clustering gerarchico su nove variabili standardizzate](clustering_gerarchico/README.md), linkage complete e Ward
+- [Confronto tra linkage complete e ward](confronto_complete_ward/README.md)
 
-Le due analisi usano gli stessi alimenti e le stesse variabili, lette dal
+Le analisi usano gli stessi alimenti e le stesse variabili, lette dal
 modulo condiviso [`analisi/aminoacidi/caricamento.py`](../../analisi/aminoacidi/caricamento.py),
-e la stessa standardizzazione. Le regole sui dati sono in
+e la stessa standardizzazione. Sono organizzate come quelle dei
+[minerali](../analisi_minerali/README.md) e ne condividono il codice comune in
+[`analisi/comune/`](../../analisi/comune/): scrittura dei JSON e degli errori,
+statistiche descrittive (con mediana e tracce per variabile), standardizzazione
+e l'intero confronto complete vs ward. Le regole sui dati sono in
 [Obiettivo e dati della PCA](pca/01_obiettivo_e_dati.md).
 
 ## Variabili

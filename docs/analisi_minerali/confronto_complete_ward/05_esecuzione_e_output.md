@@ -16,15 +16,19 @@ L'output predefinito è `data/analysis/minerali/clustering_confronto/`.
 
 ## Struttura del modulo
 
-`analisi/minerali/clustering/confronto_complete_vs_ward/`:
+Il confronto complete vs ward è comune a minerali e
+[aminoacidi](../../analisi_aminoacidi/confronto_complete_ward/README.md): il
+procedimento e gli output stanno in `analisi/comune/confronto_linkage/`, e il
+modulo dei minerali prepara solo dati e testi.
 
 | File | Responsabilità |
 |---|---|
-| `stati.py` | Nomi dei due metodi, stati di un alimento in una coppia (in comune, solo complete, solo ward), colori, traduzione delle chiavi interne. |
-| `confronto.py` | Ricalcolo e verifica delle partizioni, indici, abbinamenti, scrittura di Excel, grafici e riepilogo; riga di comando. |
-| `excel_confronto.py` | Excel di ARI e AMI per K, matrici, contingenze, metadati. |
-| `excel_abbinamenti.py` | Excel dei cluster abbinati, con valori e medie in mg. |
-| `grafici_interattivi.py` | Pagina HTML 3D sugli assi PC1–PC3. |
+| `analisi/minerali/clustering/confronto_complete_vs_ward/confronto.py` | Dati dei minerali (alimenti, valori in mg, partizioni dall'Excel del clustering dei minerali), testi e unità (`PROFILO`), riga di comando. |
+| `analisi/comune/confronto_linkage/esecuzione.py` | Ricalcolo e verifica delle partizioni, indici, abbinamenti, scrittura di Excel, grafici e riepilogo (`esegui_confronto`, `ProfiloConfronto`). |
+| `analisi/comune/confronto_linkage/stati.py` | Nomi dei due metodi, stati di un alimento in una coppia (in comune, solo complete, solo ward), colori, traduzione delle chiavi interne. |
+| `analisi/comune/confronto_linkage/excel_confronto.py` | Excel di ARI e AMI per K, matrici, contingenze, metadati. |
+| `analisi/comune/confronto_linkage/excel_abbinamenti.py` | Excel dei cluster abbinati, con etichette delle colonne e unità scelte dall'analisi (qui mg per 100 g). |
+| `analisi/comune/confronto_linkage/grafici_interattivi.py` | Pagina HTML 3D sugli assi PC1–PC3, con i testi di `EtichetteGrafico3D`. |
 
 I calcoli (ARI, AMI, quota concordante, contingenze, abbinamento ungherese,
 Jaccard), il grafico di ARI e AMI, gli stili degli Excel e della pagina 3D sono
@@ -35,6 +39,11 @@ traduzione è solo in `stati.py`, così Excel, grafici e riepilogo usano i nomi
 corretti. I moduli degli Excel e della pagina 3D sono propri perché quelli dei
 macronutrienti hanno i nomi dei metodi e il numero di variabili (tre) fissati
 nel codice.
+
+Il passaggio al modulo comune (25 novembre 2026) non ha cambiato gli output dei
+minerali: stesse chiavi, stessi valori e stessi testi; l'unica differenza è il
+nome interno dei dati incorporati nella pagina 3D (`variabili` invece di
+`minerali`). Lo controlla `tests/analisi/minerali/clustering/test_chiavi_output_minerali.py`.
 
 ## File prodotti
 

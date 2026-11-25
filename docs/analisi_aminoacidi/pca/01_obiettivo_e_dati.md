@@ -50,7 +50,16 @@ standardizzazione rende comunque il risultato indipendente dall'unità.
 
 `valore_testuale = 'tr'` vale `VALORE_TRACCE = 0,0001`, come nei
 macronutrienti (`_converti` è riusata senza modifiche). Le tracce entrano anche
-nelle somme: Metionina 1,8 + Cistina `tr` = 1,8001.
+nelle somme: prima ogni traccia è sostituita con 0,0001, poi si somma
+(Metionina 1,8 + Cistina `tr` = 1,8001).
+
+Le tracce sono contate in due modi, entrambi nel riepilogo:
+
+- per componente (`alimenti_con_tracce_per_aminoacido`): quanti alimenti usati
+  hanno quell'aminoacido del database in tracce;
+- per variabile (`alimenti_con_tracce` nelle statistiche descrittive): per una
+  somma conta l'alimento con **almeno una** delle due componenti in tracce,
+  perché il suo valore contiene 0,0001.
 
 Le **12 bevande alcoliche** con dati sugli aminoacidi hanno **tutte** le
 componenti in tracce: entrano nell'analisi con un profilo costante (0,0001 nelle

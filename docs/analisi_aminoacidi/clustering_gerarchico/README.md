@@ -13,16 +13,22 @@ e legge i dati direttamente dal database, in sola lettura.
 
 ## Stato attuale
 
-- Versione 1: nove variabili standardizzate, distanza euclidea, linkage completo.
+- Versione 2: nove variabili standardizzate, distanza euclidea, linkage
+  completo e Ward (`--tutti`), come nei minerali; statistiche descrittive con
+  mediana e tracce per variabile; funzioni comuni in `analisi/comune/`.
 - Alimenti: gli stessi della PCA, **154 usati** (di cui 12 bevande alcoliche
   con sole tracce); 121 cotti e 625 esclusi per dati.
-- Scomposizione della varianza T = W + B verificata a tutte le 153 fusioni.
-- Output dell'ultima esecuzione (25 novembre 2026): CSV delle fusioni, CSV dei
-  valori originali e standardizzati, 3 grafici degli indicatori, 64
-  dendrogrammi (K = 2..65) ed Excel delle divisioni da K = 2 a 65.
-- La prima divisione separa le 12 bevande (R² = 0,60). La scelta di K e
-  l'interpretazione dei gruppi restano da fare: gli indicatori sono in
-  [Risultati](04_risultati.md).
+- Scomposizione della varianza T = W + B verificata a tutte le 153 fusioni,
+  per entrambi i linkage.
+- Output dell'ultima esecuzione (25 novembre 2026), per ciascun linkage: CSV
+  delle fusioni, CSV dei valori originali e standardizzati, 3 grafici degli
+  indicatori, 64 dendrogrammi (K = 2..65) ed Excel delle divisioni da K = 2 a
+  65, verificato contro il CSV.
+- Per entrambi i linkage la prima divisione separa le 12 bevande (R² = 0,60);
+  poi complete stacca alimenti singoli, Ward gruppi grandi per tipo di
+  alimento. La scelta di K e l'interpretazione dei gruppi restano da fare: gli
+  indicatori sono in [Risultati](04_risultati.md), il confronto dei due linkage
+  in [Confronto complete vs ward](../confronto_complete_ward/README.md).
 
 ## Indice
 
@@ -41,8 +47,8 @@ A ogni nuova esecuzione vanno aggiornati questo stato e [Risultati](04_risultati
 ## Comandi rapidi
 
 ```bash
-python -m analisi.aminoacidi.clustering.gerarchico.clustering_gerarchico
-python -m analisi.aminoacidi.clustering.gerarchico.excel_cluster
+python -m analisi.aminoacidi.clustering.gerarchico.clustering_gerarchico --tutti
+python -m analisi.aminoacidi.clustering.gerarchico.excel_cluster --tutti
 python -m pytest tests/analisi/aminoacidi -q
 ```
 
@@ -54,5 +60,7 @@ analisi/aminoacidi/comune.py
 analisi/aminoacidi/clustering/gerarchico/clustering_gerarchico.py
 analisi/aminoacidi/clustering/gerarchico/excel_cluster.py
 tests/analisi/aminoacidi/clustering/gerarchico/
-data/analysis/aminoacidi/clustering_gerarchico/complete/
+analisi/comune/output.py
+analisi/comune/statistiche.py
+data/analysis/aminoacidi/clustering_gerarchico/{complete,ward}/
 ```

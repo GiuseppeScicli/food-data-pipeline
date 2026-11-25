@@ -10,7 +10,9 @@ alimenti concordanti, tabelle di contingenza, abbinamento dei cluster con
 l'assegnazione ungherese e indice di Jaccard. Le coppie abbinate si possono
 confrontare in un Excel affiancato e in una pagina 3D interattiva.
 
-Il modulo è in [`analisi/minerali/clustering/confronto_complete_vs_ward/`](../../../analisi/minerali/clustering/confronto_complete_vs_ward/).
+Il modulo è in [`analisi/minerali/clustering/confronto_complete_vs_ward/`](../../../analisi/minerali/clustering/confronto_complete_vs_ward/)
+e usa il procedimento comune di [`analisi/comune/confronto_linkage/`](../../../analisi/comune/confronto_linkage/),
+lo stesso del [confronto degli aminoacidi](../../analisi_aminoacidi/confronto_complete_ward/README.md).
 
 ## Stato attuale
 
@@ -50,11 +52,12 @@ python -m pytest tests/analisi/minerali/clustering/confronto_complete_vs_ward -q
 ## Componenti principali
 
 ```text
-analisi/minerali/clustering/confronto_complete_vs_ward/stati.py
 analisi/minerali/clustering/confronto_complete_vs_ward/confronto.py
-analisi/minerali/clustering/confronto_complete_vs_ward/excel_confronto.py
-analisi/minerali/clustering/confronto_complete_vs_ward/excel_abbinamenti.py
-analisi/minerali/clustering/confronto_complete_vs_ward/grafici_interattivi.py
+analisi/comune/confronto_linkage/esecuzione.py
+analisi/comune/confronto_linkage/stati.py
+analisi/comune/confronto_linkage/excel_confronto.py
+analisi/comune/confronto_linkage/excel_abbinamenti.py
+analisi/comune/confronto_linkage/grafici_interattivi.py
 tests/analisi/minerali/clustering/confronto_complete_vs_ward/
 data/analysis/minerali/clustering_confronto/
 ```
