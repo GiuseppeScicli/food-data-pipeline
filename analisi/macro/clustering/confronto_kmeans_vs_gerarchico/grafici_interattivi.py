@@ -15,6 +15,7 @@ costruite nel browser.
 from __future__ import annotations
 
 import json
+from html import escape
 from pathlib import Path
 
 import numpy as np
@@ -31,7 +32,9 @@ from analisi.macro.clustering.kmeans.grafici_interattivi import (
     COLORE_BORDO_CENTROIDI,
     DIMENSIONE_TACCHE,
     DIMENSIONE_TITOLI_ASSI,
-    MARGINE_ASSI,
+    MARGINE_ASSI,  # noqa: F401 (riesportato: i test lo usano)
+    NOTA_VALORI_3D,
+    intervalli_assi,
     titolo_asse,
 )
 
@@ -42,8 +45,9 @@ ID_DATI = "dati-confronto"
 
 def _layout(valori, nutrienti) -> dict:
     """Assi come nel grafico 3D del k-means: stessa scala, intervalli fissi, titoli con unità."""
-    massimi = np.maximum(valori.max(axis=0), 1e-6) * MARGINE_ASSI
-    lato = float(massimi.max())
+    minimi, massimi = intervalli_assi(valori)
+    ampiezze = massimi - minimi
+    lato = float(ampiezze.max())
     assi = {
         f"{chiave}axis": {
             "title": {
@@ -52,7 +56,7 @@ def _layout(valori, nutrienti) -> dict:
             },
             "tickfont": {"color": COLORE_ASSI, "size": DIMENSIONE_TACCHE},
             "showline": True, "linecolor": COLORE_ASSI, "linewidth": 4,
-            "range": [0, float(massimi[i])],
+            "range": [float(minimi[i]), float(massimi[i])],
             "backgroundcolor": "#f7f9fa", "gridcolor": "#b9c2c8", "zerolinecolor": COLORE_ASSI,
         }
         for i, chiave in enumerate("xyz")
@@ -62,7 +66,7 @@ def _layout(valori, nutrienti) -> dict:
         "scene": {
             **assi,
             "aspectmode": "manual",
-            "aspectratio": {chiave: float(massimi[i]) / lato for i, chiave in enumerate("xyz")},
+            "aspectratio": {chiave: float(ampiezze[i]) / lato for i, chiave in enumerate("xyz")},
         },
         "uirevision": "confronto",
         "legend": {"itemsizing": "constant", "x": 0.01, "y": 0.99, "bgcolor": "rgba(255,255,255,0.8)"},
@@ -285,8 +289,10 @@ SCRIPT = """
 """
 
 
-def pagina_confronto_3d(abbinamenti: dict, valori, codici, nomi, nutrienti, percorso) -> Path:
-    """Scrive la pagina HTML autonoma e restituisce il percorso."""
+def pagina_confronto_3d(
+    abbinamenti: dict, valori, codici, nomi, nutrienti, percorso, *, nota_valori=NOTA_VALORI_3D,
+) -> Path:
+    """Scrive la pagina HTML autonoma e restituisce il percorso; ``nota_valori`` descrive i valori."""
     dati = dati_pagina(abbinamenti, valori, codici, nomi, nutrienti)
     soglia = str(SOGLIA_JACCARD_DEBOLE).replace(".", ",")
     html = f"""<!doctype html>
@@ -305,7 +311,7 @@ def pagina_confronto_3d(abbinamenti: dict, valori, codici, nomi, nutrienti, perc
       <h1>{TITOLO}</h1>
       <p>Scegli K e una coppia di cluster abbinati (assegnazione ungherese: massimo di alimenti in comune).
       Numeri e colori dei cluster sono quelli degli Excel dei due metodi. Coppia debole: Jaccard &lt; {soglia}.</p>
-      <p>Valori in g per 100 g di parte edibile, non standardizzati; stessa scala sui tre assi.
+      <p>{escape(nota_valori)}
       Trascina per ruotare, rotella per lo zoom, passa sui punti per i dettagli.</p>
     </header>
     <div class="controllo">

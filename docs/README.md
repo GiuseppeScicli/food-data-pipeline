@@ -22,7 +22,7 @@ gli strumenti di test (pytest, pytest-cov).
 - [Database alimentare](database/README.md)
 - [Stato di cottura degli alimenti](../data_cottura/README.md)
 - [Chiavi degli alimenti](../chiavi/README.md)
-- [Analisi dei macronutrienti](analisi_macronutrienti/README.md): [clustering gerarchico](analisi_macronutrienti/clustering_gerarchico/README.md), [PCA](analisi_macronutrienti/pca/README.md), [k-means](analisi_macronutrienti/kmeans/README.md), [confronto k-means vs gerarchico](analisi_macronutrienti/confronto_kmeans_gerarchico/README.md)
+- [Analisi dei macronutrienti](analisi_macronutrienti/README.md): [clustering gerarchico](analisi_macronutrienti/clustering_gerarchico/README.md), [PCA](analisi_macronutrienti/pca/README.md), [k-means](analisi_macronutrienti/kmeans/README.md), [confronto k-means vs gerarchico](analisi_macronutrienti/confronto_kmeans_gerarchico/README.md), [analisi standardizzate](analisi_macronutrienti/standardizzato/README.md)
 - [Analisi dei minerali](analisi_minerali/README.md): [PCA](analisi_minerali/pca/README.md), [clustering gerarchico](analisi_minerali/clustering_gerarchico/README.md), [confronto complete vs ward](analisi_minerali/confronto_complete_ward/README.md)
 - [Analisi degli aminoacidi essenziali](analisi_aminoacidi/README.md): [PCA](analisi_aminoacidi/pca/README.md), [clustering gerarchico](analisi_aminoacidi/clustering_gerarchico/README.md), [confronto complete vs ward](analisi_aminoacidi/confronto_complete_ward/README.md)
 - [Analisi delle vitamine](analisi_vitamine/README.md): [PCA](analisi_vitamine/pca/README.md), [clustering gerarchico](analisi_vitamine/clustering_gerarchico/README.md), [confronto complete vs ward](analisi_vitamine/confronto_complete_ward/README.md)

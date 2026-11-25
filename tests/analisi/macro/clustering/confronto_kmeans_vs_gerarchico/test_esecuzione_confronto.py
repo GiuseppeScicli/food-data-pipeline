@@ -168,9 +168,9 @@ def test_pagina_3d_limitata_a_k_max_3d(dati, tmp_path, monkeypatch):
     k_mostrati = []
     originale = modulo.pagina_confronto_3d
 
-    def spia(abbinamenti, *argomenti):
+    def spia(abbinamenti, *argomenti, **opzioni):
         k_mostrati.extend(sorted(abbinamenti))
-        return originale(abbinamenti, *argomenti)
+        return originale(abbinamenti, *argomenti, **opzioni)
 
     monkeypatch.setattr(modulo, "pagina_confronto_3d", spia)
     riepilogo = _esegui(dati, tmp_path)

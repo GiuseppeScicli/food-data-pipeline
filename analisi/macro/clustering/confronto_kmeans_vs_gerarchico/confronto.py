@@ -82,6 +82,7 @@ from analisi.macro.clustering.kmeans.calcolo import (
     RANDOM_STATE,
 )
 from analisi.macro.clustering.kmeans.clustering_kmeans import CARTELLA_BASE_OUTPUT as CARTELLA_KMEANS
+from analisi.macro.clustering.kmeans.grafici_interattivi import NOTA_VALORI_3D
 
 
 RADICE_PROGETTO = Path(__file__).resolve().parents[4]
@@ -95,6 +96,7 @@ K_MAX_PREDEFINITO = K_MAX_EXCEL
 CSV_COINCIDE = "coincide"
 CSV_ASSENTE = "assente"
 CONTROLLO_NON_RICHIESTO = "non_richiesto"
+DESCRIZIONE_VALORI_PREDEFINITA = "valori non standardizzati"
 
 
 def k_max_3d(k_max) -> int:
@@ -177,8 +179,15 @@ def partizioni_per_k(
 def esegui_confronto(
     dati: DatiMacronutrienti, cartella_output, *, k_min=K_MIN_PREDEFINITO, k_max=K_MAX_PREDEFINITO,
     csv_kmeans=None, csv_gerarchico=None, n_init=N_INIT, random_state=RANDOM_STATE,
+    descrizione_valori=DESCRIZIONE_VALORI_PREDEFINITA, nota_3d=NOTA_VALORI_3D,
+    riepilogo_aggiuntivo=None,
 ) -> dict:
     """Esegue il confronto e salva i due Excel, i due grafici e il riepilogo.
+
+    I due metodi lavorano sulle colonne dei nutrienti di ``dati.valori`` così come
+    sono: per il confronto standardizzato si passano i valori già standardizzati,
+    con ``descrizione_valori`` (metadati dell'Excel), ``nota_3d`` (pagina 3D) e
+    ``riepilogo_aggiuntivo`` (chiavi in più nel riepilogo) che lo dichiarano.
 
     Restituisce il riepilogo scritto in ``riepilogo.json``, scritto anche in caso
     di errore con stato ``non_eseguito`` o ``fallito``. Excel e grafici sono
@@ -207,6 +216,7 @@ def esegui_confronto(
         "csv_kmeans": None if csv_kmeans is None else str(csv_kmeans),
         "csv_gerarchico": None if csv_gerarchico is None else str(csv_gerarchico),
         "percorsi": {nome: str(p) for nome, p in percorsi.items()},
+        **(riepilogo_aggiuntivo or {}),
     }
 
     def chiudi(stato, motivo=None):
@@ -255,10 +265,10 @@ def esegui_confronto(
             "Commit Git": riepilogo["commit_git"],
             "K confrontati": f"da {k_min} a {k_max}",
             "Alimenti confrontati": len(dati.valori),
-            "Gerarchico": f"linkage {METODO_GERARCHICO}, distanza euclidea, valori non standardizzati",
+            "Gerarchico": f"linkage {METODO_GERARCHICO}, distanza euclidea, {descrizione_valori}",
             "K-means": (
                 f"init {INIT}, n_init {n_init}, max_iter {MAX_ITER}, random_state {random_state}, "
-                "distanza euclidea, valori non standardizzati"
+                f"distanza euclidea, {descrizione_valori}"
             ),
             "Variabili": ", ".join(c for c in dati.valori.columns if c not in ("codice_alimento", "nome_alimento")),
             "ARI": riepilogo["indici"]["ari"],
@@ -300,6 +310,7 @@ def esegui_confronto(
             pagina_confronto_3d(
                 abbinamenti_3d, valori, dati.valori["codice_alimento"].astype(str).tolist(),
                 dati.valori["nome_alimento"].tolist(), nutrienti, percorsi["html_3d"],
+                nota_valori=nota_3d,
             )
         else:
             riepilogo["percorsi"]["html_3d"] = None

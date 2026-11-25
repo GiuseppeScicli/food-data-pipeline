@@ -21,11 +21,24 @@ MARGINE_ASSI = 1.05
 COLORE_ASSI = "#000000"
 DIMENSIONE_TITOLI_ASSI = 15
 DIMENSIONE_TACCHE = 12
+NOTA_VALORI_3D = "Valori in g per 100 g di parte edibile, non standardizzati; stessa scala sui tre assi."
 
 
 def titolo_asse(nutriente: str) -> str:
     """Nome del nutriente con l'unità esplicita: "Proteine (g)" → "Proteine (g/100 g)"."""
     return nutriente.replace(" (g)", " (g/100 g)")
+
+
+def intervalli_assi(valori) -> tuple[np.ndarray, np.ndarray]:
+    """(minimi, massimi) degli assi 3D con un margine del 5 %.
+
+    Con valori non negativi il minimo è 0, come per i grammi; con valori negativi
+    (per esempio standardizzati) l'asse scende fino al minimo con lo stesso margine.
+    """
+    valori = np.asarray(valori, dtype=float)
+    massimi = np.maximum(valori.max(axis=0), 1e-6) * MARGINE_ASSI
+    minimi = np.minimum(valori.min(axis=0) * MARGINE_ASSI, 0.0)
+    return minimi, massimi
 
 
 def _numero(valore) -> str:
@@ -40,12 +53,14 @@ def _testo_hover(codice, nome, numero_cluster, valori, nutrienti) -> str:
 
 def grafico_3d_partizioni(
     voci, valori, codici, nomi, nutrienti, percorso, *,
-    titolo="Clustering k-means dei macronutrienti",
+    titolo="Clustering k-means dei macronutrienti", nota_valori=NOTA_VALORI_3D,
 ) -> tuple[go.Figure, Path]:
     """Salva l'HTML con una partizione per voce (chiavi ``numero_cluster``, ``etichette``, ``centroidi``).
 
     ``valori`` ha una riga per alimento e una colonna per ciascuno dei tre
     ``nutrienti``. Il file HTML contiene plotly.js e funziona senza connessione.
+    Gli assi partono da 0 se i valori sono tutti non negativi (grammi), altrimenti
+    dal minimo (valori standardizzati); ``nota_valori`` descrive i valori nella nota.
     """
     valori = np.asarray(valori, dtype=float)
     codici = list(codici)
@@ -111,8 +126,9 @@ def grafico_3d_partizioni(
             "args": [{"visible": visibili}, {"title.text": f"{titolo} — K = {voce['numero_cluster']}"}],
         })
 
-    massimi = np.maximum(valori.max(axis=0), 1e-6) * MARGINE_ASSI
-    lato = float(massimi.max())
+    minimi, massimi = intervalli_assi(valori)
+    ampiezze = massimi - minimi
+    lato = float(ampiezze.max())
     assi = {
         f"{chiave}axis": {
             "title": {
@@ -121,7 +137,7 @@ def grafico_3d_partizioni(
             },
             "tickfont": {"color": COLORE_ASSI, "size": DIMENSIONE_TACCHE},
             "showline": True, "linecolor": COLORE_ASSI, "linewidth": 4,
-            "range": [0, float(massimi[i])],
+            "range": [float(minimi[i]), float(massimi[i])],
             "backgroundcolor": "#f7f9fa", "gridcolor": "#b9c2c8", "zerolinecolor": COLORE_ASSI,
         }
         for i, chiave in enumerate("xyz")
@@ -132,7 +148,7 @@ def grafico_3d_partizioni(
         scene={
             **assi,
             "aspectmode": "manual",
-            "aspectratio": {chiave: float(massimi[i]) / lato for i, chiave in enumerate("xyz")},
+            "aspectratio": {chiave: float(ampiezze[i]) / lato for i, chiave in enumerate("xyz")},
         },
         uirevision="kmeans",
         legend={"title": {"text": "Cluster (clic: nascondi, doppio clic: isola)"},
@@ -144,7 +160,7 @@ def grafico_3d_partizioni(
         margin={"l": 0, "r": 0, "t": 60, "b": 190},
         annotations=[{
             "text": (
-                "Valori in g per 100 g di parte edibile, non standardizzati; stessa scala sui tre assi. "
+                f"{nota_valori} "
                 "Rombi bordati: centroidi.<br>Numeri e colori dei cluster seguono K − 1 "
                 "(massima sovrapposizione degli alimenti); il cluster nuovo prende il numero K.<br>"
                 "Trascina per ruotare, rotella per lo zoom, passa sui punti per i dettagli."
