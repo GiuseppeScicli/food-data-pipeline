@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Grafici interattivi generati dalle analisi: esclusi dalle statistiche dei linguaggi di GitHub
+data/analysis/**/*.html linguist-generated=true
