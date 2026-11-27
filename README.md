@@ -13,8 +13,8 @@ verifica della stabilità ed embedding testuali.
 `SciPy` · `Plotly` · `Ollama` · `pytest`
 
 📊 **Presentazione del progetto:**
-[italiano (PDF)](presentazione_progetto/Food%20Data%20Pipeline%20%E2%80%93%20Analisi%20statistica%20delle%20tabelle%20di%20composizione%20degli%20alimenti%20CREA.pdf) ·
-[English (PDF)](presentazione_progetto/Food%20Data%20Pipeline%20%E2%80%93%20Statistical%20Analysis%20of%20CREA%20Food%20Composition%20Tables%20%E2%80%93%20EN%20images.pdf)
+[italiano (PDF)](presentazione_progetto/presentazione-it.pdf) ·
+[English (PDF)](presentazione_progetto/presentation-en.pdf)
 
 ---
 
