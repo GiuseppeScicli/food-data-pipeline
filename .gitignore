@@ -196,3 +196,5 @@ cython_debug/
 # Presentazioni: si versionano solo i PDF, non i sorgenti PowerPoint
 /presentazione_progetto/*.pptx
 /presentazione_progetto/~$*
+# Grafici in inglese rigenerati per la presentazione (non versionati)
+/presentazione_progetto/img_en/
