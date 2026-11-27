@@ -237,6 +237,19 @@ statistica a scopo di studio e non è affiliato al CREA né da esso approvato.
 Per qualsiasi uso dei dati fare riferimento alla fonte originale e alle sue
 condizioni d'uso.
 
+## Licenza
+
+| Cosa | Licenza |
+|---|---|
+| Codice sorgente | [MIT](LICENSE) |
+| Analisi, documentazione e presentazioni (`docs/`, `data/analysis/`, `data/chiavi/`, `data/classificazioni/`, `presentazione_progetto/`) | [CC BY 4.0](LICENSE-CC-BY-4.0.md) |
+| Dati nutrizionali di origine | Condizioni d'uso del CREA |
+
+La licenza CC BY 4.0 copre il contributo originale dell'autore; i valori
+nutrizionali restano del CREA anche quando compaiono nei risultati. Chi
+riutilizza le analisi deve citare sia l'autore sia il CREA (vedi
+[come citare](LICENSE-CC-BY-4.0.md#come-citare)).
+
 ## Autore
 
-**Giuseppe Scicli** · [github.com/Giuse13](https://github.com/Giuse13)
+**Giuseppe Scicli** · [github.com/GiuseppeScicli](https://github.com/GiuseppeScicli)
