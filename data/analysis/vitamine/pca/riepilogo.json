@@ -1,0 +1,435 @@
+{
+  "stato": "completato",
+  "motivo": null,
+  "tipo_analisi": "analisi delle componenti principali (PCA) su dati standardizzati",
+  "eseguito_il": "2026-11-25T16:31:55+00:00",
+  "implementazione": "sklearn.decomposition.PCA (scikit-learn 1.9.1), svd_solver='full'",
+  "standardizzato": true,
+  "centrato": true,
+  "metodo_standardizzazione": "(x − media) / deviazione standard con denominatore n − 1",
+  "unita": "mg per 100 g di parte edibile (Vitamina A retinolo equivalente in µg per 100 g) (prima della standardizzazione)",
+  "variabili": [
+    "Tiamina (mg)",
+    "Riboflavina (mg)",
+    "Niacina (mg)",
+    "Vitamina A retinolo equivalente (μg)",
+    "Vitamina C (mg)"
+  ],
+  "valore_tracce": 0.0001,
+  "imputazione": "nessuna: alimenti con una vitamina mancante esclusi",
+  "numero_alimenti_anagrafica": 900,
+  "numero_alimenti_cotti_esclusi": 121,
+  "numero_alimenti_non_cotti": 779,
+  "numero_alimenti_esclusi_per_dati": 346,
+  "numero_alimenti_utilizzati": 433,
+  "esclusi_per_motivo": {
+    "riga_nutriente_assente": 698,
+    "corpovitamine_assente": 72
+  },
+  "alimenti_esclusi_per_motivo": {
+    "riga_nutriente_assente": 274,
+    "corpovitamine_assente": 72
+  },
+  "valori_mancanti_per_vitamina": {
+    "Tiamina (mg)": 155,
+    "Riboflavina (mg)": 158,
+    "Niacina (mg)": 207,
+    "Vitamina A retinolo equivalente (μg)": 151,
+    "Vitamina C (mg)": 27
+  },
+  "alimenti_con_tracce_per_vitamina": {
+    "Tiamina (mg)": 11,
+    "Riboflavina (mg)": 3,
+    "Niacina (mg)": 6,
+    "Vitamina A retinolo equivalente (μg)": 94,
+    "Vitamina C (mg)": 51
+  },
+  "alimenti_solo_tracce": {
+    "numero": 0,
+    "nota": "alimenti inclusi con tutte le vitamine in tracce (0.0001 ciascuna): hanno tutti lo stesso profilo",
+    "alimenti": []
+  },
+  "alimenti_utilizzati_per_categoria": {
+    "Alimenti Etnici": 7,
+    "Bevande alcoliche": 7,
+    "Carni fresche": 33,
+    "Carni trasformate e conservate": 33,
+    "Cereali e derivati": 38,
+    "Dolci": 15,
+    "Formaggi e latticini": 20,
+    "Frattaglie": 8,
+    "Frutta": 56,
+    "Frutta secca a guscio e semi oleaginosi": 13,
+    "Latte e yogurt": 12,
+    "Legumi": 13,
+    "Oli e grassi": 17,
+    "Prodotti della pesca": 45,
+    "Prodotti vari": 15,
+    "Ricette Italiane": 27,
+    "Uova": 7,
+    "Verdure e ortaggi": 67
+  },
+  "percorsi": {
+    "csv_punteggi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\pca\\punteggi.csv",
+    "csv_componenti": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\pca\\componenti.csv",
+    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\pca\\errori.json",
+    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\pca\\riepilogo.json",
+    "grafici": {
+      "biplot": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\pca\\grafici\\biplot_pc1_pc2.png",
+      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\pca\\grafici\\varianza_spiegata.png",
+      "biplot_3d": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\pca\\grafici\\biplot_3d_pc1_pc2_pc3.html"
+    }
+  },
+  "statistiche_descrittive": {
+    "Tiamina (mg)": {
+      "media": 0.15531431870669749,
+      "mediana": 0.08,
+      "deviazione_standard": 0.22604306236754987,
+      "minimo": 0.0,
+      "massimo": 2.44,
+      "quota_varianza_non_standardizzata": 1.8342352356096985e-08,
+      "alimenti_con_valore_zero": 33,
+      "alimenti_con_tracce": 11
+    },
+    "Riboflavina (mg)": {
+      "media": 0.19258729792147805,
+      "mediana": 0.11,
+      "deviazione_standard": 0.3606090125159494,
+      "minimo": 0.0,
+      "massimo": 3.3,
+      "quota_varianza_non_standardizzata": 4.668160940807057e-08,
+      "alimenti_con_valore_zero": 30,
+      "alimenti_con_tracce": 3
+    },
+    "Niacina (mg)": {
+      "media": 2.279539491916859,
+      "mediana": 1.0,
+      "deviazione_standard": 3.0521086260744514,
+      "minimo": 0.0,
+      "massimo": 29.6,
+      "quota_varianza_non_standardizzata": 3.344049056923537e-06,
+      "alimenti_con_valore_zero": 33,
+      "alimenti_con_tracce": 6
+    },
+    "Vitamina A retinolo equivalente (μg)": {
+      "media": 271.90764295612007,
+      "mediana": 8.0,
+      "deviazione_standard": 1668.7839864710725,
+      "minimo": 0.0,
+      "massimo": 18000.0,
+      "quota_varianza_non_standardizzata": 0.9997074177126152,
+      "alimenti_con_valore_zero": 84,
+      "alimenti_con_tracce": 94
+    },
+    "Vitamina C (mg)": {
+      "media": 10.17322193995381,
+      "mediana": 0.0001,
+      "deviazione_standard": 28.381980519710982,
+      "minimo": 0.0,
+      "massimo": 243.0,
+      "quota_varianza_non_standardizzata": 0.0002891732143661291,
+      "alimenti_con_valore_zero": 198,
+      "alimenti_con_tracce": 51
+    }
+  },
+  "standardizzazione": {
+    "Tiamina (mg)": {
+      "media": 0.15531431870669749,
+      "deviazione_standard": 0.22604306236754987
+    },
+    "Riboflavina (mg)": {
+      "media": 0.19258729792147805,
+      "deviazione_standard": 0.3606090125159494
+    },
+    "Niacina (mg)": {
+      "media": 2.279539491916859,
+      "deviazione_standard": 3.0521086260744514
+    },
+    "Vitamina A retinolo equivalente (μg)": {
+      "media": 271.90764295612007,
+      "deviazione_standard": 1668.7839864710725
+    },
+    "Vitamina C (mg)": {
+      "media": 10.17322193995381,
+      "deviazione_standard": 28.381980519710982
+    }
+  },
+  "matrice_correlazione": {
+    "Tiamina (mg)": {
+      "Tiamina (mg)": 1.0,
+      "Riboflavina (mg)": 0.2392486557689796,
+      "Niacina (mg)": 0.4077831658668514,
+      "Vitamina A retinolo equivalente (μg)": 0.03563387217741993,
+      "Vitamina C (mg)": -0.11605304124982291
+    },
+    "Riboflavina (mg)": {
+      "Tiamina (mg)": 0.23924865576897963,
+      "Riboflavina (mg)": 1.0,
+      "Niacina (mg)": 0.41931246782053155,
+      "Vitamina A retinolo equivalente (μg)": 0.6622962139934561,
+      "Vitamina C (mg)": 0.01689154831933256
+    },
+    "Niacina (mg)": {
+      "Tiamina (mg)": 0.4077831658668515,
+      "Riboflavina (mg)": 0.4193124678205316,
+      "Niacina (mg)": 1.0,
+      "Vitamina A retinolo equivalente (μg)": 0.27860141358284873,
+      "Vitamina C (mg)": -0.10295635244274007
+    },
+    "Vitamina A retinolo equivalente (μg)": {
+      "Tiamina (mg)": 0.03563387217741993,
+      "Riboflavina (mg)": 0.6622962139934561,
+      "Niacina (mg)": 0.27860141358284873,
+      "Vitamina A retinolo equivalente (μg)": 0.9999999999999999,
+      "Vitamina C (mg)": 0.07698284170315384
+    },
+    "Vitamina C (mg)": {
+      "Tiamina (mg)": -0.11605304124982291,
+      "Riboflavina (mg)": 0.016891548319332563,
+      "Niacina (mg)": -0.10295635244274005,
+      "Vitamina A retinolo equivalente (μg)": 0.07698284170315384,
+      "Vitamina C (mg)": 1.0
+    }
+  },
+  "risultati": {
+    "varianza_totale": 5.0,
+    "nota_varianza": "dati standardizzati: la varianza totale è il numero di variabili e la varianza spiegata di una componente è il suo autovalore della matrice di correlazione (criterio di Kaiser: autovalore > 1)",
+    "scomposizione_varianza_verificata": true,
+    "scarto_scomposizione_varianza": 1.7763568394002505e-15,
+    "componenti": {
+      "PC1": {
+        "varianza_spiegata": 2.064614856461555,
+        "percentuale_varianza_spiegata": 41.29229712923109,
+        "percentuale_varianza_cumulata": 41.29229712923109,
+        "loadings": {
+          "Tiamina (mg)": 0.34990489024962856,
+          "Riboflavina (mg)": 0.5966285651998663,
+          "Niacina (mg)": 0.5070997763253713,
+          "Vitamina A retinolo equivalente (μg)": 0.512638754254333,
+          "Vitamina C (mg)": -0.04064784685895114
+        },
+        "correlazioni_variabili": {
+          "Tiamina (mg)": 0.5027702090321573,
+          "Riboflavina (mg)": 0.8572817265460076,
+          "Niacina (mg)": 0.7286398894321763,
+          "Vitamina A retinolo equivalente (μg)": 0.7365987181561242,
+          "Vitamina C (mg)": -0.058405946962908094
+        }
+      },
+      "PC2": {
+        "varianza_spiegata": 1.2186000375280983,
+        "percentuale_varianza_spiegata": 24.372000750561956,
+        "percentuale_varianza_cumulata": 65.66429787979304,
+        "loadings": {
+          "Tiamina (mg)": -0.5462247187438617,
+          "Riboflavina (mg)": 0.2301156266103943,
+          "Niacina (mg)": -0.29498661914546775,
+          "Vitamina A retinolo equivalente (μg)": 0.44464680938028517,
+          "Vitamina C (mg)": 0.6032888731411797
+        },
+        "correlazioni_variabili": {
+          "Tiamina (mg)": -0.6029786613834135,
+          "Riboflavina (mg)": 0.25402514338060656,
+          "Niacina (mg)": -0.32563637388545374,
+          "Vitamina A retinolo equivalente (μg)": 0.4908465851291047,
+          "Vitamina C (mg)": 0.6659719061977447
+        }
+      },
+      "PC3": {
+        "varianza_spiegata": 0.8744505065008233,
+        "percentuale_varianza_spiegata": 17.48901013001646,
+        "percentuale_varianza_cumulata": 83.1533080098095,
+        "loadings": {
+          "Tiamina (mg)": 0.4843676592012351,
+          "Riboflavina (mg)": -0.14198435363090642,
+          "Niacina (mg)": 0.1849286507354117,
+          "Vitamina A retinolo equivalente (μg)": -0.28537687281230584,
+          "Vitamina C (mg)": 0.793466980185678
+        },
+        "correlazioni_variabili": {
+          "Tiamina (mg)": 0.452942168311977,
+          "Riboflavina (mg)": -0.13277249167711008,
+          "Niacina (mg)": 0.17293058786219653,
+          "Vitamina A retinolo equivalente (μg)": -0.26686178794607573,
+          "Vitamina C (mg)": 0.7419873058451733
+        }
+      },
+      "PC4": {
+        "varianza_spiegata": 0.5379181244457862,
+        "percentuale_varianza_spiegata": 10.75836248891572,
+        "percentuale_varianza_cumulata": 93.91167049872521,
+        "loadings": {
+          "Tiamina (mg)": -0.5613607964540662,
+          "Riboflavina (mg)": -0.19755170497414193,
+          "Niacina (mg)": 0.785039983539494,
+          "Vitamina A retinolo equivalente (μg)": -0.15812748624604006,
+          "Vitamina C (mg)": 0.06749298040600708
+        },
+        "correlazioni_variabili": {
+          "Tiamina (mg)": -0.4117182976875172,
+          "Riboflavina (mg)": -0.14489015298359137,
+          "Niacina (mg)": 0.5757711042188255,
+          "Vitamina A retinolo equivalente (μg)": -0.11597528695638633,
+          "Vitamina C (mg)": 0.04950131034113276
+        }
+      },
+      "PC5": {
+        "varianza_spiegata": 0.3044164750637385,
+        "percentuale_varianza_spiegata": 6.088329501274767,
+        "percentuale_varianza_cumulata": 99.99999999999999,
+        "loadings": {
+          "Tiamina (mg)": -0.1716599875828896,
+          "Riboflavina (mg)": 0.7293112646621319,
+          "Niacina (mg)": -0.07311860062512529,
+          "Vitamina A retinolo equivalente (μg)": -0.6580626574285122,
+          "Vitamina C (mg)": 0.015656852835492927
+        },
+        "correlazioni_variabili": {
+          "Tiamina (mg)": -0.09471159559508238,
+          "Riboflavina (mg)": 0.402389831982622,
+          "Niacina (mg)": -0.04034242009682796,
+          "Vitamina A retinolo equivalente (μg)": -0.36307916110327687,
+          "Vitamina C (mg)": 0.008638504143727044
+        }
+      }
+    }
+  },
+  "biplot": {
+    "componenti": [
+      "PC1",
+      "PC2"
+    ],
+    "fattore_scala_frecce": 15.650983240196549,
+    "regola_fattore": "la freccia più lunga è il 80% della distanza dall'origine dell'alimento più lontano",
+    "regola_etichette": "i 10 gruppi più lontani dall'origine nel piano PC1–PC2; un alimento entra nel gruppo se dista dal capofila al più il 3% della distanza massima dall'origine; un'etichetta senza spazio libero è omessa (etichettato = false)",
+    "gruppi_etichettati": [
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "115320",
+            "nome_alimento": "Fegato di bovini",
+            "PC1": 12.12285010686659,
+            "PC2": 5.41217084762709
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "115370",
+            "nome_alimento": "Fegato di suini",
+            "PC1": 11.987727931645447,
+            "PC2": 4.60296571226275
+          },
+          {
+            "codice_alimento": "115350",
+            "nome_alimento": "Fegato di ovini",
+            "PC1": 11.776361223178847,
+            "PC2": 4.742601164983715
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "115340",
+            "nome_alimento": "Fegato di equini",
+            "PC1": 10.001124780259426,
+            "PC2": 3.4447885687967705
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "000330",
+            "nome_alimento": "Germe di frumento",
+            "PC1": 4.812692846885617,
+            "PC2": -5.919435488326857
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "000150",
+            "nome_alimento": "Crusca di frumento",
+            "PC1": 5.884817558566874,
+            "PC2": -4.597460826531551
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "194000",
+            "nome_alimento": "Olio di fegato di merluzzo",
+            "PC1": 4.522720111906376,
+            "PC2": 4.9801336156942595
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "007560",
+            "nome_alimento": "Guava, fresca",
+            "PC1": -1.0508153760814758,
+            "PC2": 5.227491883582521
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "503100",
+            "nome_alimento": "Lievito di birra, compresso",
+            "PC1": 4.683075108330484,
+            "PC2": -1.561211428122572
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "006830",
+            "nome_alimento": "Peperoncini piccanti, freschi",
+            "PC1": -0.06330015965996151,
+            "PC2": 4.910569550175182
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "007770",
+            "nome_alimento": "Ribes, freschi",
+            "PC1": -1.092412667578376,
+            "PC2": 4.37658007934234
+          }
+        ]
+      }
+    ]
+  },
+  "biplot_3d": {
+    "creato": true,
+    "componenti": [
+      "PC1",
+      "PC2",
+      "PC3"
+    ],
+    "fattore_scala_frecce": 10.835407814588676,
+    "regola_fattore": "la freccia più lunga è il 80% della distanza dall'origine dell'alimento più lontano, nello spazio PC1–PC2–PC3",
+    "percorso": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\pca\\grafici\\biplot_3d_pc1_pc2_pc3.html"
+  }
+}

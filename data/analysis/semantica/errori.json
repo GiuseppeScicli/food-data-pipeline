@@ -1,0 +1,22 @@
+{
+  "numero_chiavi_escluse": 1,
+  "numero_alimenti_delle_chiavi_escluse": 1,
+  "conteggio_per_motivo": {
+    "descrizione_assente": 1
+  },
+  "descrizione_motivi": {
+    "descrizione_assente": "la chiave non ha una descrizione del sapore",
+    "nome_non_valido": "il nome della chiave è vuoto",
+    "spazi_ai_bordi": "nome o descrizione hanno spazi all'inizio o alla fine",
+    "carattere_non_valido": "nome o descrizione contengono il carattere di sostituzione U+FFFD"
+  },
+  "escluse": [
+    {
+      "id_chiave": 114,
+      "nome": "Dolce verde",
+      "numero_alimenti": 1,
+      "motivo": "descrizione_assente",
+      "descrizione_motivo": "la chiave non ha una descrizione del sapore"
+    }
+  ]
+}

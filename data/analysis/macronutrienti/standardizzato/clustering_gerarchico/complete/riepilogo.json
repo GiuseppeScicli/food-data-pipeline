@@ -1,0 +1,115 @@
+{
+  "stato": "completato",
+  "motivo": null,
+  "tipo_clustering": "gerarchico agglomerativo",
+  "eseguito_il": "2026-11-25T21:04:25+00:00",
+  "metodo_linkage": "complete",
+  "metrica": "euclidea",
+  "standardizzato": true,
+  "metodo_standardizzazione": "(x − media) / deviazione standard con denominatore n − 1",
+  "unita": "g per 100 g di parte edibile (prima della standardizzazione)",
+  "nutrienti": [
+    "Proteine (g)",
+    "Lipidi (g)",
+    "Carboidrati disponibili (g)"
+  ],
+  "valore_tracce": 0.0001,
+  "imputazione": "nessuna: alimenti con un valore problematico esclusi",
+  "numero_alimenti_anagrafica": 900,
+  "numero_alimenti_cotti_esclusi": 121,
+  "numero_alimenti_non_cotti": 779,
+  "categorie_escluse": [
+    "Bevande alcoliche"
+  ],
+  "numero_alimenti_esclusi_per_categoria": {
+    "Bevande alcoliche": 13
+  },
+  "numero_alimenti_esclusi_per_dati": 0,
+  "numero_alimenti_utilizzati": 766,
+  "esclusi_per_motivo": {},
+  "alimenti_esclusi_per_motivo": {},
+  "alimenti_utilizzati_per_categoria": {
+    "Alimenti Etnici": 17,
+    "Carni fresche": 63,
+    "Carni trasformate e conservate": 54,
+    "Cereali e derivati": 71,
+    "Dolci": 42,
+    "Fast-food a base di carne": 7,
+    "Formaggi e latticini": 47,
+    "Frattaglie": 21,
+    "Frutta": 94,
+    "Frutta secca a guscio e semi oleaginosi": 18,
+    "Latte e yogurt": 26,
+    "Legumi": 24,
+    "Oli e grassi": 22,
+    "Prodotti della pesca": 81,
+    "Prodotti vari": 21,
+    "Ricette Italiane": 51,
+    "Uova": 10,
+    "Verdure e ortaggi": 97
+  },
+  "statistiche_descrittive": {
+    "Proteine (g)": {
+      "media": 11.167624281984335,
+      "mediana": 9.0,
+      "deviazione_standard": 10.020651395515278,
+      "minimo": 0.0,
+      "massimo": 86.5,
+      "quota_varianza_non_standardizzata": 0.0959195574215099,
+      "alimenti_con_valore_zero": 19,
+      "alimenti_con_tracce": 2
+    },
+    "Lipidi (g)": {
+      "media": 11.679376370757183,
+      "mediana": 4.1,
+      "deviazione_standard": 19.185345727543943,
+      "minimo": 0.0,
+      "massimo": 99.9,
+      "quota_varianza_non_standardizzata": 0.3516045754793089,
+      "alimenti_con_valore_zero": 17,
+      "alimenti_con_tracce": 23
+    },
+    "Carboidrati disponibili (g)": {
+      "media": 15.958996475195823,
+      "mediana": 3.7,
+      "deviazione_standard": 24.049111000451823,
+      "minimo": 0.0,
+      "massimo": 104.5,
+      "quota_varianza_non_standardizzata": 0.5524758670991812,
+      "alimenti_con_valore_zero": 119,
+      "alimenti_con_tracce": 13
+    }
+  },
+  "standardizzazione": {
+    "Proteine (g)": {
+      "media": 11.167624281984335,
+      "deviazione_standard": 10.020651395515278
+    },
+    "Lipidi (g)": {
+      "media": 11.679376370757183,
+      "deviazione_standard": 19.185345727543943
+    },
+    "Carboidrati disponibili (g)": {
+      "media": 15.958996475195823,
+      "deviazione_standard": 24.049111000451823
+    }
+  },
+  "percorsi": {
+    "csv_fusioni": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\fusioni_clustering.csv",
+    "csv_valori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\valori_alimenti.csv",
+    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\errori.json",
+    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\riepilogo.json",
+    "dendrogrammi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\dendrogrammi",
+    "grafici": {
+      "distanze": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\grafici\\indicatori_distanze.png",
+      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\grafici\\indicatori_varianza.png",
+      "bilanciamento": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\grafici\\indicatori_bilanciamento.png"
+    }
+  },
+  "varianza_totale": 2.996083550913838,
+  "nota_varianza": "varianze calcolate sui valori standardizzati (divisore n, come negli indicatori del clustering in grammi): la varianza totale è (n − 1) / n × numero di nutrienti",
+  "scomposizione_varianza_verificata": true,
+  "scarto_massimo_scomposizione_varianza": 3.552713678800501e-15,
+  "numero_fusioni": 765,
+  "numero_dendrogrammi": 64
+}

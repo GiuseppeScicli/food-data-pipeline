@@ -1,0 +1,722 @@
+{
+  "stato": "completato",
+  "motivo": null,
+  "tipo_analisi": "analisi delle componenti principali (PCA) su dati standardizzati",
+  "eseguito_il": "2026-11-25T17:07:52+00:00",
+  "implementazione": "sklearn.decomposition.PCA (scikit-learn 1.9.1), svd_solver='full'",
+  "standardizzato": true,
+  "centrato": true,
+  "metodo_standardizzazione": "(x − media) / deviazione standard con denominatore n − 1",
+  "unita": "g per 100 g di proteine (prima della standardizzazione)",
+  "variabili": [
+    "Istidina",
+    "Isoleucina",
+    "Leucina",
+    "Lisina",
+    "Treonina",
+    "Triptofano",
+    "Valina",
+    "Metionina + Cistina",
+    "Fenilalanina + Tirosina"
+  ],
+  "valore_tracce": 0.0001,
+  "imputazione": "nessuna: alimenti con una componente mancante esclusi",
+  "numero_alimenti_anagrafica": 900,
+  "numero_alimenti_cotti_esclusi": 121,
+  "numero_alimenti_non_cotti": 779,
+  "categorie_escluse": [
+    "Bevande alcoliche"
+  ],
+  "numero_alimenti_esclusi_per_categoria": {
+    "Bevande alcoliche": 13
+  },
+  "numero_alimenti_esclusi_per_dati": 624,
+  "numero_alimenti_utilizzati": 142,
+  "esclusi_per_motivo": {
+    "corpoaminoacidi_assente": 587,
+    "riga_nutriente_assente": 54
+  },
+  "alimenti_esclusi_per_motivo": {
+    "corpoaminoacidi_assente": 587,
+    "riga_nutriente_assente": 37
+  },
+  "valori_mancanti_per_aminoacido": {
+    "Triptofano": 10,
+    "Cistina": 12,
+    "Lisina": 16,
+    "Istidina": 8,
+    "Tirosina": 5,
+    "Metionina": 3
+  },
+  "alimenti_con_tracce_per_aminoacido": {
+    "Istidina": 0,
+    "Isoleucina": 0,
+    "Leucina": 0,
+    "Lisina": 0,
+    "Treonina": 0,
+    "Triptofano": 0,
+    "Valina": 0,
+    "Metionina": 0,
+    "Cistina": 0,
+    "Fenilalanina": 0,
+    "Tirosina": 0
+  },
+  "alimenti_solo_tracce": {
+    "numero": 0,
+    "nota": "alimenti inclusi con tutte le componenti in tracce (0.0001 ciascuna, 0.0002 nelle somme di due componenti): hanno tutti lo stesso profilo",
+    "alimenti": []
+  },
+  "alimenti_utilizzati_per_categoria": {
+    "Carni fresche": 36,
+    "Carni trasformate e conservate": 9,
+    "Cereali e derivati": 19,
+    "Dolci": 3,
+    "Formaggi e latticini": 11,
+    "Frattaglie": 3,
+    "Frutta": 4,
+    "Frutta secca a guscio e semi oleaginosi": 10,
+    "Latte e yogurt": 3,
+    "Legumi": 14,
+    "Prodotti della pesca": 13,
+    "Prodotti vari": 1,
+    "Uova": 5,
+    "Verdure e ortaggi": 11
+  },
+  "percorsi": {
+    "csv_punteggi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\pca\\punteggi.csv",
+    "csv_componenti": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\pca\\componenti.csv",
+    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\pca\\errori.json",
+    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\pca\\riepilogo.json",
+    "grafici": {
+      "biplot": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\pca\\grafici\\biplot_pc1_pc2.png",
+      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\pca\\grafici\\varianza_spiegata.png",
+      "biplot_3d": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\pca\\grafici\\biplot_3d_pc1_pc2_pc3.html"
+    }
+  },
+  "statistiche_descrittive": {
+    "Istidina": {
+      "media": 2.870985915492958,
+      "mediana": 2.7,
+      "deviazione_standard": 0.8760519997027565,
+      "minimo": 1.38,
+      "massimo": 7.5,
+      "quota_varianza_non_standardizzata": 0.052539363981151825,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Isoleucina": {
+      "media": 4.435422535211267,
+      "mediana": 4.550000000000001,
+      "deviazione_standard": 0.787851574781523,
+      "minimo": 1.2,
+      "massimo": 5.49,
+      "quota_varianza_non_standardizzata": 0.042492653837656616,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Leucina": {
+      "media": 7.872042253521126,
+      "mediana": 8.024999999999999,
+      "deviazione_standard": 1.4358715142011058,
+      "minimo": 2.8,
+      "massimo": 12.7,
+      "quota_varianza_non_standardizzata": 0.14114197818800572,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Lisina": {
+      "media": 6.676830985915492,
+      "mediana": 7.415,
+      "deviazione_standard": 2.5358094570446963,
+      "minimo": 1.39,
+      "massimo": 11.12,
+      "quota_varianza_non_standardizzata": 0.4402083487088032,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Treonina": {
+      "media": 4.033732394366197,
+      "mediana": 4.105,
+      "deviazione_standard": 0.7458534158601505,
+      "minimo": 1.71,
+      "massimo": 5.64,
+      "quota_varianza_non_standardizzata": 0.0380830748758504,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Triptofano": {
+      "media": 1.105211267605634,
+      "mediana": 1.05,
+      "deviazione_standard": 0.25760136973188535,
+      "minimo": 0.5,
+      "massimo": 2.32,
+      "quota_varianza_non_standardizzata": 0.004542776561901143,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Valina": {
+      "media": 5.3059859154929585,
+      "mediana": 5.220000000000001,
+      "deviazione_standard": 0.992823939924267,
+      "minimo": 2.4,
+      "massimo": 12.25,
+      "quota_varianza_non_standardizzata": 0.06747913735711028,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Metionina + Cistina": {
+      "media": 3.6752112676056328,
+      "mediana": 3.785,
+      "deviazione_standard": 0.9633663777320035,
+      "minimo": 1.4,
+      "massimo": 6.859999999999999,
+      "quota_varianza_non_standardizzata": 0.0635342650607419,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Fenilalanina + Tirosina": {
+      "media": 7.996830985915494,
+      "mediana": 7.7749999999999995,
+      "deviazione_standard": 1.4801367435957677,
+      "minimo": 3.4,
+      "massimo": 17.5,
+      "quota_varianza_non_standardizzata": 0.14997840142877886,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    }
+  },
+  "standardizzazione": {
+    "Istidina": {
+      "media": 2.870985915492958,
+      "deviazione_standard": 0.8760519997027565
+    },
+    "Isoleucina": {
+      "media": 4.435422535211267,
+      "deviazione_standard": 0.787851574781523
+    },
+    "Leucina": {
+      "media": 7.872042253521126,
+      "deviazione_standard": 1.4358715142011058
+    },
+    "Lisina": {
+      "media": 6.676830985915492,
+      "deviazione_standard": 2.5358094570446963
+    },
+    "Treonina": {
+      "media": 4.033732394366197,
+      "deviazione_standard": 0.7458534158601505
+    },
+    "Triptofano": {
+      "media": 1.105211267605634,
+      "deviazione_standard": 0.25760136973188535
+    },
+    "Valina": {
+      "media": 5.3059859154929585,
+      "deviazione_standard": 0.992823939924267
+    },
+    "Metionina + Cistina": {
+      "media": 3.6752112676056328,
+      "deviazione_standard": 0.9633663777320035
+    },
+    "Fenilalanina + Tirosina": {
+      "media": 7.996830985915494,
+      "deviazione_standard": 1.4801367435957677
+    }
+  },
+  "matrice_correlazione": {
+    "Istidina": {
+      "Istidina": 0.9999999999999999,
+      "Isoleucina": 0.15944360361816873,
+      "Leucina": 0.1005962367398526,
+      "Lisina": 0.47288564721312737,
+      "Treonina": 0.2796873311199236,
+      "Triptofano": -0.1530503873073107,
+      "Valina": -0.021555808840456554,
+      "Metionina + Cistina": 0.21445421097321618,
+      "Fenilalanina + Tirosina": 0.19850003462723592
+    },
+    "Isoleucina": {
+      "Istidina": 0.15944360361816876,
+      "Isoleucina": 1.0,
+      "Leucina": 0.692439153309413,
+      "Lisina": 0.5976504835226862,
+      "Treonina": 0.5883340648884127,
+      "Triptofano": 0.2661916025606641,
+      "Valina": 0.5366691637924306,
+      "Metionina + Cistina": 0.14840451209231698,
+      "Fenilalanina + Tirosina": 0.3156024797418248
+    },
+    "Leucina": {
+      "Istidina": 0.10059623673985262,
+      "Isoleucina": 0.692439153309413,
+      "Leucina": 1.0,
+      "Lisina": 0.35218059073176566,
+      "Treonina": 0.39020724665634726,
+      "Triptofano": 0.18287558611711907,
+      "Valina": 0.43137658070325446,
+      "Metionina + Cistina": 0.15161310114955567,
+      "Fenilalanina + Tirosina": 0.3927004509217837
+    },
+    "Lisina": {
+      "Istidina": 0.47288564721312737,
+      "Isoleucina": 0.5976504835226862,
+      "Leucina": 0.35218059073176566,
+      "Lisina": 0.9999999999999998,
+      "Treonina": 0.6860079466669754,
+      "Triptofano": 0.05934896449190166,
+      "Valina": 0.154192007313106,
+      "Metionina + Cistina": 0.08231318944641061,
+      "Fenilalanina + Tirosina": 0.00197889489728603
+    },
+    "Treonina": {
+      "Istidina": 0.2796873311199236,
+      "Isoleucina": 0.5883340648884127,
+      "Leucina": 0.39020724665634726,
+      "Lisina": 0.6860079466669754,
+      "Treonina": 1.0,
+      "Triptofano": 0.25116108553285466,
+      "Valina": 0.3273825471975381,
+      "Metionina + Cistina": 0.14514401012448327,
+      "Fenilalanina + Tirosina": 0.015195256881343676
+    },
+    "Triptofano": {
+      "Istidina": -0.1530503873073107,
+      "Isoleucina": 0.2661916025606641,
+      "Leucina": 0.18287558611711907,
+      "Lisina": 0.05934896449190166,
+      "Treonina": 0.25116108553285466,
+      "Triptofano": 1.0,
+      "Valina": 0.27179032211157605,
+      "Metionina + Cistina": 0.13776162148267676,
+      "Fenilalanina + Tirosina": 0.2936046632096192
+    },
+    "Valina": {
+      "Istidina": -0.021555808840456554,
+      "Isoleucina": 0.5366691637924306,
+      "Leucina": 0.4313765807032544,
+      "Lisina": 0.15419200731310598,
+      "Treonina": 0.32738254719753807,
+      "Triptofano": 0.27179032211157605,
+      "Valina": 1.0,
+      "Metionina + Cistina": 0.06230443833773431,
+      "Fenilalanina + Tirosina": 0.31128128597534166
+    },
+    "Metionina + Cistina": {
+      "Istidina": 0.21445421097321618,
+      "Isoleucina": 0.14840451209231698,
+      "Leucina": 0.15161310114955567,
+      "Lisina": 0.08231318944641061,
+      "Treonina": 0.14514401012448327,
+      "Triptofano": 0.13776162148267673,
+      "Valina": 0.06230443833773431,
+      "Metionina + Cistina": 0.9999999999999999,
+      "Fenilalanina + Tirosina": 0.1244126514075464
+    },
+    "Fenilalanina + Tirosina": {
+      "Istidina": 0.1985000346272359,
+      "Isoleucina": 0.3156024797418248,
+      "Leucina": 0.3927004509217837,
+      "Lisina": 0.00197889489728603,
+      "Treonina": 0.015195256881343678,
+      "Triptofano": 0.2936046632096192,
+      "Valina": 0.31128128597534166,
+      "Metionina + Cistina": 0.1244126514075464,
+      "Fenilalanina + Tirosina": 1.0
+    }
+  },
+  "risultati": {
+    "varianza_totale": 9.0,
+    "nota_varianza": "dati standardizzati: la varianza totale è il numero di variabili e la varianza spiegata di una componente è il suo autovalore della matrice di correlazione (criterio di Kaiser: autovalore > 1)",
+    "scomposizione_varianza_verificata": true,
+    "scarto_scomposizione_varianza": 0.0,
+    "componenti": {
+      "PC1": {
+        "varianza_spiegata": 3.3076100421846624,
+        "percentuale_varianza_spiegata": 36.75122269094069,
+        "percentuale_varianza_cumulata": 36.75122269094069,
+        "loadings": {
+          "Istidina": 0.19820898066299003,
+          "Isoleucina": 0.48663650588647955,
+          "Leucina": 0.41258885130797057,
+          "Lisina": 0.385844604478977,
+          "Treonina": 0.41367854726328385,
+          "Triptofano": 0.20902545649851553,
+          "Valina": 0.3335280308750987,
+          "Metionina + Cistina": 0.15084596324641403,
+          "Fenilalanina + Tirosina": 0.23659133153295106
+        },
+        "correlazioni_variabili": {
+          "Istidina": 0.360479422791983,
+          "Isoleucina": 0.8850378331228702,
+          "Leucina": 0.750368578015071,
+          "Lisina": 0.7017292548740379,
+          "Treonina": 0.7523503901795661,
+          "Triptofano": 0.3801511700195379,
+          "Valina": 0.6065819603765907,
+          "Metionina + Cistina": 0.27434107970124566,
+          "Fenilalanina + Tirosina": 0.4302847749042973
+        }
+      },
+      "PC2": {
+        "varianza_spiegata": 1.539803138264421,
+        "percentuale_varianza_spiegata": 17.108923758493567,
+        "percentuale_varianza_cumulata": 53.86014644943427,
+        "loadings": {
+          "Istidina": 0.4978715268438266,
+          "Isoleucina": -0.04840521383518125,
+          "Leucina": -0.17022468026235904,
+          "Lisina": 0.4576341437899844,
+          "Treonina": 0.25709006962664477,
+          "Triptofano": -0.42358662110231377,
+          "Valina": -0.3455476231802569,
+          "Metionina + Cistina": 0.03988100783640266,
+          "Fenilalanina + Tirosina": -0.3806058887482867
+        },
+        "correlazioni_variabili": {
+          "Istidina": 0.6178028252133037,
+          "Isoleucina": -0.0600654511255264,
+          "Leucina": -0.2112297705671069,
+          "Lisina": 0.567872737651475,
+          "Treonina": 0.31901999368493417,
+          "Triptofano": -0.5256235738133606,
+          "Valina": -0.4287859143097165,
+          "Metionina + Cistina": 0.04948786581525509,
+          "Fenilalanina + Tirosina": -0.4722892969038394
+        }
+      },
+      "PC3": {
+        "varianza_spiegata": 1.1251153546815218,
+        "percentuale_varianza_spiegata": 12.501281718683577,
+        "percentuale_varianza_cumulata": 66.36142816811784,
+        "loadings": {
+          "Istidina": 0.47899979613659555,
+          "Isoleucina": -0.15619775042425682,
+          "Leucina": -0.006725220330394282,
+          "Lisina": -0.1662092777661024,
+          "Treonina": -0.26010043067860394,
+          "Triptofano": -0.017625671335491786,
+          "Valina": -0.15409461475588132,
+          "Metionina + Cistina": 0.6155092915667605,
+          "Fenilalanina + Tirosina": 0.4979266701317373
+        },
+        "correlazioni_variabili": {
+          "Istidina": 0.5080820527800768,
+          "Isoleucina": -0.16568122641237035,
+          "Leucina": -0.00713353905038119,
+          "Lisina": -0.17630059912262136,
+          "Treonina": -0.27589231104908757,
+          "Triptofano": -0.018695806023286618,
+          "Valina": -0.16345039981018428,
+          "Metionina + Cistina": 0.6528796606737387,
+          "Fenilalanina + Tirosina": 0.5281580633957874
+        }
+      },
+      "PC4": {
+        "varianza_spiegata": 0.9352779796989474,
+        "percentuale_varianza_spiegata": 10.391977552210527,
+        "percentuale_varianza_cumulata": 76.75340572032837,
+        "loadings": {
+          "Istidina": -0.22299327428260618,
+          "Isoleucina": -0.0854227484617353,
+          "Leucina": -0.25988119618358735,
+          "Lisina": 0.03250832221191799,
+          "Treonina": 0.2725232124350046,
+          "Triptofano": 0.5588414087313952,
+          "Valina": -0.13080320902342704,
+          "Metionina + Cistina": 0.5677774926040241,
+          "Fenilalanina + Tirosina": -0.38513444990002665
+        },
+        "correlazioni_variabili": {
+          "Istidina": -0.21565628479016968,
+          "Isoleucina": -0.08261214437560262,
+          "Leucina": -0.2513305095684192,
+          "Lisina": 0.031438723950477566,
+          "Treonina": 0.263556574528488,
+          "Triptofano": 0.5404542463517606,
+          "Valina": -0.1264994838403724,
+          "Metionina + Cistina": 0.549096312596782,
+          "Fenilalanina + Tirosina": -0.3724626443436372
+        }
+      },
+      "PC5": {
+        "varianza_spiegata": 0.7502111692896507,
+        "percentuale_varianza_spiegata": 8.335679658773897,
+        "percentuale_varianza_cumulata": 85.08908537910227,
+        "loadings": {
+          "Istidina": 0.29268191083488104,
+          "Isoleucina": -0.15532000667102322,
+          "Leucina": -0.3274222441594874,
+          "Lisina": 0.1631569662303062,
+          "Treonina": 0.10442808866412955,
+          "Triptofano": 0.5694581297024818,
+          "Valina": -0.2330179558106067,
+          "Metionina + Cistina": -0.500548956279885,
+          "Fenilalanina + Tirosina": 0.34110564411706135
+        },
+        "correlazioni_variabili": {
+          "Istidina": 0.253505650882131,
+          "Isoleucina": -0.13453000656527805,
+          "Leucina": -0.28359589727349405,
+          "Lisina": 0.14131796803630245,
+          "Treonina": 0.09045010848693029,
+          "Triptofano": 0.4932346293918759,
+          "Valina": -0.2018278765041858,
+          "Metionina + Cistina": -0.43354913393226674,
+          "Fenilalanina + Tirosina": 0.29544773739108254
+        }
+      },
+      "PC6": {
+        "varianza_spiegata": 0.5719800290723479,
+        "percentuale_varianza_spiegata": 6.355333656359422,
+        "percentuale_varianza_cumulata": 91.44441903546169,
+        "loadings": {
+          "Istidina": 0.28052142548605863,
+          "Isoleucina": -0.15172129174423038,
+          "Leucina": -0.49891825306191145,
+          "Lisina": -0.10547473248450631,
+          "Treonina": 0.08903885292506779,
+          "Triptofano": -0.0718441454989877,
+          "Valina": 0.785516720632099,
+          "Metionina + Cistina": 0.013542817435740205,
+          "Fenilalanina + Tirosina": -0.08907644006306023
+        },
+        "correlazioni_variabili": {
+          "Istidina": 0.21215656240619962,
+          "Isoleucina": -0.11474584390304886,
+          "Leucina": -0.377328688202399,
+          "Lisina": -0.07976986651145646,
+          "Treonina": 0.06733951577653159,
+          "Triptofano": -0.054335268372695394,
+          "Valina": 0.5940812787227887,
+          "Metionina + Cistina": 0.01024234632874478,
+          "Fenilalanina + Tirosina": -0.06736794268892642
+        }
+      },
+      "PC7": {
+        "varianza_spiegata": 0.30154924688364815,
+        "percentuale_varianza_spiegata": 3.3505471875960904,
+        "percentuale_varianza_cumulata": 94.79496622305777,
+        "loadings": {
+          "Istidina": -0.4616120080434265,
+          "Isoleucina": 0.13821330553976044,
+          "Leucina": -0.4844745330696521,
+          "Lisina": 0.16539311606326051,
+          "Treonina": 0.3164191999745705,
+          "Triptofano": -0.3502957316098678,
+          "Valina": -0.10644976682407944,
+          "Metionina + Cistina": 0.12056438177279127,
+          "Fenilalanina + Tirosina": 0.5069964964986643
+        },
+        "correlazioni_variabili": {
+          "Istidina": -0.2534873094731457,
+          "Isoleucina": 0.07589776336877208,
+          "Leucina": -0.2660419221254994,
+          "Lisina": 0.09082314858739873,
+          "Treonina": 0.17375685699158303,
+          "Triptofano": -0.19235964614975753,
+          "Valina": -0.05845529257493041,
+          "Metionina + Cistina": 0.06620612163755266,
+          "Fenilalanina + Tirosina": 0.2784095204855832
+        }
+      },
+      "PC8": {
+        "varianza_spiegata": 0.29139173339934105,
+        "percentuale_varianza_spiegata": 3.2376859266593447,
+        "percentuale_varianza_cumulata": 98.03265214971712,
+        "loadings": {
+          "Istidina": 0.045027630571919816,
+          "Isoleucina": -0.4622135782999864,
+          "Leucina": 0.3004544566578917,
+          "Lisina": -0.4329358248890442,
+          "Treonina": 0.6925908853760002,
+          "Triptofano": -0.11003170998013484,
+          "Valina": -0.049750694675228475,
+          "Metionina + Cistina": -0.0630005453572407,
+          "Fenilalanina + Tirosina": 0.09160512801810229
+        },
+        "correlazioni_variabili": {
+          "Istidina": 0.024306235854579302,
+          "Isoleucina": -0.24950618335122227,
+          "Leucina": 0.16218745677549473,
+          "Lisina": -0.23370184342349878,
+          "Treonina": 0.3738654954049297,
+          "Triptofano": -0.05939590114536634,
+          "Valina": -0.026855779514620544,
+          "Metionina + Cistina": -0.034008143332666683,
+          "Fenilalanina + Tirosina": 0.04944910089240771
+        }
+      },
+      "PC9": {
+        "varianza_spiegata": 0.1770613065254596,
+        "percentuale_varianza_spiegata": 1.9673478502828843,
+        "percentuale_varianza_cumulata": 100.0,
+        "loadings": {
+          "Istidina": 0.23281373047366744,
+          "Isoleucina": 0.670267930447134,
+          "Leucina": -0.22824839618321796,
+          "Lisina": -0.600399192594293,
+          "Treonina": 0.14905446195167016,
+          "Triptofano": -0.0031826158772095253,
+          "Valina": -0.20823230380307273,
+          "Metionina + Cistina": -0.07207306756994337,
+          "Fenilalanina + Tirosina": -0.1148022926659569
+        },
+        "correlazioni_variabili": {
+          "Istidina": 0.09796488252819946,
+          "Isoleucina": 0.28203971877036554,
+          "Leucina": -0.09604385133920595,
+          "Lisina": -0.25263989478996113,
+          "Treonina": 0.06272011030316325,
+          "Triptofano": -0.001339201901489561,
+          "Valina": -0.08762134921828271,
+          "Metionina + Cistina": -0.030327376240101452,
+          "Fenilalanina + Tirosina": -0.04830725873472697
+        }
+      }
+    }
+  },
+  "biplot": {
+    "componenti": [
+      "PC1",
+      "PC2"
+    ],
+    "fattore_scala_frecce": 9.2714308366316,
+    "regola_fattore": "la freccia più lunga è il 80% della distanza dall'origine dell'alimento più lontano",
+    "regola_etichette": "i 10 gruppi più lontani dall'origine nel piano PC1–PC2; un alimento entra nel gruppo se dista dal capofila al più il 3% della distanza massima dall'origine; un'etichetta senza spazio libero è omessa (etichettato = false)",
+    "gruppi_etichettati": [
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "006610",
+            "nome_alimento": "Pomodori, maturi, freschi",
+            "PC1": -6.813099251429691,
+            "PC2": 1.306219290413524
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "007380",
+            "nome_alimento": "Uva, fresca",
+            "PC1": -4.536897310558482,
+            "PC2": 3.469345478641692
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "007280",
+            "nome_alimento": "Pesche, fresche, senza buccia",
+            "PC1": -5.241024941318961,
+            "PC2": 1.3451731612979585
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "005030",
+            "nome_alimento": "Asparagi di bosco, crudi",
+            "PC1": -4.53290611241442,
+            "PC2": 0.16928797784513178
+          },
+          {
+            "codice_alimento": "008000",
+            "nome_alimento": "Arance, fresche",
+            "PC1": -4.481559792022513,
+            "PC2": 0.0879739913280966
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "005600",
+            "nome_alimento": "Peperoni, crudi",
+            "PC1": -4.235551543843152,
+            "PC2": 1.3081540852067672
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "006030",
+            "nome_alimento": "Funghi porcini, crudi",
+            "PC1": -3.3435731719559896,
+            "PC2": 1.2171016425588919
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "005200",
+            "nome_alimento": "Cavolo cappuccio, verde, crudo",
+            "PC1": -3.3754470284104148,
+            "PC2": 0.6826340993500308
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "008590",
+            "nome_alimento": "Pinoli",
+            "PC1": -3.3156561589520814,
+            "PC2": -0.7940026563392303
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "002500",
+            "nome_alimento": "Cornetti",
+            "PC1": -3.1123950188134675,
+            "PC2": -1.1230892961900827
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "182010",
+            "nome_alimento": "Uova di gallina, albume",
+            "PC1": 2.577795302937205,
+            "PC2": -1.9629229211133497
+          },
+          {
+            "codice_alimento": "005730",
+            "nome_alimento": "Zucchine, crude",
+            "PC1": 2.4967686097860136,
+            "PC2": -1.8728508085651538
+          }
+        ]
+      }
+    ]
+  },
+  "biplot_3d": {
+    "creato": true,
+    "componenti": [
+      "PC1",
+      "PC2",
+      "PC3"
+    ],
+    "fattore_scala_frecce": 8.097724302955754,
+    "regola_fattore": "la freccia più lunga è il 80% della distanza dall'origine dell'alimento più lontano, nello spazio PC1–PC2–PC3",
+    "percorso": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\pca\\grafici\\biplot_3d_pc1_pc2_pc3.html"
+  }
+}

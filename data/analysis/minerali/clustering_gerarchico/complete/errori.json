@@ -1,0 +1,4447 @@
+{
+  "numero_alimenti_esclusi": 295,
+  "numero_valori_problematici": 491,
+  "conteggio_per_motivo": {
+    "riga_nutriente_assente": 385,
+    "corpominerale_assente": 106
+  },
+  "alimenti_per_motivo": {
+    "riga_nutriente_assente": 189,
+    "corpominerale_assente": 106
+  },
+  "conteggio_per_minerale": {
+    "Sodio (mg)": 126,
+    "Potassio (mg)": 126,
+    "Calcio (mg)": 27,
+    "Ferro (mg)": 43,
+    "Fosforo (mg)": 63
+  },
+  "descrizione_motivi": {
+    "corpominerale_assente": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+    "riga_nutriente_assente": "Nel database non esiste la riga del minerale per l'alimento.",
+    "valore_mancante": "La riga esiste ma non contiene un valore numerico né tracce.",
+    "valore_non_finito": "Il valore numerico non è finito.",
+    "valore_negativo": "Il valore è negativo, impossibile per un contenuto in mg."
+  },
+  "esclusi": [
+    {
+      "codice_alimento": "000030",
+      "nome_alimento": "Frumento duro",
+      "categoria": "Cereali e derivati",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000040",
+      "nome_alimento": "Frumento tenero",
+      "categoria": "Cereali e derivati",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000040",
+      "nome_alimento": "Frumento tenero",
+      "categoria": "Cereali e derivati",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000250",
+      "nome_alimento": "Farina di frumento, duro",
+      "categoria": "Cereali e derivati",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000250",
+      "nome_alimento": "Farina di frumento, duro",
+      "categoria": "Cereali e derivati",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000250",
+      "nome_alimento": "Farina di frumento, duro",
+      "categoria": "Cereali e derivati",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000250",
+      "nome_alimento": "Farina di frumento, duro",
+      "categoria": "Cereali e derivati",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000250",
+      "nome_alimento": "Farina di frumento, duro",
+      "categoria": "Cereali e derivati",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000280",
+      "nome_alimento": "Farina di segale",
+      "categoria": "Cereali e derivati",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000300",
+      "nome_alimento": "Mais, amido",
+      "categoria": "Cereali e derivati",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000300",
+      "nome_alimento": "Mais, amido",
+      "categoria": "Cereali e derivati",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000300",
+      "nome_alimento": "Mais, amido",
+      "categoria": "Cereali e derivati",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000530",
+      "nome_alimento": "Pane bianco",
+      "categoria": "Cereali e derivati",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000540",
+      "nome_alimento": "Pane di tipo semintegrale",
+      "categoria": "Cereali e derivati",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000540",
+      "nome_alimento": "Pane di tipo semintegrale",
+      "categoria": "Cereali e derivati",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000560",
+      "nome_alimento": "Pane formato rosetta",
+      "categoria": "Cereali e derivati",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000590",
+      "nome_alimento": "Panini all'olio",
+      "categoria": "Cereali e derivati",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000600",
+      "nome_alimento": "Pane azzimo",
+      "categoria": "Cereali e derivati",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000850",
+      "nome_alimento": "Pasta di semola, integrale",
+      "categoria": "Cereali e derivati",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000850",
+      "nome_alimento": "Pasta di semola, integrale",
+      "categoria": "Cereali e derivati",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000875",
+      "nome_alimento": "Ravioli, crudi, freschi",
+      "categoria": "Cereali e derivati",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000880",
+      "nome_alimento": "Tortellini, freschi",
+      "categoria": "Cereali e derivati",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "000890",
+      "nome_alimento": "Tortellini, secchi",
+      "categoria": "Cereali e derivati",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "001000",
+      "nome_alimento": "Crackers, al formaggio",
+      "categoria": "Cereali e derivati",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "001000",
+      "nome_alimento": "Crackers, al formaggio",
+      "categoria": "Cereali e derivati",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "001000",
+      "nome_alimento": "Crackers, al formaggio",
+      "categoria": "Cereali e derivati",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "001000",
+      "nome_alimento": "Crackers, al formaggio",
+      "categoria": "Cereali e derivati",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "001010",
+      "nome_alimento": "Crackers, alla soia",
+      "categoria": "Cereali e derivati",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "001020",
+      "nome_alimento": "Crackers, salati",
+      "categoria": "Cereali e derivati",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "001030",
+      "nome_alimento": "Crackers, integrali",
+      "categoria": "Cereali e derivati",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "001030",
+      "nome_alimento": "Crackers, integrali",
+      "categoria": "Cereali e derivati",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "001030",
+      "nome_alimento": "Crackers, integrali",
+      "categoria": "Cereali e derivati",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "001030",
+      "nome_alimento": "Crackers, integrali",
+      "categoria": "Cereali e derivati",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "001500",
+      "nome_alimento": "Fette biscottate",
+      "categoria": "Cereali e derivati",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "001500",
+      "nome_alimento": "Fette biscottate",
+      "categoria": "Cereali e derivati",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "001510",
+      "nome_alimento": "Fette biscottate, integrali",
+      "categoria": "Cereali e derivati",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "002000",
+      "nome_alimento": "Grissini",
+      "categoria": "Cereali e derivati",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "002000",
+      "nome_alimento": "Grissini",
+      "categoria": "Cereali e derivati",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "003000",
+      "nome_alimento": "Bastoncini di crusca di frumento",
+      "categoria": "Cereali e derivati",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "003000",
+      "nome_alimento": "Bastoncini di crusca di frumento",
+      "categoria": "Cereali e derivati",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "003000",
+      "nome_alimento": "Bastoncini di crusca di frumento",
+      "categoria": "Cereali e derivati",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "003000",
+      "nome_alimento": "Bastoncini di crusca di frumento",
+      "categoria": "Cereali e derivati",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "003030",
+      "nome_alimento": "Fiocchi d'avena",
+      "categoria": "Cereali e derivati",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "003030",
+      "nome_alimento": "Fiocchi d'avena",
+      "categoria": "Cereali e derivati",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "003050",
+      "nome_alimento": "Riso, soffiato, da prima colazione",
+      "categoria": "Cereali e derivati",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "003050",
+      "nome_alimento": "Riso, soffiato, da prima colazione",
+      "categoria": "Cereali e derivati",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "003050",
+      "nome_alimento": "Riso, soffiato, da prima colazione",
+      "categoria": "Cereali e derivati",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "003050",
+      "nome_alimento": "Riso, soffiato, da prima colazione",
+      "categoria": "Cereali e derivati",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "004305",
+      "nome_alimento": "Fagiolini a corallo, cotti, bolliti",
+      "categoria": "Legumi",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "004410",
+      "nome_alimento": "Fave, secche",
+      "categoria": "Legumi",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "004420",
+      "nome_alimento": "Fave, secche, sgusciate, crude",
+      "categoria": "Legumi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "004420",
+      "nome_alimento": "Fave, secche, sgusciate, crude",
+      "categoria": "Legumi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "004600",
+      "nome_alimento": "Lupini, ammollati",
+      "categoria": "Legumi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "004600",
+      "nome_alimento": "Lupini, ammollati",
+      "categoria": "Legumi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "004910",
+      "nome_alimento": "Soia, isolato proteico",
+      "categoria": "Legumi",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005010",
+      "nome_alimento": "Agretti, crudi",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005010",
+      "nome_alimento": "Agretti, crudi",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005130",
+      "nome_alimento": "Carciofi, surgelati",
+      "categoria": "Verdure e ortaggi",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005131",
+      "nome_alimento": "Carciofo Romanesco IGP",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005131",
+      "nome_alimento": "Carciofo Romanesco IGP",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005132",
+      "nome_alimento": "Carciofo, verde, precoce",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005132",
+      "nome_alimento": "Carciofo, verde, precoce",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005134",
+      "nome_alimento": "Carciofo, violetto, precoce",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005134",
+      "nome_alimento": "Carciofo, violetto, precoce",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005136",
+      "nome_alimento": "Carciofo, Spinoso sardo",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005210",
+      "nome_alimento": "Cavolo verza, cruda",
+      "categoria": "Verdure e ortaggi",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005250",
+      "nome_alimento": "Cicoria, witloof o indivia belga, cruda",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005250",
+      "nome_alimento": "Cicoria, witloof o indivia belga, cruda",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005310",
+      "nome_alimento": "Cipolline, crude",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005310",
+      "nome_alimento": "Cipolline, crude",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005330",
+      "nome_alimento": "Fiori di zucca, freschi",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005330",
+      "nome_alimento": "Fiori di zucca, freschi",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005340",
+      "nome_alimento": "Foglie di rapa, crude",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005340",
+      "nome_alimento": "Foglie di rapa, crude",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005420",
+      "nome_alimento": "Lattuga, a cappuccio, fresca",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005420",
+      "nome_alimento": "Lattuga, a cappuccio, fresca",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005430",
+      "nome_alimento": "Lattuga, da taglio, fresca",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005430",
+      "nome_alimento": "Lattuga, da taglio, fresca",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005450",
+      "nome_alimento": "Radicchio, verde, fresco",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005450",
+      "nome_alimento": "Radicchio, verde, fresco",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005460",
+      "nome_alimento": "Rucola o Ruchetta, fresca",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005610",
+      "nome_alimento": "Peperoni, rossi e gialli, crudi",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005610",
+      "nome_alimento": "Peperoni, rossi e gialli, crudi",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005640",
+      "nome_alimento": "Peperoni, verdi, crudi",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005640",
+      "nome_alimento": "Peperoni, verdi, crudi",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005690",
+      "nome_alimento": "Sedano rapa, crudo",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005690",
+      "nome_alimento": "Sedano rapa, crudo",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005720",
+      "nome_alimento": "Zucca gialla, fresca",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "005720",
+      "nome_alimento": "Zucca gialla, fresca",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "006020",
+      "nome_alimento": "Funghi ovuli, crudi",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "006020",
+      "nome_alimento": "Funghi ovuli, crudi",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "006200",
+      "nome_alimento": "Tartufo, nero",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "006200",
+      "nome_alimento": "Tartufo, nero",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "006596",
+      "nome_alimento": "Topinambur, cotto, bollito",
+      "categoria": "Verdure e ortaggi",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "006620",
+      "nome_alimento": "Pomodori, San Marzano, freschi",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "006670",
+      "nome_alimento": "Pomodori, passata",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "006670",
+      "nome_alimento": "Pomodori, passata",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "006860",
+      "nome_alimento": "Salvia, fresco",
+      "categoria": "Verdure e ortaggi",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007053",
+      "nome_alimento": "Fichi, seccati al forno e mandorlati",
+      "categoria": "Frutta",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007060",
+      "nome_alimento": "Fichi, canditi",
+      "categoria": "Frutta",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007130",
+      "nome_alimento": "Mele, fresche, annurche",
+      "categoria": "Frutta",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007140",
+      "nome_alimento": "Mele, fresche, deliziose",
+      "categoria": "Frutta",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007150",
+      "nome_alimento": "Mele, fresche, golden",
+      "categoria": "Frutta",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007160",
+      "nome_alimento": "Mele, fresche, granny smith",
+      "categoria": "Frutta",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007170",
+      "nome_alimento": "Mele, fresche, imperatore",
+      "categoria": "Frutta",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007180",
+      "nome_alimento": "Mele, fresche, renette",
+      "categoria": "Frutta",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007261",
+      "nome_alimento": "Pere, fresche, Abate Fetel",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007261",
+      "nome_alimento": "Pere, fresche, Abate Fetel",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007262",
+      "nome_alimento": "Pere, fresche, Coscia",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007262",
+      "nome_alimento": "Pere, fresche, Coscia",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007263",
+      "nome_alimento": "Pere, fresche, Kaiser",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007263",
+      "nome_alimento": "Pere, fresche, Kaiser",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007264",
+      "nome_alimento": "Pere, fresche, Max-Red Barlett",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007264",
+      "nome_alimento": "Pere, fresche, Max-Red Barlett",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007265",
+      "nome_alimento": "Pere, fresche, William",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007265",
+      "nome_alimento": "Pere, fresche, William",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007270",
+      "nome_alimento": "Pere, candite",
+      "categoria": "Frutta",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007290",
+      "nome_alimento": "Pesche, fresche, con buccia",
+      "categoria": "Frutta",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007330",
+      "nome_alimento": "Peschenoci, fresche",
+      "categoria": "Frutta",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007360",
+      "nome_alimento": "Prugne, rosse",
+      "categoria": "Frutta",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007480",
+      "nome_alimento": "Anona, fresca",
+      "categoria": "Frutta",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007560",
+      "nome_alimento": "Guava, fresca",
+      "categoria": "Frutta",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007580",
+      "nome_alimento": "Litchi, freschi",
+      "categoria": "Frutta",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "007610",
+      "nome_alimento": "Passiflora, fresca",
+      "categoria": "Frutta",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008001",
+      "nome_alimento": "Arance bionde, fresche",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008001",
+      "nome_alimento": "Arance bionde, fresche",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008002",
+      "nome_alimento": "Arance Valencia, fresche",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008002",
+      "nome_alimento": "Arance Valencia, fresche",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008003",
+      "nome_alimento": "Arance Washington Navel, fresche",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008003",
+      "nome_alimento": "Arance Washington Navel, fresche",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008004",
+      "nome_alimento": "Arance rosse, fresche",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008004",
+      "nome_alimento": "Arance rosse, fresche",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008005",
+      "nome_alimento": "Arance Moro, fresche",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008005",
+      "nome_alimento": "Arance Moro, fresche",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008006",
+      "nome_alimento": "Arance Sanguinello, fresche",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008006",
+      "nome_alimento": "Arance Sanguinello, fresche",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008007",
+      "nome_alimento": "Arance Tarocco, fresche",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008007",
+      "nome_alimento": "Arance Tarocco, fresche",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008011",
+      "nome_alimento": "Arance bionde succo, fresco",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008011",
+      "nome_alimento": "Arance bionde succo, fresco",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008012",
+      "nome_alimento": "Arance rosse succo, fresco",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008012",
+      "nome_alimento": "Arance rosse succo, fresco",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008510",
+      "nome_alimento": "Carrube",
+      "categoria": "Frutta secca a guscio e semi oleaginosi",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008560",
+      "nome_alimento": "Noci",
+      "categoria": "Frutta secca a guscio e semi oleaginosi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008590",
+      "nome_alimento": "Pinoli",
+      "categoria": "Frutta secca a guscio e semi oleaginosi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008590",
+      "nome_alimento": "Pinoli",
+      "categoria": "Frutta secca a guscio e semi oleaginosi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008800",
+      "nome_alimento": "Olive da tavola conservate",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008800",
+      "nome_alimento": "Olive da tavola conservate",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008820",
+      "nome_alimento": "Olive, verdi",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008820",
+      "nome_alimento": "Olive, verdi",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008830",
+      "nome_alimento": "Olive, verdi, in salamoia",
+      "categoria": "Frutta",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008930",
+      "nome_alimento": "Succo di frutta",
+      "categoria": "Frutta",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "008930",
+      "nome_alimento": "Succo di frutta",
+      "categoria": "Frutta",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "009100",
+      "nome_alimento": "Margarina, 100% vegetale",
+      "categoria": "Oli e grassi",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "009110",
+      "nome_alimento": "Margarina, 2/3 di grassi animali, 1/3 di grassi vegetali",
+      "categoria": "Oli e grassi",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "009690",
+      "nome_alimento": "Olio di sesamo",
+      "categoria": "Oli e grassi",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "102000",
+      "nome_alimento": "Bufalo, solo tessuto muscolare, crudo",
+      "categoria": "Carni fresche",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "103020",
+      "nome_alimento": "Cavallo, solo tessuto muscolare, crudo",
+      "categoria": "Carni fresche",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "104250",
+      "nome_alimento": "Capra, solo tessuto muscolare, crudo",
+      "categoria": "Carni fresche",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "104300",
+      "nome_alimento": "Capretto, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "104300",
+      "nome_alimento": "Capretto, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "104610",
+      "nome_alimento": "Pecora, solo tessuto muscolare, crudo",
+      "categoria": "Carni fresche",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106100",
+      "nome_alimento": "Gallina, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106100",
+      "nome_alimento": "Gallina, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106270",
+      "nome_alimento": "Pollo, ala, con pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106400",
+      "nome_alimento": "Pollo, fuso, con pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106410",
+      "nome_alimento": "Pollo, fuso, senza pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106600",
+      "nome_alimento": "Pollo, sovracoscia, con pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106610",
+      "nome_alimento": "Pollo, sovracoscia, senza pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106700",
+      "nome_alimento": "Tacchino intero, con pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106710",
+      "nome_alimento": "Tacchino intero, senza pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106800",
+      "nome_alimento": "Tacchino, coscio, con pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106800",
+      "nome_alimento": "Tacchino, coscio, con pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106800",
+      "nome_alimento": "Tacchino, coscio, con pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106800",
+      "nome_alimento": "Tacchino, coscio, con pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106800",
+      "nome_alimento": "Tacchino, coscio, con pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106900",
+      "nome_alimento": "Tacchino, fuso, con pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106910",
+      "nome_alimento": "Tacchino, fuso, senza pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "106960",
+      "nome_alimento": "Tacchino, sovracoscia, senza pelle, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "107030",
+      "nome_alimento": "Coniglio, coscio, crudo",
+      "categoria": "Carni fresche",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "108010",
+      "nome_alimento": "Cervo, solo tessuto muscolare, crudo",
+      "categoria": "Carni fresche",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "108510",
+      "nome_alimento": "Fagiano, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "108510",
+      "nome_alimento": "Fagiano, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "108510",
+      "nome_alimento": "Fagiano, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "108520",
+      "nome_alimento": "Piccione giovane, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "108520",
+      "nome_alimento": "Piccione giovane, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "108900",
+      "nome_alimento": "Struzzo, solo tessuto muscolare, crudo",
+      "categoria": "Carni fresche",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "109010",
+      "nome_alimento": "Lumaca, cruda",
+      "categoria": "Carni fresche",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "109510",
+      "nome_alimento": "Rana, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "109510",
+      "nome_alimento": "Rana, crudo",
+      "categoria": "Carni fresche",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110100",
+      "nome_alimento": "Capocollo",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110100",
+      "nome_alimento": "Capocollo",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110110",
+      "nome_alimento": "Capocollo di Calabria",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110210",
+      "nome_alimento": "Mortadella di bovini e suini",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110210",
+      "nome_alimento": "Mortadella di bovini e suini",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110300",
+      "nome_alimento": "Pancetta magretta",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110310",
+      "nome_alimento": "Pancetta tesa",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110505",
+      "nome_alimento": "Prosciutto crudo di montagna",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110515",
+      "nome_alimento": "Prosciutto crudo di Pietraroja",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110515",
+      "nome_alimento": "Prosciutto crudo di Pietraroja",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110515",
+      "nome_alimento": "Prosciutto crudo di Pietraroja",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110515",
+      "nome_alimento": "Prosciutto crudo di Pietraroja",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110530",
+      "nome_alimento": "Prosciutto crudo, gambuccio",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110620",
+      "nome_alimento": "Salame Fabriano",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110630",
+      "nome_alimento": "Salame Felino",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110660",
+      "nome_alimento": "Salame nostrano",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110720",
+      "nome_alimento": "Salsiccia di suino, secca",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110720",
+      "nome_alimento": "Salsiccia di suino, secca",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110730",
+      "nome_alimento": "Salsiccia di Calabria",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "110740",
+      "nome_alimento": "Soppressata di Calabria",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "113020",
+      "nome_alimento": "Carne bovina pressata, in scatola",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "114010",
+      "nome_alimento": "Patè di coniglio",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "114010",
+      "nome_alimento": "Patè di coniglio",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "114030",
+      "nome_alimento": "Patè di pollo",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "114030",
+      "nome_alimento": "Patè di pollo",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "114040",
+      "nome_alimento": "Patè di prosciutto",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "114040",
+      "nome_alimento": "Patè di prosciutto",
+      "categoria": "Carni trasformate e conservate",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "115010",
+      "nome_alimento": "Animelle di bovini",
+      "categoria": "Frattaglie",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "115120",
+      "nome_alimento": "Coratella di agnello",
+      "categoria": "Frattaglie",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "115130",
+      "nome_alimento": "Coratella di vitello",
+      "categoria": "Frattaglie",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "115220",
+      "nome_alimento": "Cuore di equini",
+      "categoria": "Frattaglie",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "115220",
+      "nome_alimento": "Cuore di equini",
+      "categoria": "Frattaglie",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "115230",
+      "nome_alimento": "Cuore di ovini",
+      "categoria": "Frattaglie",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "115230",
+      "nome_alimento": "Cuore di ovini",
+      "categoria": "Frattaglie",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "115240",
+      "nome_alimento": "Cuore di pollo",
+      "categoria": "Frattaglie",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "115260",
+      "nome_alimento": "Cuore di tacchino",
+      "categoria": "Frattaglie",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "115340",
+      "nome_alimento": "Fegato di equini",
+      "categoria": "Frattaglie",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "115340",
+      "nome_alimento": "Fegato di equini",
+      "categoria": "Frattaglie",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "115360",
+      "nome_alimento": "Fegato di pollo",
+      "categoria": "Frattaglie",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "115380",
+      "nome_alimento": "Fegato di tacchino",
+      "categoria": "Frattaglie",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "119020",
+      "nome_alimento": "Cheese burger, fast food",
+      "categoria": "Fast-food a base di carne",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "119030",
+      "nome_alimento": "Hamburger, fast food",
+      "categoria": "Fast-food a base di carne",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "119040",
+      "nome_alimento": "Chicken Nuggets, fast food",
+      "categoria": "Fast-food a base di carne",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "119050",
+      "nome_alimento": "Hamburger piccolo, solo carne, fast food",
+      "categoria": "Fast-food a base di carne",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "119060",
+      "nome_alimento": "Panino, fast food",
+      "categoria": "Fast-food a base di carne",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "119070",
+      "nome_alimento": "Panino con hamburger piccolo, fast food",
+      "categoria": "Fast-food a base di carne",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "119080",
+      "nome_alimento": "Patatine, fritte, fast food",
+      "categoria": "Fast-food a base di carne",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120030",
+      "nome_alimento": "Acciuga o alice, sotto sale",
+      "categoria": "Prodotti della pesca",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120210",
+      "nome_alimento": "Anguilla, affumicata",
+      "categoria": "Prodotti della pesca",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120220",
+      "nome_alimento": "Anguilla, marinata",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120220",
+      "nome_alimento": "Anguilla, marinata",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120250",
+      "nome_alimento": "Anguilla d'allevamento, filetti",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120250",
+      "nome_alimento": "Anguilla d'allevamento, filetti",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120250",
+      "nome_alimento": "Anguilla d'allevamento, filetti",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120290",
+      "nome_alimento": "Capitone",
+      "categoria": "Prodotti della pesca",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120320",
+      "nome_alimento": "Aringa, marinata",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120330",
+      "nome_alimento": "Aringa, sotto sale",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120400",
+      "nome_alimento": "Boga",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120400",
+      "nome_alimento": "Boga",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120590",
+      "nome_alimento": "Bottarga, cefalo muggine",
+      "categoria": "Prodotti della pesca",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120710",
+      "nome_alimento": "Coregone",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120810",
+      "nome_alimento": "Corvina",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120920",
+      "nome_alimento": "Dentice, surgelato",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "120920",
+      "nome_alimento": "Dentice, surgelato",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121010",
+      "nome_alimento": "Halibut",
+      "categoria": "Prodotti della pesca",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121100",
+      "nome_alimento": "Lattarini",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121100",
+      "nome_alimento": "Lattarini",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121100",
+      "nome_alimento": "Lattarini",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121440",
+      "nome_alimento": "Merluzzo o nasello, baccalà, secco",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121440",
+      "nome_alimento": "Merluzzo o nasello, baccalà, secco",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121440",
+      "nome_alimento": "Merluzzo o nasello, baccalà, secco",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121440",
+      "nome_alimento": "Merluzzo o nasello, baccalà, secco",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121450",
+      "nome_alimento": "Merluzzo o nasello, baccalà, ammollato",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121450",
+      "nome_alimento": "Merluzzo o nasello, baccalà, ammollato",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121490",
+      "nome_alimento": "Merluzzo o nasello, bastoncini di pesce, surgelati",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121490",
+      "nome_alimento": "Merluzzo o nasello, bastoncini di pesce, surgelati",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121500",
+      "nome_alimento": "Mormora",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121500",
+      "nome_alimento": "Mormora",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121600",
+      "nome_alimento": "Occhiata",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121600",
+      "nome_alimento": "Occhiata",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121710",
+      "nome_alimento": "Orata, surgelata",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121710",
+      "nome_alimento": "Orata, surgelata",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121720",
+      "nome_alimento": "Orata, filetti",
+      "categoria": "Prodotti della pesca",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121730",
+      "nome_alimento": "Orata d'allevamento, filetti",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121730",
+      "nome_alimento": "Orata d'allevamento, filetti",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121730",
+      "nome_alimento": "Orata d'allevamento, filetti",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121800",
+      "nome_alimento": "Pagello",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "121900",
+      "nome_alimento": "Pagello bocca d'oro",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "122500",
+      "nome_alimento": "Salpa",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "122500",
+      "nome_alimento": "Salpa",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "122600",
+      "nome_alimento": "Sarago",
+      "categoria": "Prodotti della pesca",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "122800",
+      "nome_alimento": "Sardine",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "122800",
+      "nome_alimento": "Sardine",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "122800",
+      "nome_alimento": "Sardine",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "122800",
+      "nome_alimento": "Sardine",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "122900",
+      "nome_alimento": "Scorfano",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "122900",
+      "nome_alimento": "Scorfano",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "123010",
+      "nome_alimento": "Sgombro o maccarello, in salamoia",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "123010",
+      "nome_alimento": "Sgombro o maccarello, in salamoia",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "123220",
+      "nome_alimento": "Spigola d'allevamento, filetti",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "123220",
+      "nome_alimento": "Spigola d'allevamento, filetti",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "123220",
+      "nome_alimento": "Spigola d'allevamento, filetti",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "123550",
+      "nome_alimento": "Tonno in salamoia, sgocciolato",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "123550",
+      "nome_alimento": "Tonno in salamoia, sgocciolato",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "123550",
+      "nome_alimento": "Tonno in salamoia, sgocciolato",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "123900",
+      "nome_alimento": "Triglia",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "123900",
+      "nome_alimento": "Triglia",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "127150",
+      "nome_alimento": "Polpo",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "127170",
+      "nome_alimento": "Vongola",
+      "categoria": "Prodotti della pesca",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "132010",
+      "nome_alimento": "Latte di bufala",
+      "categoria": "Latte e yogurt",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "132010",
+      "nome_alimento": "Latte di bufala",
+      "categoria": "Latte e yogurt",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "132010",
+      "nome_alimento": "Latte di bufala",
+      "categoria": "Latte e yogurt",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "135020",
+      "nome_alimento": "Latte di vacca, pastorizzato, parzialmente scremato",
+      "categoria": "Latte e yogurt",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "135020",
+      "nome_alimento": "Latte di vacca, pastorizzato, parzialmente scremato",
+      "categoria": "Latte e yogurt",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "135620",
+      "nome_alimento": "Latte di vacca, in polvere, parzialmente scremato",
+      "categoria": "Latte e yogurt",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "135620",
+      "nome_alimento": "Latte di vacca, in polvere, parzialmente scremato",
+      "categoria": "Latte e yogurt",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "135810",
+      "nome_alimento": "Latte di vacca, UHT, intero",
+      "categoria": "Latte e yogurt",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "135820",
+      "nome_alimento": "Latte di vacca, UHT, parzialmente scremato",
+      "categoria": "Latte e yogurt",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "135820",
+      "nome_alimento": "Latte di vacca, UHT, parzialmente scremato",
+      "categoria": "Latte e yogurt",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "140100",
+      "nome_alimento": "Crema di latte, 12% di lipidi",
+      "categoria": "Latte e yogurt",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "140400",
+      "nome_alimento": "Panna da cucina, sterilizzata, 23% di lipidi",
+      "categoria": "Latte e yogurt",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "150015",
+      "nome_alimento": "Yogurt, 0% lipidi",
+      "categoria": "Latte e yogurt",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "150025",
+      "nome_alimento": "Yogurt greco, da latte magro, alla frutta",
+      "categoria": "Latte e yogurt",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "150030",
+      "nome_alimento": "Yogurt greco, 0% lipidi",
+      "categoria": "Latte e yogurt",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "150035",
+      "nome_alimento": "Yogurt greco, 0% lipidi, aromatizzato",
+      "categoria": "Latte e yogurt",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "150500",
+      "nome_alimento": "Yogurt da latte intero, alla frutta",
+      "categoria": "Latte e yogurt",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "152000",
+      "nome_alimento": "Yogurt da latte, scremato",
+      "categoria": "Latte e yogurt",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "152000",
+      "nome_alimento": "Yogurt da latte, scremato",
+      "categoria": "Latte e yogurt",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "152000",
+      "nome_alimento": "Yogurt da latte, scremato",
+      "categoria": "Latte e yogurt",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160400",
+      "nome_alimento": "Formaggio molle da tavola",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160400",
+      "nome_alimento": "Formaggio molle da tavola",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160400",
+      "nome_alimento": "Formaggio molle da tavola",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160420",
+      "nome_alimento": "Burrini",
+      "categoria": "Formaggi e latticini",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160430",
+      "nome_alimento": "Butirro calabro",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160430",
+      "nome_alimento": "Butirro calabro",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160430",
+      "nome_alimento": "Butirro calabro",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160810",
+      "nome_alimento": "Cacioricotta di capra",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160810",
+      "nome_alimento": "Cacioricotta di capra",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160810",
+      "nome_alimento": "Cacioricotta di capra",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160820",
+      "nome_alimento": "Caciotta mista",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160820",
+      "nome_alimento": "Caciotta mista",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160820",
+      "nome_alimento": "Caciotta mista",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160820",
+      "nome_alimento": "Caciotta mista",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160820",
+      "nome_alimento": "Caciotta mista",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160830",
+      "nome_alimento": "Caciotta romana di pecora",
+      "categoria": "Formaggi e latticini",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160840",
+      "nome_alimento": "Caciotta toscana",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160850",
+      "nome_alimento": "Caciottina vaccina",
+      "categoria": "Formaggi e latticini",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "160860",
+      "nome_alimento": "Caciottina fresca",
+      "categoria": "Formaggi e latticini",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "161200",
+      "nome_alimento": "Dolce verde",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "161200",
+      "nome_alimento": "Dolce verde",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "161200",
+      "nome_alimento": "Dolce verde",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "161600",
+      "nome_alimento": "Edam",
+      "categoria": "Formaggi e latticini",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "162020",
+      "nome_alimento": "Fontina",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "162040",
+      "nome_alimento": "Formaggino con ridotto contenuto di grasso",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "163200",
+      "nome_alimento": "Italico",
+      "categoria": "Formaggi e latticini",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "164400",
+      "nome_alimento": "Latteria",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "164400",
+      "nome_alimento": "Latteria",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "164400",
+      "nome_alimento": "Latteria",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "164400",
+      "nome_alimento": "Latteria",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "164810",
+      "nome_alimento": "Mozzarella di bufala",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "164810",
+      "nome_alimento": "Mozzarella di bufala",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "164811",
+      "nome_alimento": "Mozzarella di bufala campana DOP",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "164811",
+      "nome_alimento": "Mozzarella di bufala campana DOP",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "166010",
+      "nome_alimento": "Caciottina mista",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "166010",
+      "nome_alimento": "Caciottina mista",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "166010",
+      "nome_alimento": "Caciottina mista",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "166060",
+      "nome_alimento": "Pecorino romano",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "166060",
+      "nome_alimento": "Pecorino romano",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "166800",
+      "nome_alimento": "Ricotta di bufala",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "166800",
+      "nome_alimento": "Ricotta di bufala",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "166800",
+      "nome_alimento": "Ricotta di bufala",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "166850",
+      "nome_alimento": "Robiola",
+      "categoria": "Formaggi e latticini",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "167200",
+      "nome_alimento": "Scamorza",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "167200",
+      "nome_alimento": "Scamorza",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "167250",
+      "nome_alimento": "Stracchino",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "167250",
+      "nome_alimento": "Stracchino",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "170010",
+      "nome_alimento": "Fiocchi di formaggio magro",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "170010",
+      "nome_alimento": "Fiocchi di formaggio magro",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "170010",
+      "nome_alimento": "Fiocchi di formaggio magro",
+      "categoria": "Formaggi e latticini",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "170510",
+      "nome_alimento": "Formaggio cremoso spalmabile, light",
+      "categoria": "Formaggi e latticini",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "181500",
+      "nome_alimento": "Uova di gallina, intero, congelato",
+      "categoria": "Uova",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "183800",
+      "nome_alimento": "Uova di gallina, tuorlo, congelato",
+      "categoria": "Uova",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "183900",
+      "nome_alimento": "Uova di gallina, tuorlo, in polvere",
+      "categoria": "Uova",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "185010",
+      "nome_alimento": "Uova di oca, intero",
+      "categoria": "Uova",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "185010",
+      "nome_alimento": "Uova di oca, intero",
+      "categoria": "Uova",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "189010",
+      "nome_alimento": "Uova di tacchina, intero",
+      "categoria": "Uova",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "189010",
+      "nome_alimento": "Uova di tacchina, intero",
+      "categoria": "Uova",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "191010",
+      "nome_alimento": "Lardo",
+      "categoria": "Oli e grassi",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "191010",
+      "nome_alimento": "Lardo",
+      "categoria": "Oli e grassi",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "191010",
+      "nome_alimento": "Lardo",
+      "categoria": "Oli e grassi",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "192010",
+      "nome_alimento": "Sego di bue",
+      "categoria": "Oli e grassi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "192010",
+      "nome_alimento": "Sego di bue",
+      "categoria": "Oli e grassi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "193010",
+      "nome_alimento": "Strutto o sugna",
+      "categoria": "Oli e grassi",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "193010",
+      "nome_alimento": "Strutto o sugna",
+      "categoria": "Oli e grassi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "193010",
+      "nome_alimento": "Strutto o sugna",
+      "categoria": "Oli e grassi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "201500",
+      "nome_alimento": "Zucchero, saccarosio",
+      "categoria": "Dolci",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "202010",
+      "nome_alimento": "Caramelle dure",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "202010",
+      "nome_alimento": "Caramelle dure",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "202500",
+      "nome_alimento": "Gomme da masticare, lastrine e confetti",
+      "categoria": "Dolci",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "202500",
+      "nome_alimento": "Gomme da masticare, lastrine e confetti",
+      "categoria": "Dolci",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "202500",
+      "nome_alimento": "Gomme da masticare, lastrine e confetti",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "202500",
+      "nome_alimento": "Gomme da masticare, lastrine e confetti",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "202800",
+      "nome_alimento": "Torrone alla mandorla",
+      "categoria": "Dolci",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "202800",
+      "nome_alimento": "Torrone alla mandorla",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "202800",
+      "nome_alimento": "Torrone alla mandorla",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "203030",
+      "nome_alimento": "Cioccolato, al latte con nocciole",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "203030",
+      "nome_alimento": "Cioccolato, al latte con nocciole",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "204010",
+      "nome_alimento": "Canditi",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "204010",
+      "nome_alimento": "Canditi",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206010",
+      "nome_alimento": "Gelato confezionato, cacao, in vaschetta",
+      "categoria": "Dolci",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206020",
+      "nome_alimento": "Gelato confezionato, caffè, in vaschetta",
+      "categoria": "Dolci",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206020",
+      "nome_alimento": "Gelato confezionato, caffè, in vaschetta",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206020",
+      "nome_alimento": "Gelato confezionato, caffè, in vaschetta",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206040",
+      "nome_alimento": "Gelato confezionato, fior di latte, in vaschetta",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206040",
+      "nome_alimento": "Gelato confezionato, fior di latte, in vaschetta",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206050",
+      "nome_alimento": "Gelato confezionato, fior di latte, ricoperto di sorbetto alla fragola",
+      "categoria": "Dolci",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206050",
+      "nome_alimento": "Gelato confezionato, fior di latte, ricoperto di sorbetto alla fragola",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206050",
+      "nome_alimento": "Gelato confezionato, fior di latte, ricoperto di sorbetto alla fragola",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206060",
+      "nome_alimento": "Gelato confezionato, nocciola, in vaschetta",
+      "categoria": "Dolci",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206070",
+      "nome_alimento": "Gelato confezionato, panna, in vaschetta",
+      "categoria": "Dolci",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206080",
+      "nome_alimento": "Gelato confezionato, panna ricoperta di cioccolato fondente",
+      "categoria": "Dolci",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206080",
+      "nome_alimento": "Gelato confezionato, panna ricoperta di cioccolato fondente",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206080",
+      "nome_alimento": "Gelato confezionato, panna ricoperta di cioccolato fondente",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206090",
+      "nome_alimento": "Gelato confezionato, stracciatella, in vaschetta",
+      "categoria": "Dolci",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206100",
+      "nome_alimento": "Gelato confezionato, vaniglia, in vaschetta",
+      "categoria": "Dolci",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206260",
+      "nome_alimento": "Gelato confezionato, biscotto con crema, zabaione e cioccolato",
+      "categoria": "Dolci",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206260",
+      "nome_alimento": "Gelato confezionato, biscotto con crema, zabaione e cioccolato",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206260",
+      "nome_alimento": "Gelato confezionato, biscotto con crema, zabaione e cioccolato",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206270",
+      "nome_alimento": "Gelato confezionato, cono con panna e cioccolato",
+      "categoria": "Dolci",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206270",
+      "nome_alimento": "Gelato confezionato, cono con panna e cioccolato",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206270",
+      "nome_alimento": "Gelato confezionato, cono con panna e cioccolato",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206280",
+      "nome_alimento": "Gelato confezionato, cono con panna, scaglie di cioccolato e noccioline",
+      "categoria": "Dolci",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206280",
+      "nome_alimento": "Gelato confezionato, cono con panna, scaglie di cioccolato e noccioline",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206280",
+      "nome_alimento": "Gelato confezionato, cono con panna, scaglie di cioccolato e noccioline",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206710",
+      "nome_alimento": "Gelato confezionato, ghiacciolo all'arancio",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "206710",
+      "nome_alimento": "Gelato confezionato, ghiacciolo all'arancio",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "207010",
+      "nome_alimento": "Baba' al rhum",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "207010",
+      "nome_alimento": "Baba' al rhum",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "207020",
+      "nome_alimento": "Cannoli alla crema, industriale",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "207020",
+      "nome_alimento": "Cannoli alla crema, industriale",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "208510",
+      "nome_alimento": "Crostata, con marmellata, industriale",
+      "categoria": "Dolci",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "209010",
+      "nome_alimento": "Torta margherita",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "209010",
+      "nome_alimento": "Torta margherita",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "210030",
+      "nome_alimento": "Merendine, con marmellata, industriale",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "210040",
+      "nome_alimento": "Merendine, farcite con cacao, industriale",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "210050",
+      "nome_alimento": "Merendine, tipo pan di Spagna, industriale",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "210060",
+      "nome_alimento": "Merendine, tipo brioche, industriale",
+      "categoria": "Dolci",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "210060",
+      "nome_alimento": "Merendine, tipo brioche, industriale",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "210060",
+      "nome_alimento": "Merendine, tipo brioche, industriale",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "210070",
+      "nome_alimento": "Merendine, tipo pasta frolla, industriale",
+      "categoria": "Dolci",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "210070",
+      "nome_alimento": "Merendine, tipo pasta frolla, industriale",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "210070",
+      "nome_alimento": "Merendine, tipo pasta frolla, industriale",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "215000",
+      "nome_alimento": "Savoiardi, industriali",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "215000",
+      "nome_alimento": "Savoiardi, industriali",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "216000",
+      "nome_alimento": "Panettone",
+      "categoria": "Dolci",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "216000",
+      "nome_alimento": "Panettone",
+      "categoria": "Dolci",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "217000",
+      "nome_alimento": "Pasta di mandorle",
+      "categoria": "Frutta secca a guscio e semi oleaginosi",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "217000",
+      "nome_alimento": "Pasta di mandorle",
+      "categoria": "Frutta secca a guscio e semi oleaginosi",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "401010",
+      "nome_alimento": "Aranciata",
+      "categoria": "Prodotti vari",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "401010",
+      "nome_alimento": "Aranciata",
+      "categoria": "Prodotti vari",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "401010",
+      "nome_alimento": "Aranciata",
+      "categoria": "Prodotti vari",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "401100",
+      "nome_alimento": "Bevanda tipo cola",
+      "categoria": "Prodotti vari",
+      "minerale": "Ferro (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "405020",
+      "nome_alimento": "Bevanda alcolica, Vino da pasto rosso",
+      "categoria": "Bevande alcoliche",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "405020",
+      "nome_alimento": "Bevanda alcolica, Vino da pasto rosso",
+      "categoria": "Bevande alcoliche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "406010",
+      "nome_alimento": "Bevanda alcolica, Marsala tipico",
+      "categoria": "Bevande alcoliche",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "406010",
+      "nome_alimento": "Bevanda alcolica, Marsala tipico",
+      "categoria": "Bevande alcoliche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "406500",
+      "nome_alimento": "Bevanda alcolica, Vermouth dolce",
+      "categoria": "Bevande alcoliche",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "406500",
+      "nome_alimento": "Bevanda alcolica, Vermouth dolce",
+      "categoria": "Bevande alcoliche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "406510",
+      "nome_alimento": "Bevanda alcolica, Vermouth secco",
+      "categoria": "Bevande alcoliche",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "406510",
+      "nome_alimento": "Bevanda alcolica, Vermouth secco",
+      "categoria": "Bevande alcoliche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "407010",
+      "nome_alimento": "Bevanda alcolica, Liquori da dessert",
+      "categoria": "Bevande alcoliche",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "407010",
+      "nome_alimento": "Bevanda alcolica, Liquori da dessert",
+      "categoria": "Bevande alcoliche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "407510",
+      "nome_alimento": "Bevanda alcolica, Marsala all'uovo",
+      "categoria": "Bevande alcoliche",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "407510",
+      "nome_alimento": "Bevanda alcolica, Marsala all'uovo",
+      "categoria": "Bevande alcoliche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "408100",
+      "nome_alimento": "Bevanda alcolica, Grappa",
+      "categoria": "Bevande alcoliche",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "409000",
+      "nome_alimento": "Bevanda alcolica, Spumante",
+      "categoria": "Bevande alcoliche",
+      "minerale": "Fosforo (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "502760",
+      "nome_alimento": "Maionese, industriale",
+      "categoria": "Prodotti vari",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "502760",
+      "nome_alimento": "Maionese, industriale",
+      "categoria": "Prodotti vari",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "503010",
+      "nome_alimento": "Dadi da brodo",
+      "categoria": "Prodotti vari",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "504100",
+      "nome_alimento": "Fecola di patate",
+      "categoria": "Prodotti vari",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "504100",
+      "nome_alimento": "Fecola di patate",
+      "categoria": "Prodotti vari",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "507100",
+      "nome_alimento": "Pappa reale",
+      "categoria": "Prodotti vari",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "508010",
+      "nome_alimento": "Cacao amaro, in polvere",
+      "categoria": "Prodotti vari",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "508010",
+      "nome_alimento": "Cacao amaro, in polvere",
+      "categoria": "Prodotti vari",
+      "minerale": "Sodio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "509030",
+      "nome_alimento": "Soia, yogurt",
+      "categoria": "Prodotti vari",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "905010",
+      "nome_alimento": "Minestrone, cotto",
+      "categoria": "Verdure e ortaggi",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PC0048",
+      "nome_alimento": "Lasagna",
+      "categoria": "Ricette Italiane",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PC0049",
+      "nome_alimento": "Maionese, artigianale",
+      "categoria": "Ricette Italiane",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PC0050",
+      "nome_alimento": "Pasta integrale al sugo di pomodoro",
+      "categoria": "Ricette Italiane",
+      "minerale": "Calcio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PC0050",
+      "nome_alimento": "Pasta integrale al sugo di pomodoro",
+      "categoria": "Ricette Italiane",
+      "minerale": "Potassio (mg)",
+      "motivo": "riga_nutriente_assente",
+      "descrizione_motivo": "Nel database non esiste la riga del minerale per l'alimento.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PC0051",
+      "nome_alimento": "Zucchine grigliate",
+      "categoria": "Ricette Italiane",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PE0006",
+      "nome_alimento": "Involtini Primavera",
+      "categoria": "Alimenti Etnici",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PE0007",
+      "nome_alimento": "Nuvole di gamberi",
+      "categoria": "Alimenti Etnici",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PE0008",
+      "nome_alimento": "Ravioli al vapore",
+      "categoria": "Alimenti Etnici",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PE0009",
+      "nome_alimento": "Spaghetti fritti",
+      "categoria": "Alimenti Etnici",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PE0010",
+      "nome_alimento": "Pollo all'ananas",
+      "categoria": "Alimenti Etnici",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PE0011",
+      "nome_alimento": "Pollo alle mandorle",
+      "categoria": "Alimenti Etnici",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PE0012",
+      "nome_alimento": "Maiale in agrodolce",
+      "categoria": "Alimenti Etnici",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PE0013",
+      "nome_alimento": "Gamberetti con funghi e bambù",
+      "categoria": "Alimenti Etnici",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PE0014",
+      "nome_alimento": "Frutta mista caramellata",
+      "categoria": "Alimenti Etnici",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    },
+    {
+      "codice_alimento": "PE0015",
+      "nome_alimento": "Gelato misto fritto",
+      "categoria": "Alimenti Etnici",
+      "minerale": null,
+      "motivo": "corpominerale_assente",
+      "descrizione_motivo": "L'alimento non ha la riga in corpominerale: nessun minerale nel database.",
+      "valore_originale": null
+    }
+  ]
+}

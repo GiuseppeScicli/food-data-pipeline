@@ -1,0 +1,431 @@
+{
+  "stato": "completato",
+  "motivo": null,
+  "tipo_analisi": "analisi delle componenti principali (PCA) su dati standardizzati",
+  "eseguito_il": "2026-11-25T21:04:24+00:00",
+  "implementazione": "sklearn.decomposition.PCA (scikit-learn 1.9.1), svd_solver='full'",
+  "centrato": true,
+  "standardizzato": true,
+  "metodo_standardizzazione": "(x − media) / deviazione standard con denominatore n − 1",
+  "unita": "g per 100 g di parte edibile (prima della standardizzazione)",
+  "nutrienti": [
+    "Proteine (g)",
+    "Lipidi (g)",
+    "Carboidrati disponibili (g)"
+  ],
+  "valore_tracce": 0.0001,
+  "imputazione": "nessuna: alimenti con un valore problematico esclusi",
+  "numero_alimenti_anagrafica": 900,
+  "numero_alimenti_cotti_esclusi": 121,
+  "numero_alimenti_non_cotti": 779,
+  "categorie_escluse": [
+    "Bevande alcoliche"
+  ],
+  "numero_alimenti_esclusi_per_categoria": {
+    "Bevande alcoliche": 13
+  },
+  "numero_alimenti_esclusi_per_dati": 0,
+  "numero_alimenti_utilizzati": 766,
+  "esclusi_per_motivo": {},
+  "alimenti_esclusi_per_motivo": {},
+  "alimenti_utilizzati_per_categoria": {
+    "Alimenti Etnici": 17,
+    "Carni fresche": 63,
+    "Carni trasformate e conservate": 54,
+    "Cereali e derivati": 71,
+    "Dolci": 42,
+    "Fast-food a base di carne": 7,
+    "Formaggi e latticini": 47,
+    "Frattaglie": 21,
+    "Frutta": 94,
+    "Frutta secca a guscio e semi oleaginosi": 18,
+    "Latte e yogurt": 26,
+    "Legumi": 24,
+    "Oli e grassi": 22,
+    "Prodotti della pesca": 81,
+    "Prodotti vari": 21,
+    "Ricette Italiane": 51,
+    "Uova": 10,
+    "Verdure e ortaggi": 97
+  },
+  "statistiche_descrittive": {
+    "Proteine (g)": {
+      "media": 11.167624281984335,
+      "mediana": 9.0,
+      "deviazione_standard": 10.020651395515278,
+      "minimo": 0.0,
+      "massimo": 86.5,
+      "quota_varianza_non_standardizzata": 0.0959195574215099,
+      "alimenti_con_valore_zero": 19,
+      "alimenti_con_tracce": 2
+    },
+    "Lipidi (g)": {
+      "media": 11.679376370757183,
+      "mediana": 4.1,
+      "deviazione_standard": 19.185345727543943,
+      "minimo": 0.0,
+      "massimo": 99.9,
+      "quota_varianza_non_standardizzata": 0.3516045754793089,
+      "alimenti_con_valore_zero": 17,
+      "alimenti_con_tracce": 23
+    },
+    "Carboidrati disponibili (g)": {
+      "media": 15.958996475195823,
+      "mediana": 3.7,
+      "deviazione_standard": 24.049111000451823,
+      "minimo": 0.0,
+      "massimo": 104.5,
+      "quota_varianza_non_standardizzata": 0.5524758670991812,
+      "alimenti_con_valore_zero": 119,
+      "alimenti_con_tracce": 13
+    }
+  },
+  "standardizzazione": {
+    "Proteine (g)": {
+      "media": 11.167624281984335,
+      "deviazione_standard": 10.020651395515278
+    },
+    "Lipidi (g)": {
+      "media": 11.679376370757183,
+      "deviazione_standard": 19.185345727543943
+    },
+    "Carboidrati disponibili (g)": {
+      "media": 15.958996475195823,
+      "deviazione_standard": 24.049111000451823
+    }
+  },
+  "percorsi": {
+    "csv_punteggi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\punteggi.csv",
+    "csv_componenti": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\componenti.csv",
+    "xlsx_loadings": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\loadings.xlsx",
+    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\errori.json",
+    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\riepilogo.json",
+    "grafici": {
+      "biplot": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\grafici\\biplot_pc1_pc2.png",
+      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\grafici\\varianza_spiegata.png",
+      "biplot_3d": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\grafici\\biplot_3d_pc1_pc2_pc3.html"
+    }
+  },
+  "matrice_correlazione": {
+    "Proteine (g)": {
+      "Proteine (g)": 0.9999999999999998,
+      "Lipidi (g)": 0.0955356533777718,
+      "Carboidrati disponibili (g)": -0.2090493179834483
+    },
+    "Lipidi (g)": {
+      "Proteine (g)": 0.09553565337777178,
+      "Lipidi (g)": 1.0,
+      "Carboidrati disponibili (g)": -0.15303222395419763
+    },
+    "Carboidrati disponibili (g)": {
+      "Proteine (g)": -0.2090493179834483,
+      "Lipidi (g)": -0.15303222395419763,
+      "Carboidrati disponibili (g)": 1.0
+    }
+  },
+  "risultati": {
+    "varianza_totale": 3.0,
+    "nota_varianza": "dati standardizzati: la varianza totale è il numero di variabili e la varianza spiegata di una componente è il suo autovalore della matrice di correlazione (criterio di Kaiser: autovalore > 1)",
+    "scomposizione_varianza_verificata": true,
+    "scarto_scomposizione_varianza": 0.0,
+    "componenti": {
+      "PC1": {
+        "varianza_spiegata": 1.309803433237121,
+        "percentuale_varianza_spiegata": 43.66011444123736,
+        "percentuale_varianza_cumulata": 43.66011444123736,
+        "loadings": {
+          "Proteine (g)": -0.5854630680527484,
+          "Lipidi (g)": -0.4969428014795304,
+          "Carboidrati disponibili (g)": 0.6405316916468216
+        },
+        "correlazioni_variabili": {
+          "Proteine (g)": -0.6700428334890144,
+          "Lipidi (g)": -0.5687343590993403,
+          "Carboidrati disponibili (g)": 0.7330670251122994
+        }
+      },
+      "PC2": {
+        "varianza_spiegata": 0.9103969399518458,
+        "percentuale_varianza_spiegata": 30.346564665061525,
+        "percentuale_varianza_cumulata": 74.00667910629889,
+        "loadings": {
+          "Proteine (g)": -0.5431837761574922,
+          "Lipidi (g)": 0.8269791902979623,
+          "Carboidrati disponibili (g)": 0.14510962798316948
+        },
+        "correlazioni_variabili": {
+          "Proteine (g)": -0.5182772963794112,
+          "Lipidi (g)": 0.7890599051791114,
+          "Carboidrati disponibili (g)": 0.13845594984768744
+        }
+      },
+      "PC3": {
+        "varianza_spiegata": 0.7797996268110334,
+        "percentuale_varianza_spiegata": 25.993320893701117,
+        "percentuale_varianza_cumulata": 100.0,
+        "loadings": {
+          "Proteine (g)": 0.6018175647698814,
+          "Lipidi (g)": 0.2629700950142475,
+          "Carboidrati disponibili (g)": 0.754097041409557
+        },
+        "correlazioni_variabili": {
+          "Proteine (g)": 0.5314426077646214,
+          "Lipidi (g)": 0.23221906644070764,
+          "Carboidrati disponibili (g)": 0.6659149244796804
+        }
+      }
+    }
+  },
+  "biplot": {
+    "componenti": [
+      "PC1",
+      "PC2"
+    ],
+    "fattore_scala_frecce": 5.306418159805336,
+    "regola_fattore": "la freccia più lunga è il 80% della distanza dall'origine dell'alimento più lontano",
+    "regola_etichette": "i 10 gruppi più lontani dall'origine nel piano PC1–PC2; un alimento entra nel gruppo se dista dal capofila al più il 3% della distanza massima dall'origine; un'etichetta senza spazio libero è omessa (etichettato = false)",
+    "gruppi_etichettati": [
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "004910",
+            "nome_alimento": "Soia, isolato proteico",
+            "PC1": -4.422155477662768,
+            "PC2": -4.62590480776259
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "121320",
+            "nome_alimento": "Melù o pesce molo, stoccafisso, secco",
+            "PC1": -4.211314184277962,
+            "PC2": -4.178805598603152
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "009200",
+            "nome_alimento": "Olio di oliva",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "009210",
+            "nome_alimento": "Olio di oliva extra vergine",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "009610",
+            "nome_alimento": "Olio di arachide",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "009620",
+            "nome_alimento": "Olio di cocco",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "009630",
+            "nome_alimento": "Olio di colza",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "009640",
+            "nome_alimento": "Olio di germe di grano",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "009650",
+            "nome_alimento": "Olio di girasole",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "009660",
+            "nome_alimento": "Olio di mais",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "009670",
+            "nome_alimento": "Olio di mandorle dolci",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "009680",
+            "nome_alimento": "Olio di palma",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "009690",
+            "nome_alimento": "Olio di sesamo",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "009700",
+            "nome_alimento": "Olio di soia",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "009710",
+            "nome_alimento": "Olio di vinacciolo",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "009799",
+            "nome_alimento": "Oli vegetali",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "194000",
+            "nome_alimento": "Olio di fegato di merluzzo",
+            "PC1": -2.0576901755923966,
+            "PC2": 4.311788656694137
+          },
+          {
+            "codice_alimento": "191010",
+            "nome_alimento": "Lardo",
+            "PC1": -2.034378189054178,
+            "PC2": 4.272994397688441
+          },
+          {
+            "codice_alimento": "193010",
+            "nome_alimento": "Strutto o sugna",
+            "PC1": -2.051905883959764,
+            "PC2": 4.2567324675588125
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "192010",
+            "nome_alimento": "Sego di bue",
+            "PC1": -2.0163631906406883,
+            "PC2": 4.121867420104717
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "009100",
+            "nome_alimento": "Margarina, 100% vegetale",
+            "PC1": -1.6702467423350487,
+            "PC2": 3.5963131089631797
+          },
+          {
+            "codice_alimento": "009110",
+            "nome_alimento": "Margarina, 2/3 di grassi animali, 1/3 di grassi vegetali",
+            "PC1": -1.6760893073035776,
+            "PC2": 3.590892465586637
+          },
+          {
+            "codice_alimento": "190010",
+            "nome_alimento": "Burro",
+            "PC1": -1.647746524683314,
+            "PC2": 3.563832704056931
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "181600",
+            "nome_alimento": "Uova di gallina, intero, in polvere",
+            "PC1": -3.4345375053910954,
+            "PC2": -1.2362621972825727
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "110130",
+            "nome_alimento": "Ciccioli",
+            "PC1": -3.42155072321823,
+            "PC2": -0.26340544837101126
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "008620",
+            "nome_alimento": "Macadamia",
+            "PC1": -1.7701975930588036,
+            "PC2": 2.8787069120772113
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "201500",
+            "nome_alimento": "Zucchero, saccarosio",
+            "PC1": 3.3132266551968006,
+            "PC2": 0.636167140954305
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "PC0049",
+            "nome_alimento": "Maionese, artigianale",
+            "PC1": -1.516727019284065,
+            "PC2": 2.931998954985883
+          },
+          {
+            "codice_alimento": "502760",
+            "nome_alimento": "Maionese, industriale",
+            "PC1": -1.478512402335032,
+            "PC2": 2.8025406614209976
+          },
+          {
+            "codice_alimento": "008580",
+            "nome_alimento": "Noci pecan",
+            "PC1": -1.5400917098789701,
+            "PC2": 2.757927068465516
+          }
+        ]
+      }
+    ]
+  },
+  "biplot_3d": {
+    "creato": true,
+    "componenti": [
+      "PC1",
+      "PC2",
+      "PC3"
+    ],
+    "fattore_scala_frecce": 6.043603705800615,
+    "regola_fattore": "la freccia più lunga è il 80% della distanza dall'origine dell'alimento più lontano, nello spazio PC1–PC2–PC3",
+    "percorso": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\grafici\\biplot_3d_pc1_pc2_pc3.html"
+  }
+}

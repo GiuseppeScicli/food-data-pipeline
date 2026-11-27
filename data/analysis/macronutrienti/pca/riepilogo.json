@@ -1,0 +1,674 @@
+{
+  "stato": "completato",
+  "motivo": null,
+  "tipo_analisi": "analisi delle componenti principali (PCA)",
+  "eseguito_il": "2026-11-23T16:44:04+00:00",
+  "implementazione": "sklearn.decomposition.PCA (scikit-learn 1.9.1), svd_solver='full'",
+  "standardizzato": false,
+  "centrato": true,
+  "unita": "g per 100 g di parte edibile",
+  "nutrienti": [
+    "Proteine (g)",
+    "Lipidi (g)",
+    "Carboidrati disponibili (g)",
+    "Alcool (g)",
+    "Fibra totale (g)"
+  ],
+  "valore_tracce": 0.0001,
+  "numero_alimenti_anagrafica": 900,
+  "numero_alimenti_cotti_esclusi": 121,
+  "numero_alimenti_non_cotti": 779,
+  "numero_alimenti_esclusi_per_dati": 0,
+  "numero_alimenti_utilizzati": 779,
+  "esclusi_per_motivo": {},
+  "percorsi": {
+    "csv_punteggi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\punteggi.csv",
+    "csv_componenti": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\componenti.csv",
+    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\errori.json",
+    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\riepilogo.json",
+    "grafici": {
+      "biplot": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\grafici\\biplot_pc1_pc2.png",
+      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\grafici\\varianza_spiegata.png",
+      "biplot_3d": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\grafici\\biplot_3d_pc1_pc2_pc3.html"
+    }
+  },
+  "imputazione": {
+    "metodo": "mediana dei valori osservati nella categoria dell'alimento",
+    "nutrienti_imputabili": [
+      "Fibra totale (g)"
+    ],
+    "numero_valori_imputati": 24,
+    "numero_alimenti_con_valori_imputati": 24,
+    "conteggio_per_motivo": {
+      "riga_nutriente_assente": 24
+    },
+    "mediane_per_categoria": {
+      "Fibra totale (g)": {
+        "Dolci": {
+          "mediana": 5e-05,
+          "numero_valori_osservati": 32,
+          "numero_valori_imputati": 10
+        },
+        "Frutta secca a guscio e semi oleaginosi": {
+          "mediana": 9.4,
+          "numero_valori_osservati": 17,
+          "numero_valori_imputati": 1
+        },
+        "Prodotti vari": {
+          "mediana": 0.0,
+          "numero_valori_osservati": 9,
+          "numero_valori_imputati": 12
+        },
+        "Verdure e ortaggi": {
+          "mediana": 2.1,
+          "numero_valori_osservati": 96,
+          "numero_valori_imputati": 1
+        }
+      }
+    },
+    "valori_imputati": [
+      {
+        "codice_alimento": "203500",
+        "nome_alimento": "Crema di nocciole e cacao",
+        "categoria": "Dolci",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 5e-05
+      },
+      {
+        "codice_alimento": "206260",
+        "nome_alimento": "Gelato confezionato, biscotto con crema, zabaione e cioccolato",
+        "categoria": "Dolci",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 5e-05
+      },
+      {
+        "codice_alimento": "206270",
+        "nome_alimento": "Gelato confezionato, cono con panna e cioccolato",
+        "categoria": "Dolci",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 5e-05
+      },
+      {
+        "codice_alimento": "206280",
+        "nome_alimento": "Gelato confezionato, cono con panna, scaglie di cioccolato e noccioline",
+        "categoria": "Dolci",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 5e-05
+      },
+      {
+        "codice_alimento": "207020",
+        "nome_alimento": "Cannoli alla crema, industriale",
+        "categoria": "Dolci",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 5e-05
+      },
+      {
+        "codice_alimento": "208500",
+        "nome_alimento": "Crostata, con crema al cacao, industriale",
+        "categoria": "Dolci",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 5e-05
+      },
+      {
+        "codice_alimento": "208510",
+        "nome_alimento": "Crostata, con marmellata, industriale",
+        "categoria": "Dolci",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 5e-05
+      },
+      {
+        "codice_alimento": "208520",
+        "nome_alimento": "Crostata, con marmellata di albicocche, industriale",
+        "categoria": "Dolci",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 5e-05
+      },
+      {
+        "codice_alimento": "214000",
+        "nome_alimento": "Barretta al cocco ricoperta di cioccolato, industriale",
+        "categoria": "Dolci",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 5e-05
+      },
+      {
+        "codice_alimento": "214500",
+        "nome_alimento": "Wafer ricoperto di cioccolato",
+        "categoria": "Dolci",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 5e-05
+      },
+      {
+        "codice_alimento": "217000",
+        "nome_alimento": "Pasta di mandorle",
+        "categoria": "Frutta secca a guscio e semi oleaginosi",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 9.4
+      },
+      {
+        "codice_alimento": "503010",
+        "nome_alimento": "Dadi da brodo",
+        "categoria": "Prodotti vari",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 0.0
+      },
+      {
+        "codice_alimento": "504100",
+        "nome_alimento": "Fecola di patate",
+        "categoria": "Prodotti vari",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 0.0
+      },
+      {
+        "codice_alimento": "508010",
+        "nome_alimento": "Cacao amaro, in polvere",
+        "categoria": "Prodotti vari",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 0.0
+      },
+      {
+        "codice_alimento": "508100",
+        "nome_alimento": "Tè, foglie",
+        "categoria": "Prodotti vari",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 0.0
+      },
+      {
+        "codice_alimento": "508200",
+        "nome_alimento": "Caffe' tostato",
+        "categoria": "Prodotti vari",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 0.0
+      },
+      {
+        "codice_alimento": "509030",
+        "nome_alimento": "Soia, yogurt",
+        "categoria": "Prodotti vari",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 0.0
+      },
+      {
+        "codice_alimento": "900010",
+        "nome_alimento": "Minestre in scatola, crema di asparagi",
+        "categoria": "Prodotti vari",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 0.0
+      },
+      {
+        "codice_alimento": "900110",
+        "nome_alimento": "Minestre in scatola, crema di cipolle",
+        "categoria": "Prodotti vari",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 0.0
+      },
+      {
+        "codice_alimento": "900210",
+        "nome_alimento": "Minestre in scatola, crema di funghi",
+        "categoria": "Prodotti vari",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 0.0
+      },
+      {
+        "codice_alimento": "900310",
+        "nome_alimento": "Minestre in scatola, crema di pollo",
+        "categoria": "Prodotti vari",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 0.0
+      },
+      {
+        "codice_alimento": "900410",
+        "nome_alimento": "Minestre in scatola, crema di pomodori",
+        "categoria": "Prodotti vari",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 0.0
+      },
+      {
+        "codice_alimento": "905100",
+        "nome_alimento": "Minestrone liofilizzato",
+        "categoria": "Prodotti vari",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 0.0
+      },
+      {
+        "codice_alimento": "006990",
+        "nome_alimento": "Vegetali misti, surgelati",
+        "categoria": "Verdure e ortaggi",
+        "nutriente": "Fibra totale (g)",
+        "valore_imputato": 2.1
+      }
+    ]
+  },
+  "statistiche_descrittive": {
+    "Proteine (g)": {
+      "media": 10.981516559691912,
+      "deviazione_standard": 10.032435398816194,
+      "minimo": 0.0,
+      "massimo": 86.5,
+      "quota_varianza_totale": 0.09527525495105048,
+      "alimenti_con_valore_zero": 19,
+      "alimenti_con_tracce": 14
+    },
+    "Lipidi (g)": {
+      "media": 11.4844703465982,
+      "deviazione_standard": 19.07094339062309,
+      "minimo": 0.0,
+      "massimo": 99.9,
+      "quota_varianza_totale": 0.3442799488979914,
+      "alimenti_con_valore_zero": 29,
+      "alimenti_con_tracce": 24
+    },
+    "Carboidrati disponibili (g)": {
+      "media": 15.834520924261872,
+      "deviazione_standard": 23.89087652467602,
+      "minimo": 0.0,
+      "massimo": 104.5,
+      "quota_varianza_totale": 0.5402957399342244,
+      "alimenti_con_valore_zero": 119,
+      "alimenti_con_tracce": 18
+    },
+    "Alcool (g)": {
+      "media": 0.31835686777920413,
+      "deviazione_standard": 2.7175952843248745,
+      "minimo": 0.0,
+      "massimo": 35.0,
+      "quota_varianza_totale": 0.006990961916885081,
+      "alimenti_con_valore_zero": 765,
+      "alimenti_con_tracce": 0
+    },
+    "Fibra totale (g)": {
+      "media": 1.9238788189987162,
+      "deviazione_standard": 3.7283168131440596,
+      "minimo": 0.0,
+      "massimo": 42.4,
+      "quota_varianza_totale": 0.01315809429984857,
+      "alimenti_con_valore_zero": 377,
+      "alimenti_con_tracce": 11
+    }
+  },
+  "risultati": {
+    "varianza_totale": 1057.768147193132,
+    "nota_varianza": "varianze con denominatore n − 1, come in scikit-learn",
+    "scomposizione_varianza_verificata": true,
+    "scarto_scomposizione_varianza": 4.547473508864641e-13,
+    "componenti": {
+      "PC1": {
+        "varianza_spiegata": 599.2636046379522,
+        "percentuale_varianza_spiegata": 56.653587672132474,
+        "percentuale_varianza_cumulata": 56.653587672132474,
+        "loadings": {
+          "Proteine (g)": -0.10387205619852702,
+          "Lipidi (g)": -0.28536146646832294,
+          "Carboidrati disponibili (g)": 0.9509753661580922,
+          "Alcool (g)": -0.0010218420358011002,
+          "Fibra totale (g)": 0.05851699065633905
+        }
+      },
+      "PC2": {
+        "varianza_spiegata": 344.0887563401747,
+        "percentuale_varianza_spiegata": 32.529695401893164,
+        "percentuale_varianza_cumulata": 89.18328307402564,
+        "loadings": {
+          "Proteine (g)": 0.02225848228155935,
+          "Lipidi (g)": 0.9569710381466605,
+          "Carboidrati disponibili (g)": 0.28877036187280386,
+          "Alcool (g)": -0.012252292705595488,
+          "Fibra totale (g)": 0.013135887573003598
+        }
+      },
+      "PC3": {
+        "varianza_spiegata": 95.35595441499741,
+        "percentuale_varianza_spiegata": 9.01482566553282,
+        "percentuale_varianza_cumulata": 98.19810873955846,
+        "loadings": {
+          "Proteine (g)": 0.9935605326051343,
+          "Lipidi (g)": -0.0516678983882209,
+          "Carboidrati disponibili (g)": 0.09302753863458844,
+          "Alcool (g)": -0.03889877294638821,
+          "Fibra totale (g)": -0.0008116923071220835
+        }
+      },
+      "PC4": {
+        "varianza_spiegata": 11.90638138402972,
+        "percentuale_varianza_spiegata": 1.1256135303019106,
+        "percentuale_varianza_cumulata": 99.32372226986037,
+        "loadings": {
+          "Proteine (g)": 0.002310557648131791,
+          "Lipidi (g)": 0.0030358930555936165,
+          "Carboidrati disponibili (g)": -0.06000747221382218,
+          "Alcool (g)": -0.109229277798844,
+          "Fibra totale (g)": 0.992196307605889
+        }
+      },
+      "PC5": {
+        "varianza_spiegata": 7.153450415977591,
+        "percentuale_varianza_spiegata": 0.6762777301396168,
+        "percentuale_varianza_cumulata": 99.99999999999999,
+        "loadings": {
+          "Proteine (g)": 0.03933554728699858,
+          "Lipidi (g)": 0.009822282476625378,
+          "Carboidrati disponibili (g)": 0.0015847392306570602,
+          "Alcool (g)": 0.9931790812824839,
+          "Fibra totale (g)": 0.1093116580746717
+        }
+      }
+    },
+    "media_variabili": {
+      "Proteine (g)": 10.981516559691912,
+      "Lipidi (g)": 11.4844703465982,
+      "Carboidrati disponibili (g)": 15.834520924261872,
+      "Alcool (g)": 0.31835686777920413,
+      "Fibra totale (g)": 1.9238788189987162
+    }
+  },
+  "biplot": {
+    "componenti": [
+      "PC1",
+      "PC2"
+    ],
+    "fattore_scala_frecce": 71.92246520887203,
+    "regola_fattore": "la freccia più lunga è il 80% della distanza dall'origine dell'alimento più lontano",
+    "regola_etichette": "i 10 gruppi più lontani dall'origine nel piano PC1–PC2; un alimento entra nel gruppo se dista dal capofila al più il 3% della distanza massima dall'origine; un'etichetta senza spazio libero è omessa (etichettato = false)",
+    "gruppi_etichettati": [
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "201500",
+            "nome_alimento": "Zucchero, saccarosio",
+            "PC1": 88.62433014613794,
+            "PC2": 14.347853822067654
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "009200",
+            "nome_alimento": "Olio di oliva",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "009210",
+            "nome_alimento": "Olio di oliva extra vergine",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "009610",
+            "nome_alimento": "Olio di arachide",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "009620",
+            "nome_alimento": "Olio di cocco",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "009630",
+            "nome_alimento": "Olio di colza",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "009640",
+            "nome_alimento": "Olio di germe di grano",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "009650",
+            "nome_alimento": "Olio di girasole",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "009660",
+            "nome_alimento": "Olio di mais",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "009670",
+            "nome_alimento": "Olio di mandorle dolci",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "009680",
+            "nome_alimento": "Olio di palma",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "009690",
+            "nome_alimento": "Olio di sesamo",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "009700",
+            "nome_alimento": "Olio di soia",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "009710",
+            "nome_alimento": "Olio di vinacciolo",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "009799",
+            "nome_alimento": "Oli vegetali",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "194000",
+            "nome_alimento": "Olio di fegato di merluzzo",
+            "PC1": -39.26020611756817,
+            "PC2": 79.77275771721105
+          },
+          {
+            "codice_alimento": "193010",
+            "nome_alimento": "Strutto o sugna",
+            "PC1": -39.03454241460625,
+            "PC2": 78.91816132756352
+          },
+          {
+            "codice_alimento": "191010",
+            "nome_alimento": "Lardo",
+            "PC1": -39.00338079774668,
+            "PC2": 78.91148378287905
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "192010",
+            "nome_alimento": "Sego di bue",
+            "PC1": -38.37307477653469,
+            "PC2": 76.53686297333765
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "202010",
+            "nome_alimento": "Caramelle dure",
+            "PC1": 76.35673753549293,
+            "PC2": 10.622718379756714
+          },
+          {
+            "codice_alimento": "504100",
+            "nome_alimento": "Fecola di patate",
+            "PC1": 75.35544921447834,
+            "PC2": 10.393984703417145
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "009110",
+            "nome_alimento": "Margarina, 2/3 di grassi animali, 1/3 di grassi vegetali",
+            "PC1": -34.415279093597555,
+            "PC2": 64.68800729302535
+          },
+          {
+            "codice_alimento": "009100",
+            "nome_alimento": "Margarina, 100% vegetale",
+            "PC1": -34.40489188797772,
+            "PC2": 64.6857814447972
+          },
+          {
+            "codice_alimento": "190010",
+            "nome_alimento": "Burro",
+            "PC1": -33.588766663025766,
+            "PC2": 64.31818977167649
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "007300",
+            "nome_alimento": "Pesche, disidratate",
+            "PC1": 72.38263488225219,
+            "PC2": 10.597233106955384
+          },
+          {
+            "codice_alimento": "000320",
+            "nome_alimento": "Farina di manioca",
+            "PC1": 72.07646758085271,
+            "PC2": 9.562130213695617
+          },
+          {
+            "codice_alimento": "000300",
+            "nome_alimento": "Mais, amido",
+            "PC1": 71.95107108536513,
+            "PC2": 9.301145731081872
+          },
+          {
+            "codice_alimento": "003020",
+            "nome_alimento": "Corn flakes",
+            "PC1": 71.61265421458738,
+            "PC2": 10.359143932822738
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "003050",
+            "nome_alimento": "Riso, soffiato, da prima colazione",
+            "PC1": 69.3253312296678,
+            "PC2": 9.849366621144279
+          },
+          {
+            "codice_alimento": "007190",
+            "nome_alimento": "Mele, disidratate",
+            "PC1": 67.443285258022,
+            "PC2": 10.015351450226024
+          },
+          {
+            "codice_alimento": "000130",
+            "nome_alimento": "Riso Basmati, crudo",
+            "PC1": 66.68229903289985,
+            "PC2": 10.14606197247269
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "000600",
+            "nome_alimento": "Pane azzimo",
+            "PC1": 65.75010879723806,
+            "PC2": 9.005001976432585
+          },
+          {
+            "codice_alimento": "007010",
+            "nome_alimento": "Albicocche, disidratate",
+            "PC1": 65.6726608109992,
+            "PC2": 8.672355475534076
+          },
+          {
+            "codice_alimento": "000120",
+            "nome_alimento": "Riso, parboiled",
+            "PC1": 65.7366984907888,
+            "PC2": 8.106753450732647
+          },
+          {
+            "codice_alimento": "210010",
+            "nome_alimento": "Miele",
+            "PC1": 65.548403051393,
+            "PC2": 7.372966154114738
+          },
+          {
+            "codice_alimento": "000100",
+            "nome_alimento": "Riso, brillato",
+            "PC1": 64.9542534492668,
+            "PC2": 7.933544235051197
+          },
+          {
+            "codice_alimento": "000140",
+            "nome_alimento": "Riso Venere, crudo",
+            "PC1": 64.82308852931793,
+            "PC2": 8.873159638942225
+          },
+          {
+            "codice_alimento": "000270",
+            "nome_alimento": "Farina di riso",
+            "PC1": 63.627126092895324,
+            "PC2": 7.667194957800148
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "008620",
+            "nome_alimento": "Macadamia",
+            "PC1": -27.95293322590647,
+            "PC2": 58.65703370989365
+          }
+        ]
+      },
+      {
+        "etichettato": true,
+        "alimenti": [
+          {
+            "codice_alimento": "000950",
+            "nome_alimento": "Biscotti, secchi",
+            "PC1": 62.91805684142439,
+            "PC2": 15.129618593039805
+          }
+        ]
+      }
+    ]
+  },
+  "biplot_3d": {
+    "creato": true,
+    "componenti": [
+      "PC1",
+      "PC2",
+      "PC3"
+    ],
+    "fattore_scala_frecce": 72.41137334826497,
+    "regola_fattore": "la freccia più lunga è il 80% della distanza dall'origine dell'alimento più lontano, nello spazio PC1–PC2–PC3",
+    "percorso": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\grafici\\biplot_3d_pc1_pc2_pc3.html"
+  }
+}

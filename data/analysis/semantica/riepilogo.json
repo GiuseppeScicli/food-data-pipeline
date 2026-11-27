@@ -1,0 +1,27 @@
+{
+  "stato": "completato",
+  "motivo": null,
+  "tipo_analisi": "embedding delle chiavi degli alimenti (nome + descrizione del sapore)",
+  "eseguito_il": "2026-11-24T18:11:29+00:00",
+  "modello": "qwen3-embedding:4b",
+  "template_testo": "Alimento: {nome}. Sapore: {descrizione}",
+  "istruzione_modello": null,
+  "normalizzazione": "L2 (norma 1 per vettore)",
+  "dimensione_lotto": 16,
+  "numero_chiavi_database": 465,
+  "numero_chiavi_escluse": 1,
+  "numero_alimenti_delle_chiavi_escluse": 1,
+  "numero_chiavi_valide": 464,
+  "numero_chiavi_senza_alimenti": 0,
+  "percorsi": {
+    "parquet": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\embedding_chiavi.parquet",
+    "json_metadata": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\embedding_metadata.json",
+    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\errori.json",
+    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\riepilogo.json"
+  },
+  "digest_modello": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907",
+  "numero_chiavi_riusate": 0,
+  "numero_chiavi_calcolate": 464,
+  "secondi_calcolo": 21.833,
+  "dimensione_embedding": 2560
+}

@@ -1,0 +1,70 @@
+{
+  "versione_report": 1,
+  "id_esecuzione": "739458e1-9853-491e-b104-b6f6ea45a3fa",
+  "importatore": "chiavi_alimenti",
+  "modalita": "importazione",
+  "esecuzione_limitata": false,
+  "inizio_utc": "2026-11-24T17:11:38.385439+00:00",
+  "fine_utc": "2026-11-24T17:11:38.633185+00:00",
+  "durata_secondi": 0.247746,
+  "fase": "completato",
+  "controlli": {
+    "corrispondenza_anagrafica": {
+      "esito": "superato"
+    },
+    "ripartizione_piano": {
+      "esito": "superato",
+      "differenze": {}
+    },
+    "persistenza": {
+      "esito": "superato",
+      "differenze": [],
+      "numero_differenze": 0,
+      "chiavi_diverse": [],
+      "numero_chiavi_diverse": 0
+    }
+  },
+  "stato": "importato",
+  "dry_run": false,
+  "file": "chiavi_alimenti_descrizioni.xlsx",
+  "alimenti_nel_file": 900,
+  "chiavi_nel_file": 465,
+  "alimenti_in_anagrafica": 900,
+  "righe_previsti": {
+    "chiave": 465,
+    "chiave_alimento": 900
+  },
+  "righe_da_creare": {
+    "chiave": 0,
+    "chiave_alimento": 0
+  },
+  "righe_da_aggiornare": {
+    "chiave": 0,
+    "chiave_alimento": 0
+  },
+  "righe_invariati": {
+    "chiave": 465,
+    "chiave_alimento": 900
+  },
+  "righe_creati": {
+    "chiave": 0,
+    "chiave_alimento": 0
+  },
+  "righe_aggiornati": {
+    "chiave": 0,
+    "chiave_alimento": 0
+  },
+  "chiavi_senza_descrizione": [
+    "Dolce verde"
+  ],
+  "chiavi_da_eliminare": [],
+  "chiavi_eliminate": [],
+  "commit_eseguito": true,
+  "rollback_eseguito": false,
+  "avvisi": [],
+  "errori": [],
+  "numero_avvisi": 0,
+  "numero_errori": 0,
+  "avvisi_per_tipo": {},
+  "esito_transazione": "commit"
+}

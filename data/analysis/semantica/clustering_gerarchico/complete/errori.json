@@ -1,0 +1,20 @@
+{
+  "numero_chiavi_escluse": 1,
+  "numero_alimenti_delle_chiavi_escluse": 1,
+  "conteggio_per_motivo": {
+    "senza_descrizione": 1
+  },
+  "descrizione_motivi": {
+    "senza_descrizione": "la chiave non ha descrizione e quindi nessun embedding",
+    "descrizione_senza_embedding": "la chiave ha una descrizione ma nessun embedding del modello: rigenerare e importare gli embedding"
+  },
+  "escluse": [
+    {
+      "id_chiave": 114,
+      "nome": "Dolce verde",
+      "numero_alimenti": 1,
+      "motivo": "senza_descrizione",
+      "descrizione_motivo": "la chiave non ha descrizione e quindi nessun embedding"
+    }
+  ]
+}

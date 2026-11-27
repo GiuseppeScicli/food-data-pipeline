@@ -1,0 +1,61 @@
+{
+  "versione_report": 1,
+  "id_esecuzione": "b897ed21-6f1b-43ad-a65d-1baf2e3c9dca",
+  "importatore": "cottura_alimenti",
+  "modalita": "simulazione",
+  "esecuzione_limitata": false,
+  "inizio_utc": "2026-11-23T12:09:41.556465+00:00",
+  "fine_utc": "2026-11-23T12:09:41.837909+00:00",
+  "durata_secondi": 0.281444,
+  "fase": "completato",
+  "controlli": {
+    "sorgente": {
+      "esito": "superato",
+      "righe": 900
+    },
+    "corrispondenza_anagrafica": {
+      "esito": "superato"
+    },
+    "ripartizione_piano": {
+      "esito": "superato",
+      "differenze": {}
+    },
+    "persistenza": {
+      "esito": "non_eseguito",
+      "motivo": "simulazione"
+    }
+  },
+  "stato": "validato",
+  "dry_run": true,
+  "file": "cottura_alimenti.xlsx",
+  "alimenti_nel_file": 900,
+  "alimenti_cotti": 121,
+  "alimenti_non_cotti": 779,
+  "alimenti_in_anagrafica": 900,
+  "righe_previsti": {
+    "cottura_alimento": 900
+  },
+  "righe_da_creare": {
+    "cottura_alimento": 0
+  },
+  "righe_da_aggiornare": {
+    "cottura_alimento": 0
+  },
+  "righe_invariati": {
+    "cottura_alimento": 900
+  },
+  "righe_creati": {
+    "cottura_alimento": 0
+  },
+  "righe_aggiornati": {
+    "cottura_alimento": 0
+  },
+  "commit_eseguito": false,
+  "rollback_eseguito": true,
+  "avvisi": [],
+  "errori": [],
+  "numero_avvisi": 0,
+  "numero_errori": 0,
+  "avvisi_per_tipo": {},
+  "esito_transazione": "sola_lettura"
+}

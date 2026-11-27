@@ -1,0 +1,73 @@
+{
+  "stato": "completato",
+  "motivo": null,
+  "tipo_clustering": "gerarchico agglomerativo",
+  "eseguito_il": "2026-11-23T14:06:35+00:00",
+  "metodo_linkage": "complete",
+  "metrica": "euclidea",
+  "standardizzato": false,
+  "unita": "g per 100 g di parte edibile",
+  "nutrienti": [
+    "Proteine (g)",
+    "Lipidi (g)",
+    "Carboidrati disponibili (g)"
+  ],
+  "valore_tracce": 0.0001,
+  "numero_alimenti_anagrafica": 900,
+  "numero_alimenti_cotti_esclusi": 121,
+  "numero_alimenti_non_cotti": 779,
+  "categorie_escluse": [
+    "Bevande alcoliche"
+  ],
+  "numero_alimenti_esclusi_per_categoria": {
+    "Bevande alcoliche": 13
+  },
+  "numero_alimenti_esclusi_per_dati": 0,
+  "numero_alimenti_utilizzati": 766,
+  "esclusi_per_motivo": {},
+  "statistiche_descrittive": {
+    "Proteine (g)": {
+      "media": 11.167624281984335,
+      "deviazione_standard": 10.014108364197002,
+      "minimo": 0.0,
+      "massimo": 86.5,
+      "quota_varianza_totale": 0.0959195574215099,
+      "alimenti_con_valore_zero": 19,
+      "alimenti_con_tracce": 2
+    },
+    "Lipidi (g)": {
+      "media": 11.679376370757183,
+      "deviazione_standard": 19.172818566085812,
+      "minimo": 0.0,
+      "massimo": 99.9,
+      "quota_varianza_totale": 0.35160457547930896,
+      "alimenti_con_valore_zero": 17,
+      "alimenti_con_tracce": 23
+    },
+    "Carboidrati disponibili (g)": {
+      "media": 15.958996475195823,
+      "deviazione_standard": 24.03340802065122,
+      "minimo": 0.0,
+      "massimo": 104.5,
+      "quota_varianza_totale": 0.5524758670991812,
+      "alimenti_con_valore_zero": 119,
+      "alimenti_con_tracce": 13
+    }
+  },
+  "percorsi": {
+    "csv_fusioni": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_gerarchico\\complete\\fusioni_clustering.csv",
+    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_gerarchico\\complete\\errori.json",
+    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_gerarchico\\complete\\riepilogo.json",
+    "dendrogrammi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_gerarchico\\complete\\dendrogrammi",
+    "grafici": {
+      "distanze": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_gerarchico\\complete\\grafici\\indicatori_distanze.png",
+      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_gerarchico\\complete\\grafici\\indicatori_varianza.png",
+      "bilanciamento": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_gerarchico\\complete\\grafici\\indicatori_bilanciamento.png"
+    }
+  },
+  "varianza_totale": 1045.4840391850275,
+  "scomposizione_varianza_verificata": true,
+  "scarto_massimo_scomposizione_varianza": 1.3642420526593924e-12,
+  "numero_fusioni": 765,
+  "numero_dendrogrammi": 64
+}

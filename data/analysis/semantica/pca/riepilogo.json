@@ -1,0 +1,222 @@
+{
+  "stato": "completato",
+  "motivo": null,
+  "tipo_analisi": "analisi delle componenti principali (PCA)",
+  "eseguito_il": "2026-11-25T17:58:41+00:00",
+  "implementazione": "sklearn.decomposition.PCA (scikit-learn 1.9.1), svd_solver='full'",
+  "oggetto": "chiavi degli alimenti (un embedding per chiave)",
+  "modello_embedding": "qwen3-embedding:4b",
+  "digest_modello": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907",
+  "dimensione_embedding": 2560,
+  "normalizzazione": "L2 (norma 1 per vettore)",
+  "standardizzato": false,
+  "centrato": true,
+  "numero_chiavi_catalogo": 465,
+  "numero_chiavi_escluse": 1,
+  "numero_chiavi_utilizzate": 464,
+  "numero_alimenti_coperti": 899,
+  "esclusi_per_motivo": {
+    "senza_descrizione": 1
+  },
+  "componenti_nel_grafico": 30,
+  "componenti_nei_punteggi": 10,
+  "percorsi": {
+    "csv_componenti": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\componenti.csv",
+    "csv_punteggi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\punteggi.csv",
+    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\errori.json",
+    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\riepilogo.json",
+    "grafici": {
+      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\grafici\\varianza_spiegata.png",
+      "cumulata": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\grafici\\varianza_cumulata.png",
+      "proiezione_3d": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\grafici\\proiezione_3d_pc1_pc2_pc3.html"
+    }
+  },
+  "risultati": {
+    "numero_componenti": 464,
+    "nota_numero_componenti": "min(chiavi, dimensioni); dopo la centratura il rango è al più chiavi − 1, quindi l'ultima componente ha varianza praticamente nulla",
+    "varianza_totale": 0.3300230890151398,
+    "nota_varianza": "varianze con denominatore n − 1, come in scikit-learn",
+    "scomposizione_varianza_verificata": true,
+    "scarto_scomposizione_varianza": 0.0,
+    "componenti_per_soglia": {
+      "80%": 92,
+      "90%": 159,
+      "95%": 226
+    },
+    "percentuale_cumulata_prime_componenti": {
+      "1": 9.922532482027407,
+      "2": 14.760368827355661,
+      "3": 18.541253568736522,
+      "5": 24.558410014412065,
+      "10": 34.649248097715414,
+      "20": 47.11064999321506,
+      "30": 55.52907340270365,
+      "50": 67.03030176570888,
+      "100": 81.73979638522201
+    },
+    "riduzione_suggerita_prima_del_clustering": {
+      "soglia": "90%",
+      "numero_componenti": 159,
+      "nota": "indicazione, non applicata: il clustering semantico usa ancora gli embedding completi"
+    },
+    "componenti": {
+      "PC1": {
+        "varianza_spiegata": 0.032746648205717474,
+        "percentuale_varianza_spiegata": 9.922532482027407,
+        "percentuale_varianza_cumulata": 9.922532482027407
+      },
+      "PC2": {
+        "varianza_spiegata": 0.015965976948349447,
+        "percentuale_varianza_spiegata": 4.837836345328253,
+        "percentuale_varianza_cumulata": 14.760368827355661
+      },
+      "PC3": {
+        "varianza_spiegata": 0.012477792615607209,
+        "percentuale_varianza_spiegata": 3.780884741380864,
+        "percentuale_varianza_cumulata": 18.541253568736522
+      },
+      "PC4": {
+        "varianza_spiegata": 0.011693859764102381,
+        "percentuale_varianza_spiegata": 3.543345951642167,
+        "percentuale_varianza_cumulata": 22.08459952037869
+      },
+      "PC5": {
+        "varianza_spiegata": 0.008164145808789637,
+        "percentuale_varianza_spiegata": 2.4738104940333754,
+        "percentuale_varianza_cumulata": 24.558410014412065
+      },
+      "PC6": {
+        "varianza_spiegata": 0.008081887530462293,
+        "percentuale_varianza_spiegata": 2.448885486945896,
+        "percentuale_varianza_cumulata": 27.007295501357966
+      },
+      "PC7": {
+        "varianza_spiegata": 0.006866247989415,
+        "percentuale_varianza_spiegata": 2.080535640674526,
+        "percentuale_varianza_cumulata": 29.08783114203249
+      },
+      "PC8": {
+        "varianza_spiegata": 0.006598141139888165,
+        "percentuale_varianza_spiegata": 1.999296824830785,
+        "percentuale_varianza_cumulata": 31.087127966863275
+      },
+      "PC9": {
+        "varianza_spiegata": 0.0060423100182911945,
+        "percentuale_varianza_spiegata": 1.8308749355454956,
+        "percentuale_varianza_cumulata": 32.91800290240877
+      },
+      "PC10": {
+        "varianza_spiegata": 0.005713508871977173,
+        "percentuale_varianza_spiegata": 1.7312451953066428,
+        "percentuale_varianza_cumulata": 34.649248097715414
+      },
+      "PC11": {
+        "varianza_spiegata": 0.005268278989359133,
+        "percentuale_varianza_spiegata": 1.5963364881774835,
+        "percentuale_varianza_cumulata": 36.2455845858929
+      },
+      "PC12": {
+        "varianza_spiegata": 0.004821197898938231,
+        "percentuale_varianza_spiegata": 1.4608668482334757,
+        "percentuale_varianza_cumulata": 37.70645143412638
+      },
+      "PC13": {
+        "varianza_spiegata": 0.004606417082928009,
+        "percentuale_varianza_spiegata": 1.395786305944397,
+        "percentuale_varianza_cumulata": 39.10223774007077
+      },
+      "PC14": {
+        "varianza_spiegata": 0.004421373165605623,
+        "percentuale_varianza_spiegata": 1.3397163146372442,
+        "percentuale_varianza_cumulata": 40.44195405470802
+      },
+      "PC15": {
+        "varianza_spiegata": 0.0040029099457749235,
+        "percentuale_varianza_spiegata": 1.2129181499756492,
+        "percentuale_varianza_cumulata": 41.65487220468367
+      },
+      "PC16": {
+        "varianza_spiegata": 0.0037958230138003765,
+        "percentuale_varianza_spiegata": 1.1501689245828017,
+        "percentuale_varianza_cumulata": 42.80504112926647
+      },
+      "PC17": {
+        "varianza_spiegata": 0.003728991907836646,
+        "percentuale_varianza_spiegata": 1.1299184911470175,
+        "percentuale_varianza_cumulata": 43.93495962041349
+      },
+      "PC18": {
+        "varianza_spiegata": 0.003690205434664394,
+        "percentuale_varianza_spiegata": 1.118165836722747,
+        "percentuale_varianza_cumulata": 45.05312545713623
+      },
+      "PC19": {
+        "varianza_spiegata": 0.00344292792354027,
+        "percentuale_varianza_spiegata": 1.0432385000136537,
+        "percentuale_varianza_cumulata": 46.09636395714989
+      },
+      "PC20": {
+        "varianza_spiegata": 0.0033473781076715013,
+        "percentuale_varianza_spiegata": 1.0142860360651735,
+        "percentuale_varianza_cumulata": 47.11064999321506
+      },
+      "PC21": {
+        "varianza_spiegata": 0.003230996437916346,
+        "percentuale_varianza_spiegata": 0.9790213307675948,
+        "percentuale_varianza_cumulata": 48.08967132398266
+      },
+      "PC22": {
+        "varianza_spiegata": 0.003073994920500746,
+        "percentuale_varianza_spiegata": 0.9314484418875694,
+        "percentuale_varianza_cumulata": 49.021119765870225
+      },
+      "PC23": {
+        "varianza_spiegata": 0.0029824399900433675,
+        "percentuale_varianza_spiegata": 0.9037064645821031,
+        "percentuale_varianza_cumulata": 49.92482623045233
+      },
+      "PC24": {
+        "varianza_spiegata": 0.0029148317218125963,
+        "percentuale_varianza_spiegata": 0.8832205439053019,
+        "percentuale_varianza_cumulata": 50.80804677435763
+      },
+      "PC25": {
+        "varianza_spiegata": 0.002791618999360191,
+        "percentuale_varianza_spiegata": 0.8458859674609388,
+        "percentuale_varianza_cumulata": 51.653932741818565
+      },
+      "PC26": {
+        "varianza_spiegata": 0.0026717946469212855,
+        "percentuale_varianza_spiegata": 0.8095780979732351,
+        "percentuale_varianza_cumulata": 52.4635108397918
+      },
+      "PC27": {
+        "varianza_spiegata": 0.0026163675052931555,
+        "percentuale_varianza_spiegata": 0.7927831695354894,
+        "percentuale_varianza_cumulata": 53.2562940093273
+      },
+      "PC28": {
+        "varianza_spiegata": 0.0025672064641369032,
+        "percentuale_varianza_spiegata": 0.7778869265777743,
+        "percentuale_varianza_cumulata": 54.03418093590508
+      },
+      "PC29": {
+        "varianza_spiegata": 0.0024905303941892935,
+        "percentuale_varianza_spiegata": 0.7546533794412913,
+        "percentuale_varianza_cumulata": 54.78883431534637
+      },
+      "PC30": {
+        "varianza_spiegata": 0.00244295990219401,
+        "percentuale_varianza_spiegata": 0.7402390873572906,
+        "percentuale_varianza_cumulata": 55.52907340270365
+      }
+    },
+    "nota_componenti": "elencate le prime 30; tutte sono in componenti.csv"
+  },
+  "proiezione_3d": {
+    "creato": true,
+    "percentuale_varianza_rappresentata": 18.541253568736522,
+    "nota": "solo punti delle chiavi: i loadings degli embedding non sono interpretabili",
+    "percorso": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\grafici\\proiezione_3d_pc1_pc2_pc3.html"
+  }
+}

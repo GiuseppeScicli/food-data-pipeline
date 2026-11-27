@@ -1,0 +1,153 @@
+{
+  "stato": "completato",
+  "motivo": null,
+  "tipo_clustering": "gerarchico agglomerativo",
+  "eseguito_il": "2026-11-25T15:02:28+00:00",
+  "metodo_linkage": "ward",
+  "metrica": "euclidea",
+  "standardizzato": true,
+  "metodo_standardizzazione": "(x − media) / deviazione standard con denominatore n − 1",
+  "unita": "mg per 100 g di parte edibile (prima della standardizzazione)",
+  "minerali": [
+    "Calcio (mg)",
+    "Ferro (mg)",
+    "Fosforo (mg)",
+    "Potassio (mg)",
+    "Sodio (mg)"
+  ],
+  "valore_tracce": 0.0001,
+  "imputazione": "nessuna: alimenti con un minerale mancante esclusi (stessi alimenti della PCA)",
+  "numero_alimenti_anagrafica": 900,
+  "numero_alimenti_cotti_esclusi": 121,
+  "numero_alimenti_non_cotti": 779,
+  "categorie_escluse": [],
+  "numero_alimenti_esclusi_per_dati": 295,
+  "numero_alimenti_utilizzati": 484,
+  "esclusi_per_motivo": {
+    "riga_nutriente_assente": 385,
+    "corpominerale_assente": 106
+  },
+  "alimenti_esclusi_per_motivo": {
+    "riga_nutriente_assente": 189,
+    "corpominerale_assente": 106
+  },
+  "valori_mancanti_per_minerale": {
+    "Sodio (mg)": 126,
+    "Potassio (mg)": 126,
+    "Calcio (mg)": 27,
+    "Ferro (mg)": 43,
+    "Fosforo (mg)": 63
+  },
+  "alimenti_utilizzati_per_categoria": {
+    "Alimenti Etnici": 7,
+    "Bevande alcoliche": 5,
+    "Carni fresche": 39,
+    "Carni trasformate e conservate": 36,
+    "Cereali e derivati": 47,
+    "Dolci": 12,
+    "Formaggi e latticini": 22,
+    "Frattaglie": 11,
+    "Frutta": 60,
+    "Frutta secca a guscio e semi oleaginosi": 14,
+    "Latte e yogurt": 13,
+    "Legumi": 19,
+    "Oli e grassi": 16,
+    "Prodotti della pesca": 47,
+    "Prodotti vari": 13,
+    "Ricette Italiane": 47,
+    "Uova": 5,
+    "Verdure e ortaggi": 71
+  },
+  "statistiche_descrittive": {
+    "Calcio (mg)": {
+      "media": 79.11363760330579,
+      "mediana": 25.0,
+      "deviazione_standard": 174.05035238620846,
+      "minimo": 0.0,
+      "massimo": 1323.0,
+      "quota_varianza_non_standardizzata": 0.0645968528933989,
+      "alimenti_con_valore_zero": 11,
+      "alimenti_con_tracce": 6
+    },
+    "Ferro (mg)": {
+      "media": 1.733679338842975,
+      "mediana": 1.0,
+      "deviazione_standard": 2.8512168336576744,
+      "minimo": 0.0,
+      "massimo": 42.0,
+      "quota_varianza_non_standardizzata": 1.7334927878545737e-05,
+      "alimenti_con_valore_zero": 6,
+      "alimenti_con_tracce": 8
+    },
+    "Fosforo (mg)": {
+      "media": 162.0888429752066,
+      "mediana": 130.0,
+      "deviazione_standard": 167.04317625214728,
+      "minimo": 0.0,
+      "massimo": 1200.0,
+      "quota_varianza_non_standardizzata": 0.05950028210994209,
+      "alimenti_con_valore_zero": 16,
+      "alimenti_con_tracce": 0
+    },
+    "Potassio (mg)": {
+      "media": 315.15496198347114,
+      "mediana": 261.0,
+      "deviazione_standard": 286.79300638002974,
+      "minimo": 0.0,
+      "massimo": 2160.0,
+      "quota_varianza_non_standardizzata": 0.17538750879400553,
+      "alimenti_con_valore_zero": 1,
+      "alimenti_con_tracce": 16
+    },
+    "Sodio (mg)": {
+      "media": 278.04752479338845,
+      "mediana": 59.5,
+      "deviazione_standard": 573.1557891022638,
+      "minimo": 0.0,
+      "massimo": 5720.0,
+      "quota_varianza_non_standardizzata": 0.7004980212747749,
+      "alimenti_con_valore_zero": 2,
+      "alimenti_con_tracce": 20
+    }
+  },
+  "percorsi": {
+    "csv_fusioni": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\clustering_gerarchico\\ward\\fusioni_clustering.csv",
+    "csv_valori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\clustering_gerarchico\\ward\\valori_alimenti.csv",
+    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\clustering_gerarchico\\ward\\errori.json",
+    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\clustering_gerarchico\\ward\\riepilogo.json",
+    "dendrogrammi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\clustering_gerarchico\\ward\\dendrogrammi",
+    "grafici": {
+      "distanze": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\clustering_gerarchico\\ward\\grafici\\indicatori_distanze.png",
+      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\clustering_gerarchico\\ward\\grafici\\indicatori_varianza.png",
+      "bilanciamento": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\clustering_gerarchico\\ward\\grafici\\indicatori_bilanciamento.png"
+    }
+  },
+  "standardizzazione": {
+    "Calcio (mg)": {
+      "media": 79.11363760330579,
+      "deviazione_standard": 174.05035238620846
+    },
+    "Ferro (mg)": {
+      "media": 1.733679338842975,
+      "deviazione_standard": 2.8512168336576744
+    },
+    "Fosforo (mg)": {
+      "media": 162.0888429752066,
+      "deviazione_standard": 167.04317625214728
+    },
+    "Potassio (mg)": {
+      "media": 315.15496198347114,
+      "deviazione_standard": 286.79300638002974
+    },
+    "Sodio (mg)": {
+      "media": 278.04752479338845,
+      "deviazione_standard": 573.1557891022638
+    }
+  },
+  "varianza_totale": 4.989669421487603,
+  "nota_varianza": "varianze calcolate sui valori standardizzati (divisore n, come negli indicatori del clustering dei macronutrienti): la varianza totale è (n − 1) / n × numero di minerali",
+  "scomposizione_varianza_verificata": true,
+  "scarto_massimo_scomposizione_varianza": 6.217248937900877e-15,
+  "numero_fusioni": 483,
+  "numero_dendrogrammi": 64
+}

@@ -1,0 +1,165 @@
+{
+  "stato": "completato",
+  "motivo": null,
+  "tipo_clustering": "gerarchico agglomerativo",
+  "eseguito_il": "2026-11-25T16:35:06+00:00",
+  "metodo_linkage": "ward",
+  "metrica": "euclidea",
+  "standardizzato": true,
+  "metodo_standardizzazione": "(x − media) / deviazione standard con denominatore n − 1",
+  "unita": "mg per 100 g di parte edibile (Vitamina A retinolo equivalente in µg per 100 g) (prima della standardizzazione)",
+  "variabili": [
+    "Tiamina (mg)",
+    "Riboflavina (mg)",
+    "Niacina (mg)",
+    "Vitamina A retinolo equivalente (μg)",
+    "Vitamina C (mg)"
+  ],
+  "valore_tracce": 0.0001,
+  "imputazione": "nessuna: alimenti con una vitamina mancante esclusi (stessi alimenti della PCA)",
+  "numero_alimenti_anagrafica": 900,
+  "numero_alimenti_cotti_esclusi": 121,
+  "numero_alimenti_non_cotti": 779,
+  "categorie_escluse": [],
+  "numero_alimenti_esclusi_per_dati": 346,
+  "numero_alimenti_utilizzati": 433,
+  "esclusi_per_motivo": {
+    "riga_nutriente_assente": 698,
+    "corpovitamine_assente": 72
+  },
+  "alimenti_esclusi_per_motivo": {
+    "riga_nutriente_assente": 274,
+    "corpovitamine_assente": 72
+  },
+  "valori_mancanti_per_vitamina": {
+    "Tiamina (mg)": 155,
+    "Riboflavina (mg)": 158,
+    "Niacina (mg)": 207,
+    "Vitamina A retinolo equivalente (μg)": 151,
+    "Vitamina C (mg)": 27
+  },
+  "alimenti_con_tracce_per_vitamina": {
+    "Tiamina (mg)": 11,
+    "Riboflavina (mg)": 3,
+    "Niacina (mg)": 6,
+    "Vitamina A retinolo equivalente (μg)": 94,
+    "Vitamina C (mg)": 51
+  },
+  "alimenti_solo_tracce": {
+    "numero": 0,
+    "nota": "alimenti inclusi con tutte le vitamine in tracce (0.0001 ciascuna): hanno tutti lo stesso profilo",
+    "alimenti": []
+  },
+  "alimenti_utilizzati_per_categoria": {
+    "Alimenti Etnici": 7,
+    "Bevande alcoliche": 7,
+    "Carni fresche": 33,
+    "Carni trasformate e conservate": 33,
+    "Cereali e derivati": 38,
+    "Dolci": 15,
+    "Formaggi e latticini": 20,
+    "Frattaglie": 8,
+    "Frutta": 56,
+    "Frutta secca a guscio e semi oleaginosi": 13,
+    "Latte e yogurt": 12,
+    "Legumi": 13,
+    "Oli e grassi": 17,
+    "Prodotti della pesca": 45,
+    "Prodotti vari": 15,
+    "Ricette Italiane": 27,
+    "Uova": 7,
+    "Verdure e ortaggi": 67
+  },
+  "statistiche_descrittive": {
+    "Tiamina (mg)": {
+      "media": 0.15531431870669749,
+      "mediana": 0.08,
+      "deviazione_standard": 0.22604306236754987,
+      "minimo": 0.0,
+      "massimo": 2.44,
+      "quota_varianza_non_standardizzata": 1.8342352356096985e-08,
+      "alimenti_con_valore_zero": 33,
+      "alimenti_con_tracce": 11
+    },
+    "Riboflavina (mg)": {
+      "media": 0.19258729792147805,
+      "mediana": 0.11,
+      "deviazione_standard": 0.3606090125159494,
+      "minimo": 0.0,
+      "massimo": 3.3,
+      "quota_varianza_non_standardizzata": 4.668160940807057e-08,
+      "alimenti_con_valore_zero": 30,
+      "alimenti_con_tracce": 3
+    },
+    "Niacina (mg)": {
+      "media": 2.279539491916859,
+      "mediana": 1.0,
+      "deviazione_standard": 3.0521086260744514,
+      "minimo": 0.0,
+      "massimo": 29.6,
+      "quota_varianza_non_standardizzata": 3.344049056923537e-06,
+      "alimenti_con_valore_zero": 33,
+      "alimenti_con_tracce": 6
+    },
+    "Vitamina A retinolo equivalente (μg)": {
+      "media": 271.90764295612007,
+      "mediana": 8.0,
+      "deviazione_standard": 1668.7839864710725,
+      "minimo": 0.0,
+      "massimo": 18000.0,
+      "quota_varianza_non_standardizzata": 0.9997074177126152,
+      "alimenti_con_valore_zero": 84,
+      "alimenti_con_tracce": 94
+    },
+    "Vitamina C (mg)": {
+      "media": 10.17322193995381,
+      "mediana": 0.0001,
+      "deviazione_standard": 28.381980519710982,
+      "minimo": 0.0,
+      "massimo": 243.0,
+      "quota_varianza_non_standardizzata": 0.0002891732143661291,
+      "alimenti_con_valore_zero": 198,
+      "alimenti_con_tracce": 51
+    }
+  },
+  "percorsi": {
+    "csv_fusioni": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\clustering_gerarchico\\ward\\fusioni_clustering.csv",
+    "csv_valori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\clustering_gerarchico\\ward\\valori_alimenti.csv",
+    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\clustering_gerarchico\\ward\\errori.json",
+    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\clustering_gerarchico\\ward\\riepilogo.json",
+    "dendrogrammi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\clustering_gerarchico\\ward\\dendrogrammi",
+    "grafici": {
+      "distanze": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\clustering_gerarchico\\ward\\grafici\\indicatori_distanze.png",
+      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\clustering_gerarchico\\ward\\grafici\\indicatori_varianza.png",
+      "bilanciamento": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\vitamine\\clustering_gerarchico\\ward\\grafici\\indicatori_bilanciamento.png"
+    }
+  },
+  "standardizzazione": {
+    "Tiamina (mg)": {
+      "media": 0.15531431870669749,
+      "deviazione_standard": 0.22604306236754987
+    },
+    "Riboflavina (mg)": {
+      "media": 0.19258729792147805,
+      "deviazione_standard": 0.3606090125159494
+    },
+    "Niacina (mg)": {
+      "media": 2.279539491916859,
+      "deviazione_standard": 3.0521086260744514
+    },
+    "Vitamina A retinolo equivalente (μg)": {
+      "media": 271.90764295612007,
+      "deviazione_standard": 1668.7839864710725
+    },
+    "Vitamina C (mg)": {
+      "media": 10.17322193995381,
+      "deviazione_standard": 28.381980519710982
+    }
+  },
+  "varianza_totale": 4.988452655889145,
+  "nota_varianza": "varianze calcolate sui valori standardizzati (divisore n, come negli indicatori del clustering dei macronutrienti): la varianza totale è (n − 1) / n × numero di variabili",
+  "scomposizione_varianza_verificata": true,
+  "scarto_massimo_scomposizione_varianza": 5.329070518200751e-15,
+  "numero_fusioni": 432,
+  "numero_dendrogrammi": 64
+}

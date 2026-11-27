@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "creato_il": "2026-11-24T18:11:29+00:00",
+  "modello": "qwen3-embedding:4b",
+  "digest_modello": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907",
+  "fornitore": "Ollama (locale)",
+  "dimensione_embedding": 2560,
+  "tipo_valori": "float32",
+  "normalizzazione": "L2 (norma 1 per vettore)",
+  "template_testo": "Alimento: {nome}. Sapore: {descrizione}",
+  "istruzione_modello": null,
+  "numero_chiavi": 464,
+  "file_embedding": "embedding_chiavi.parquet",
+  "colonne": [
+    "id_chiave",
+    "nome",
+    "descrizione",
+    "numero_alimenti",
+    "testo_embedding",
+    "impronta",
+    "embedding"
+  ]
+}

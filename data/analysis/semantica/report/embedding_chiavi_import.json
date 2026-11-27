@@ -1,0 +1,62 @@
+{
+  "versione_report": 1,
+  "id_esecuzione": "581a134d-a94f-48b4-ac4a-da2a73821581",
+  "importatore": "embedding_chiavi",
+  "modalita": "importazione",
+  "esecuzione_limitata": false,
+  "inizio_utc": "2026-11-24T18:27:14.516690+00:00",
+  "fine_utc": "2026-11-24T18:27:15.746158+00:00",
+  "durata_secondi": 1.229468,
+  "fase": "completato",
+  "controlli": {
+    "corrispondenza_chiavi": {
+      "esito": "superato"
+    },
+    "ripartizione_piano": {
+      "esito": "superato",
+      "differenze": {}
+    },
+    "persistenza": {
+      "esito": "superato",
+      "differenze": [],
+      "numero_differenze": 0
+    }
+  },
+  "stato": "importato",
+  "dry_run": false,
+  "file": "embedding_chiavi.parquet",
+  "modello": "qwen3-embedding:4b",
+  "digest_modello": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907",
+  "dimensione": 2560,
+  "embedding_nel_file": 464,
+  "chiavi_nel_database": 465,
+  "righe_previsti": {
+    "embedding_chiave": 464
+  },
+  "righe_da_creare": {
+    "embedding_chiave": 0
+  },
+  "righe_da_aggiornare": {
+    "embedding_chiave": 0
+  },
+  "righe_invariati": {
+    "embedding_chiave": 464
+  },
+  "righe_creati": {
+    "embedding_chiave": 0
+  },
+  "righe_aggiornati": {
+    "embedding_chiave": 0
+  },
+  "righe_da_eliminare": [],
+  "righe_eliminate": [],
+  "chiavi_con_descrizione_senza_embedding": [],
+  "commit_eseguito": true,
+  "rollback_eseguito": false,
+  "avvisi": [],
+  "errori": [],
+  "numero_avvisi": 0,
+  "numero_errori": 0,
+  "avvisi_per_tipo": {},
+  "esito_transazione": "commit"
+}

@@ -1,0 +1,233 @@
+{
+  "stato": "completato",
+  "motivo": null,
+  "tipo_clustering": "gerarchico agglomerativo",
+  "eseguito_il": "2026-11-25T17:10:51+00:00",
+  "metodo_linkage": "ward",
+  "metrica": "euclidea",
+  "standardizzato": true,
+  "metodo_standardizzazione": "(x − media) / deviazione standard con denominatore n − 1",
+  "unita": "g per 100 g di proteine (prima della standardizzazione)",
+  "variabili": [
+    "Istidina",
+    "Isoleucina",
+    "Leucina",
+    "Lisina",
+    "Treonina",
+    "Triptofano",
+    "Valina",
+    "Metionina + Cistina",
+    "Fenilalanina + Tirosina"
+  ],
+  "valore_tracce": 0.0001,
+  "imputazione": "nessuna: alimenti con una componente mancante esclusi (stessi alimenti della PCA)",
+  "numero_alimenti_anagrafica": 900,
+  "numero_alimenti_cotti_esclusi": 121,
+  "numero_alimenti_non_cotti": 779,
+  "categorie_escluse": [
+    "Bevande alcoliche"
+  ],
+  "numero_alimenti_esclusi_per_categoria": {
+    "Bevande alcoliche": 13
+  },
+  "numero_alimenti_esclusi_per_dati": 624,
+  "numero_alimenti_utilizzati": 142,
+  "esclusi_per_motivo": {
+    "corpoaminoacidi_assente": 587,
+    "riga_nutriente_assente": 54
+  },
+  "alimenti_esclusi_per_motivo": {
+    "corpoaminoacidi_assente": 587,
+    "riga_nutriente_assente": 37
+  },
+  "valori_mancanti_per_aminoacido": {
+    "Triptofano": 10,
+    "Cistina": 12,
+    "Lisina": 16,
+    "Istidina": 8,
+    "Tirosina": 5,
+    "Metionina": 3
+  },
+  "alimenti_con_tracce_per_aminoacido": {
+    "Istidina": 0,
+    "Isoleucina": 0,
+    "Leucina": 0,
+    "Lisina": 0,
+    "Treonina": 0,
+    "Triptofano": 0,
+    "Valina": 0,
+    "Metionina": 0,
+    "Cistina": 0,
+    "Fenilalanina": 0,
+    "Tirosina": 0
+  },
+  "alimenti_solo_tracce": {
+    "numero": 0,
+    "nota": "alimenti inclusi con tutte le componenti in tracce (0.0001 ciascuna, 0.0002 nelle somme di due componenti): hanno tutti lo stesso profilo",
+    "alimenti": []
+  },
+  "alimenti_utilizzati_per_categoria": {
+    "Carni fresche": 36,
+    "Carni trasformate e conservate": 9,
+    "Cereali e derivati": 19,
+    "Dolci": 3,
+    "Formaggi e latticini": 11,
+    "Frattaglie": 3,
+    "Frutta": 4,
+    "Frutta secca a guscio e semi oleaginosi": 10,
+    "Latte e yogurt": 3,
+    "Legumi": 14,
+    "Prodotti della pesca": 13,
+    "Prodotti vari": 1,
+    "Uova": 5,
+    "Verdure e ortaggi": 11
+  },
+  "statistiche_descrittive": {
+    "Istidina": {
+      "media": 2.870985915492958,
+      "mediana": 2.7,
+      "deviazione_standard": 0.8760519997027565,
+      "minimo": 1.38,
+      "massimo": 7.5,
+      "quota_varianza_non_standardizzata": 0.052539363981151825,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Isoleucina": {
+      "media": 4.435422535211267,
+      "mediana": 4.550000000000001,
+      "deviazione_standard": 0.787851574781523,
+      "minimo": 1.2,
+      "massimo": 5.49,
+      "quota_varianza_non_standardizzata": 0.042492653837656616,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Leucina": {
+      "media": 7.872042253521126,
+      "mediana": 8.024999999999999,
+      "deviazione_standard": 1.4358715142011058,
+      "minimo": 2.8,
+      "massimo": 12.7,
+      "quota_varianza_non_standardizzata": 0.14114197818800572,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Lisina": {
+      "media": 6.676830985915492,
+      "mediana": 7.415,
+      "deviazione_standard": 2.5358094570446963,
+      "minimo": 1.39,
+      "massimo": 11.12,
+      "quota_varianza_non_standardizzata": 0.4402083487088032,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Treonina": {
+      "media": 4.033732394366197,
+      "mediana": 4.105,
+      "deviazione_standard": 0.7458534158601505,
+      "minimo": 1.71,
+      "massimo": 5.64,
+      "quota_varianza_non_standardizzata": 0.0380830748758504,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Triptofano": {
+      "media": 1.105211267605634,
+      "mediana": 1.05,
+      "deviazione_standard": 0.25760136973188535,
+      "minimo": 0.5,
+      "massimo": 2.32,
+      "quota_varianza_non_standardizzata": 0.004542776561901143,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Valina": {
+      "media": 5.3059859154929585,
+      "mediana": 5.220000000000001,
+      "deviazione_standard": 0.992823939924267,
+      "minimo": 2.4,
+      "massimo": 12.25,
+      "quota_varianza_non_standardizzata": 0.06747913735711028,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Metionina + Cistina": {
+      "media": 3.6752112676056328,
+      "mediana": 3.785,
+      "deviazione_standard": 0.9633663777320035,
+      "minimo": 1.4,
+      "massimo": 6.859999999999999,
+      "quota_varianza_non_standardizzata": 0.0635342650607419,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    },
+    "Fenilalanina + Tirosina": {
+      "media": 7.996830985915494,
+      "mediana": 7.7749999999999995,
+      "deviazione_standard": 1.4801367435957677,
+      "minimo": 3.4,
+      "massimo": 17.5,
+      "quota_varianza_non_standardizzata": 0.14997840142877886,
+      "alimenti_con_valore_zero": 0,
+      "alimenti_con_tracce": 0
+    }
+  },
+  "percorsi": {
+    "csv_fusioni": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_gerarchico\\ward\\fusioni_clustering.csv",
+    "csv_valori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_gerarchico\\ward\\valori_alimenti.csv",
+    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_gerarchico\\ward\\errori.json",
+    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_gerarchico\\ward\\riepilogo.json",
+    "dendrogrammi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_gerarchico\\ward\\dendrogrammi",
+    "grafici": {
+      "distanze": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_gerarchico\\ward\\grafici\\indicatori_distanze.png",
+      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_gerarchico\\ward\\grafici\\indicatori_varianza.png",
+      "bilanciamento": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_gerarchico\\ward\\grafici\\indicatori_bilanciamento.png"
+    }
+  },
+  "standardizzazione": {
+    "Istidina": {
+      "media": 2.870985915492958,
+      "deviazione_standard": 0.8760519997027565
+    },
+    "Isoleucina": {
+      "media": 4.435422535211267,
+      "deviazione_standard": 0.787851574781523
+    },
+    "Leucina": {
+      "media": 7.872042253521126,
+      "deviazione_standard": 1.4358715142011058
+    },
+    "Lisina": {
+      "media": 6.676830985915492,
+      "deviazione_standard": 2.5358094570446963
+    },
+    "Treonina": {
+      "media": 4.033732394366197,
+      "deviazione_standard": 0.7458534158601505
+    },
+    "Triptofano": {
+      "media": 1.105211267605634,
+      "deviazione_standard": 0.25760136973188535
+    },
+    "Valina": {
+      "media": 5.3059859154929585,
+      "deviazione_standard": 0.992823939924267
+    },
+    "Metionina + Cistina": {
+      "media": 3.6752112676056328,
+      "deviazione_standard": 0.9633663777320035
+    },
+    "Fenilalanina + Tirosina": {
+      "media": 7.996830985915494,
+      "deviazione_standard": 1.4801367435957677
+    }
+  },
+  "varianza_totale": 8.93661971830986,
+  "nota_varianza": "varianze calcolate sui valori standardizzati (divisore n, come negli indicatori del clustering dei macronutrienti): la varianza totale è (n − 1) / n × numero di variabili",
+  "scomposizione_varianza_verificata": true,
+  "scarto_massimo_scomposizione_varianza": 7.105427357601002e-15,
+  "numero_fusioni": 141,
+  "numero_dendrogrammi": 64
+}

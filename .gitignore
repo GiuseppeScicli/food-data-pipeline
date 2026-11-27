@@ -180,11 +180,19 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
-# Generated pipeline data
-/data/
+# Generated pipeline data: la cartella data/ è versionata, tranne
+# i dati grezzi CREA e gli snapshot storici (rigenerabili con la pipeline).
+/data/raw/
+/data/snapshots/
+# File temporanei di Office (es. Excel aperti).
+/data/**/~$*
 
 # Telemetria locale dei test (vedi test-metrics/README.md)
 /test-metrics/history.jsonl
 /test-metrics/estimates.json
 /test-metrics/.history.lock
 /test-metrics/*.tmp
+
+# Presentazioni: si versionano solo i PDF, non i sorgenti PowerPoint
+/presentazione_progetto/*.pptx
+/presentazione_progetto/~$*

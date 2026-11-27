@@ -1,0 +1,12 @@
+{
+  "numero_alimenti_esclusi": 0,
+  "numero_valori_problematici": 0,
+  "conteggio_per_motivo": {},
+  "descrizione_motivi": {
+    "riga_nutriente_assente": "Nel database non esiste la riga del nutriente per l'alimento.",
+    "valore_mancante": "La riga esiste ma non contiene un valore numerico né tracce.",
+    "valore_non_finito": "Il valore numerico non è finito.",
+    "valore_negativo": "Il valore è negativo, impossibile per un contenuto in grammi."
+  },
+  "esclusi": []
+}
