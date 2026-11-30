@@ -28,14 +28,14 @@
   "modello_embedding": "qwen3-embedding:4b",
   "digest_modello": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907",
   "numero_chiavi_utilizzate": 464,
-  "csv_kmeans": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\clustering_kmeans\\partizioni_kmeans.csv",
-  "csv_gerarchico": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\clustering_gerarchico\\complete\\fusioni_clustering.csv",
+  "csv_kmeans": "data/analysis/semantica/clustering_kmeans/partizioni_kmeans.csv",
+  "csv_gerarchico": "data/analysis/semantica/clustering_gerarchico/complete/fusioni_clustering.csv",
   "percorsi": {
-    "excel": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\clustering_confronto\\complete\\confronto_kmeans_gerarchico_K2_K65.xlsx",
-    "excel_abbinamenti": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\clustering_confronto\\complete\\abbinamenti_cluster_K2_K65.xlsx",
-    "grafico_ari_ami": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\clustering_confronto\\complete\\grafici\\ari_ami_per_k.png",
-    "grafico_qualita": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\clustering_confronto\\complete\\grafici\\qualita_per_k.png",
-    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\clustering_confronto\\complete\\riepilogo.json"
+    "excel": "data/analysis/semantica/clustering_confronto/complete/confronto_kmeans_gerarchico_K2_K65.xlsx",
+    "excel_abbinamenti": "data/analysis/semantica/clustering_confronto/complete/abbinamenti_cluster_K2_K65.xlsx",
+    "grafico_ari_ami": "data/analysis/semantica/clustering_confronto/complete/grafici/ari_ami_per_k.png",
+    "grafico_qualita": "data/analysis/semantica/clustering_confronto/complete/grafici/qualita_per_k.png",
+    "json_riepilogo": "data/analysis/semantica/clustering_confronto/complete/riepilogo.json"
   },
   "verifiche": {
     "csv_kmeans": "coincide",

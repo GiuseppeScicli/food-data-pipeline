@@ -22,14 +22,14 @@
   "soglia_jaccard_abbinamento_debole": 0.2,
   "versione_scikit_learn": "1.9.1",
   "numero_alimenti_utilizzati": 766,
-  "csv_kmeans": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_kmeans\\partizioni_kmeans.csv",
-  "csv_gerarchico": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_gerarchico\\complete\\fusioni_clustering.csv",
+  "csv_kmeans": "data/analysis/macronutrienti/clustering_kmeans/partizioni_kmeans.csv",
+  "csv_gerarchico": "data/analysis/macronutrienti/clustering_gerarchico/complete/fusioni_clustering.csv",
   "percorsi": {
-    "excel": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_confronto\\confronto_kmeans_gerarchico_K2_K65.xlsx",
-    "grafico": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_confronto\\grafici\\ari_ami_per_k.png",
-    "excel_abbinamenti": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_confronto\\abbinamenti_cluster_K2_K65.xlsx",
-    "html_3d": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_confronto\\grafici\\confronto_3d_K2_K16.html",
-    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_confronto\\riepilogo.json"
+    "excel": "data/analysis/macronutrienti/clustering_confronto/confronto_kmeans_gerarchico_K2_K65.xlsx",
+    "grafico": "data/analysis/macronutrienti/clustering_confronto/grafici/ari_ami_per_k.png",
+    "excel_abbinamenti": "data/analysis/macronutrienti/clustering_confronto/abbinamenti_cluster_K2_K65.xlsx",
+    "html_3d": "data/analysis/macronutrienti/clustering_confronto/grafici/confronto_3d_K2_K16.html",
+    "json_riepilogo": "data/analysis/macronutrienti/clustering_confronto/riepilogo.json"
   },
   "verifiche": {
     "csv_kmeans": "coincide",

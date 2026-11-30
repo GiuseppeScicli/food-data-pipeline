@@ -95,15 +95,15 @@
     }
   },
   "percorsi": {
-    "csv_fusioni": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\fusioni_clustering.csv",
-    "csv_valori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\valori_alimenti.csv",
-    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\errori.json",
-    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\riepilogo.json",
-    "dendrogrammi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\dendrogrammi",
+    "csv_fusioni": "data/analysis/macronutrienti/standardizzato/clustering_gerarchico/complete/fusioni_clustering.csv",
+    "csv_valori": "data/analysis/macronutrienti/standardizzato/clustering_gerarchico/complete/valori_alimenti.csv",
+    "json_errori": "data/analysis/macronutrienti/standardizzato/clustering_gerarchico/complete/errori.json",
+    "json_riepilogo": "data/analysis/macronutrienti/standardizzato/clustering_gerarchico/complete/riepilogo.json",
+    "dendrogrammi": "data/analysis/macronutrienti/standardizzato/clustering_gerarchico/complete/dendrogrammi",
     "grafici": {
-      "distanze": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\grafici\\indicatori_distanze.png",
-      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\grafici\\indicatori_varianza.png",
-      "bilanciamento": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\grafici\\indicatori_bilanciamento.png"
+      "distanze": "data/analysis/macronutrienti/standardizzato/clustering_gerarchico/complete/grafici/indicatori_distanze.png",
+      "varianza": "data/analysis/macronutrienti/standardizzato/clustering_gerarchico/complete/grafici/indicatori_varianza.png",
+      "bilanciamento": "data/analysis/macronutrienti/standardizzato/clustering_gerarchico/complete/grafici/indicatori_bilanciamento.png"
     }
   },
   "varianza_totale": 2.996083550913838,

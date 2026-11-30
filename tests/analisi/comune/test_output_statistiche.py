@@ -8,7 +8,14 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from analisi.comune.output import percorsi_leggibili, riepilogo_esclusioni, scrivi_errori, scrivi_json
+from analisi.comune.output import (
+    RADICE_PROGETTO,
+    percorsi_leggibili,
+    percorsi_relativi,
+    riepilogo_esclusioni,
+    scrivi_errori,
+    scrivi_json,
+)
 from analisi.comune.statistiche import (
     parametri_standardizzazione,
     standardizza_colonne,
@@ -72,6 +79,34 @@ def test_scrivi_json_scrive_utf8_leggibile(tmp_path):
 def test_percorsi_leggibili_anche_annidati(tmp_path):
     percorsi = {"csv": tmp_path / "a.csv", "grafici": {"x": tmp_path / "x.png"}}
     assert percorsi_leggibili(percorsi) == {"csv": str(tmp_path / "a.csv"), "grafici": {"x": str(tmp_path / "x.png")}}
+
+
+@pytest.mark.regression
+def test_percorsi_relativi_alla_radice_del_progetto(tmp_path):
+    """I riepiloghi versionati non devono contenere percorsi assoluti della macchina."""
+    interno = RADICE_PROGETTO / "data" / "analysis" / "pca" / "riepilogo.json"
+    contenuto = {
+        "percorsi": {"json": str(interno), "grafici": {"png": interno.with_suffix(".png")}},
+        "lista": [str(interno), None, 3],
+        "esterno": str(tmp_path / "x.csv"),
+        "testo": "non e' un percorso",
+    }
+    assert percorsi_relativi(contenuto, radice=RADICE_PROGETTO) == {
+        "percorsi": {
+            "json": "data/analysis/pca/riepilogo.json",
+            "grafici": {"png": "data/analysis/pca/riepilogo.png"},
+        },
+        "lista": ["data/analysis/pca/riepilogo.json", None, 3],
+        "esterno": str(tmp_path / "x.csv"),
+        "testo": "non e' un percorso",
+    }
+
+
+@pytest.mark.regression
+def test_scrivi_json_salva_percorsi_relativi(tmp_path):
+    destinazione = tmp_path / "riepilogo.json"
+    scrivi_json(destinazione, {"percorso": str(RADICE_PROGETTO / "data" / "a.csv")})
+    assert json.loads(destinazione.read_text(encoding="utf-8")) == {"percorso": "data/a.csv"}
 
 
 def test_statistiche_con_mediana_tracce_e_quote():

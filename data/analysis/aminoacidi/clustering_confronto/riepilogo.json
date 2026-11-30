@@ -21,15 +21,15 @@
   "versione_scikit_learn": "1.9.1",
   "numero_alimenti_utilizzati": 142,
   "csv_fusioni": {
-    "complete": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_gerarchico\\complete\\fusioni_clustering.csv",
-    "ward": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_gerarchico\\ward\\fusioni_clustering.csv"
+    "complete": "data/analysis/aminoacidi/clustering_gerarchico/complete/fusioni_clustering.csv",
+    "ward": "data/analysis/aminoacidi/clustering_gerarchico/ward/fusioni_clustering.csv"
   },
   "percorsi": {
-    "excel": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_confronto\\confronto_complete_ward_K2_K65.xlsx",
-    "grafico": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_confronto\\grafici\\ari_ami_per_k.png",
-    "excel_abbinamenti": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_confronto\\abbinamenti_cluster_K2_K65.xlsx",
-    "html_3d": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_confronto\\grafici\\confronto_3d_K2_K16.html",
-    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\aminoacidi\\clustering_confronto\\riepilogo.json"
+    "excel": "data/analysis/aminoacidi/clustering_confronto/confronto_complete_ward_K2_K65.xlsx",
+    "grafico": "data/analysis/aminoacidi/clustering_confronto/grafici/ari_ami_per_k.png",
+    "excel_abbinamenti": "data/analysis/aminoacidi/clustering_confronto/abbinamenti_cluster_K2_K65.xlsx",
+    "html_3d": "data/analysis/aminoacidi/clustering_confronto/grafici/confronto_3d_K2_K16.html",
+    "json_riepilogo": "data/analysis/aminoacidi/clustering_confronto/riepilogo.json"
   },
   "verifiche": {
     "csv_complete": "coincide",

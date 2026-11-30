@@ -34,6 +34,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from analisi.comune.output import percorsi_relativi
 from analisi.macro.clustering.gerarchico.caricamento import (
     DESCRIZIONE_MOTIVI,
     VALORE_TRACCE,
@@ -116,7 +117,7 @@ def percorsi_output(cartella) -> dict:
 def _scrivi_json(percorso: Path, contenuto: dict) -> None:
     percorso.parent.mkdir(parents=True, exist_ok=True)
     with percorso.open("w", encoding="utf-8") as file_json:
-        json.dump(contenuto, file_json, ensure_ascii=False, indent=2)
+        json.dump(percorsi_relativi(contenuto), file_json, ensure_ascii=False, indent=2)
 
 
 def verifica_alimenti_gerarchico(codici, percorso_csv) -> str:

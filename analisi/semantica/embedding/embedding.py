@@ -38,6 +38,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from analisi.comune.output import percorsi_relativi
 from analisi.semantica.embedding.avanzamento import Avanzamento
 from analisi.semantica.embedding.calcolo import (
     TEMPLATE_TESTO,
@@ -93,7 +94,7 @@ def _sostituisci_atomico(percorso: Path, scrivi) -> None:
 def _scrivi_json(percorso: Path, contenuto: dict) -> None:
     def scrivi(destinazione: Path) -> None:
         with destinazione.open("w", encoding="utf-8") as file_json:
-            json.dump(contenuto, file_json, ensure_ascii=False, indent=2)
+            json.dump(percorsi_relativi(contenuto), file_json, ensure_ascii=False, indent=2)
 
     _sostituisci_atomico(percorso, scrivi)
 

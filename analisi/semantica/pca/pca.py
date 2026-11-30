@@ -31,6 +31,7 @@ from pathlib import Path
 import pandas as pd
 import sklearn
 
+from analisi.comune.output import percorsi_relativi
 from analisi.macro.pca.calcolo import esegui_pca
 from analisi.semantica.clustering_gerarchico.caricamento import (
     DESCRIZIONE_MOTIVI,
@@ -69,7 +70,7 @@ def percorsi_output(cartella) -> dict[str, Path]:
 def _scrivi_json(percorso: Path, contenuto: dict) -> None:
     percorso.parent.mkdir(parents=True, exist_ok=True)
     with percorso.open("w", encoding="utf-8") as file_json:
-        json.dump(contenuto, file_json, ensure_ascii=False, indent=2)
+        json.dump(percorsi_relativi(contenuto), file_json, ensure_ascii=False, indent=2)
 
 
 def _nomi_componenti(numero) -> list[str]:

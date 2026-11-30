@@ -28,5 +28,4 @@ gli strumenti di test (pytest, pytest-cov).
 - [Analisi delle vitamine](analisi_vitamine/README.md): [PCA](analisi_vitamine/pca/README.md), [clustering gerarchico](analisi_vitamine/clustering_gerarchico/README.md), [confronto complete vs ward](analisi_vitamine/confronto_complete_ward/README.md)
 - [Analisi semantica](analisi_semantica/README.md): [embedding delle chiavi](analisi_semantica/embedding/README.md), [clustering gerarchico](analisi_semantica/clustering_gerarchico/README.md), [PCA](analisi_semantica/pca/README.md), [k-means](analisi_semantica/clustering_kmeans/README.md), [confronto k-means vs gerarchico](analisi_semantica/confronto_kmeans_gerarchico/README.md)
 - [Interpretazione dei risultati](interpretazione_risultati/README.md): lettura complessiva dalla fonte CREA alla semantica, con i riferimenti per la presentazione
-- [Playbackground: prototipi del motore logico](playbackground/README.md)
 - [Telemetria dei test](../test-metrics/README.md)

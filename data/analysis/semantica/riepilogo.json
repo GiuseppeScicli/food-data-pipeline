@@ -14,10 +14,10 @@
   "numero_chiavi_valide": 464,
   "numero_chiavi_senza_alimenti": 0,
   "percorsi": {
-    "parquet": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\embedding_chiavi.parquet",
-    "json_metadata": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\embedding_metadata.json",
-    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\errori.json",
-    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\riepilogo.json"
+    "parquet": "data/analysis/semantica/embedding_chiavi.parquet",
+    "json_metadata": "data/analysis/semantica/embedding_metadata.json",
+    "json_errori": "data/analysis/semantica/errori.json",
+    "json_riepilogo": "data/analysis/semantica/riepilogo.json"
   },
   "digest_modello": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907",
   "numero_chiavi_riusate": 0,

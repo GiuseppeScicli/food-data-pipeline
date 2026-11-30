@@ -95,15 +95,15 @@
     }
   },
   "percorsi": {
-    "csv_punteggi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\punteggi.csv",
-    "csv_componenti": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\componenti.csv",
-    "xlsx_loadings": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\loadings.xlsx",
-    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\errori.json",
-    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\riepilogo.json",
+    "csv_punteggi": "data/analysis/macronutrienti/standardizzato/pca/punteggi.csv",
+    "csv_componenti": "data/analysis/macronutrienti/standardizzato/pca/componenti.csv",
+    "xlsx_loadings": "data/analysis/macronutrienti/standardizzato/pca/loadings.xlsx",
+    "json_errori": "data/analysis/macronutrienti/standardizzato/pca/errori.json",
+    "json_riepilogo": "data/analysis/macronutrienti/standardizzato/pca/riepilogo.json",
     "grafici": {
-      "biplot": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\grafici\\biplot_pc1_pc2.png",
-      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\grafici\\varianza_spiegata.png",
-      "biplot_3d": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\grafici\\biplot_3d_pc1_pc2_pc3.html"
+      "biplot": "data/analysis/macronutrienti/standardizzato/pca/grafici/biplot_pc1_pc2.png",
+      "varianza": "data/analysis/macronutrienti/standardizzato/pca/grafici/varianza_spiegata.png",
+      "biplot_3d": "data/analysis/macronutrienti/standardizzato/pca/grafici/biplot_3d_pc1_pc2_pc3.html"
     }
   },
   "matrice_correlazione": {
@@ -426,6 +426,6 @@
     ],
     "fattore_scala_frecce": 6.043603705800615,
     "regola_fattore": "la freccia più lunga è il 80% della distanza dall'origine dell'alimento più lontano, nello spazio PC1–PC2–PC3",
-    "percorso": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\pca\\grafici\\biplot_3d_pc1_pc2_pc3.html"
+    "percorso": "data/analysis/macronutrienti/standardizzato/pca/grafici/biplot_3d_pc1_pc2_pc3.html"
   }
 }

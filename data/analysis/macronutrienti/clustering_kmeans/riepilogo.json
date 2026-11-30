@@ -64,16 +64,16 @@
       "alimenti_con_tracce": 13
     }
   },
-  "csv_gerarchico": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_gerarchico\\complete\\fusioni_clustering.csv",
+  "csv_gerarchico": "data/analysis/macronutrienti/clustering_gerarchico/complete/fusioni_clustering.csv",
   "percorsi": {
-    "csv_partizioni": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_kmeans\\partizioni_kmeans.csv",
-    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_kmeans\\errori.json",
-    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_kmeans\\riepilogo.json",
+    "csv_partizioni": "data/analysis/macronutrienti/clustering_kmeans/partizioni_kmeans.csv",
+    "json_errori": "data/analysis/macronutrienti/clustering_kmeans/errori.json",
+    "json_riepilogo": "data/analysis/macronutrienti/clustering_kmeans/riepilogo.json",
     "grafici": {
-      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_kmeans\\grafici\\indicatori_varianza.png",
-      "bilanciamento": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_kmeans\\grafici\\indicatori_bilanciamento.png"
+      "varianza": "data/analysis/macronutrienti/clustering_kmeans/grafici/indicatori_varianza.png",
+      "bilanciamento": "data/analysis/macronutrienti/clustering_kmeans/grafici/indicatori_bilanciamento.png"
     },
-    "html_3d": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\clustering_kmeans\\grafici\\kmeans_3d_K2_K16.html"
+    "html_3d": "data/analysis/macronutrienti/clustering_kmeans/grafici/kmeans_3d_K2_K16.html"
   },
   "verifica_alimenti_gerarchico": "coincidono",
   "varianza_totale": 1045.4840391850275,

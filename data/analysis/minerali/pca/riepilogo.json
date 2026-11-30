@@ -58,14 +58,14 @@
     "Verdure e ortaggi": 71
   },
   "percorsi": {
-    "csv_punteggi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\pca\\punteggi.csv",
-    "csv_componenti": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\pca\\componenti.csv",
-    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\pca\\errori.json",
-    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\pca\\riepilogo.json",
+    "csv_punteggi": "data/analysis/minerali/pca/punteggi.csv",
+    "csv_componenti": "data/analysis/minerali/pca/componenti.csv",
+    "json_errori": "data/analysis/minerali/pca/errori.json",
+    "json_riepilogo": "data/analysis/minerali/pca/riepilogo.json",
     "grafici": {
-      "biplot": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\pca\\grafici\\biplot_pc1_pc2.png",
-      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\pca\\grafici\\varianza_spiegata.png",
-      "biplot_3d": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\pca\\grafici\\biplot_3d_pc1_pc2_pc3.html"
+      "biplot": "data/analysis/minerali/pca/grafici/biplot_pc1_pc2.png",
+      "varianza": "data/analysis/minerali/pca/grafici/varianza_spiegata.png",
+      "biplot_3d": "data/analysis/minerali/pca/grafici/biplot_3d_pc1_pc2_pc3.html"
     }
   },
   "statistiche_descrittive": {
@@ -436,6 +436,6 @@
     ],
     "fattore_scala_frecce": 8.695307536732368,
     "regola_fattore": "la freccia più lunga è il 80% della distanza dall'origine dell'alimento più lontano, nello spazio PC1–PC2–PC3",
-    "percorso": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\minerali\\pca\\grafici\\biplot_3d_pc1_pc2_pc3.html"
+    "percorso": "data/analysis/minerali/pca/grafici/biplot_3d_pc1_pc2_pc3.html"
   }
 }

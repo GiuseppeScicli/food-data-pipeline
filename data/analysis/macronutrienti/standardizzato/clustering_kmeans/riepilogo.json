@@ -105,16 +105,16 @@
   },
   "numerazione_cluster": "abbinamento uno a uno con i cluster di K − 1 per massima sovrapposizione (assegnazione ungherese); il cluster non abbinato prende il numero K",
   "nota_centroidi": "centroidi nel CSV sui valori standardizzati (z), nell'ordine dei nutrienti",
-  "csv_gerarchico": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_gerarchico\\complete\\fusioni_clustering.csv",
+  "csv_gerarchico": "data/analysis/macronutrienti/standardizzato/clustering_gerarchico/complete/fusioni_clustering.csv",
   "percorsi": {
-    "csv_partizioni": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_kmeans\\partizioni_kmeans.csv",
-    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_kmeans\\errori.json",
-    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_kmeans\\riepilogo.json",
+    "csv_partizioni": "data/analysis/macronutrienti/standardizzato/clustering_kmeans/partizioni_kmeans.csv",
+    "json_errori": "data/analysis/macronutrienti/standardizzato/clustering_kmeans/errori.json",
+    "json_riepilogo": "data/analysis/macronutrienti/standardizzato/clustering_kmeans/riepilogo.json",
     "grafici": {
-      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_kmeans\\grafici\\indicatori_varianza.png",
-      "bilanciamento": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_kmeans\\grafici\\indicatori_bilanciamento.png"
+      "varianza": "data/analysis/macronutrienti/standardizzato/clustering_kmeans/grafici/indicatori_varianza.png",
+      "bilanciamento": "data/analysis/macronutrienti/standardizzato/clustering_kmeans/grafici/indicatori_bilanciamento.png"
     },
-    "html_3d": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\standardizzato\\clustering_kmeans\\grafici\\kmeans_3d_K2_K16.html"
+    "html_3d": "data/analysis/macronutrienti/standardizzato/clustering_kmeans/grafici/kmeans_3d_K2_K16.html"
   },
   "verifica_alimenti_gerarchico": "coincidono",
   "varianza_totale": 2.996083550913838,

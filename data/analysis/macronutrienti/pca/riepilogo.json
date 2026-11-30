@@ -22,14 +22,14 @@
   "numero_alimenti_utilizzati": 779,
   "esclusi_per_motivo": {},
   "percorsi": {
-    "csv_punteggi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\punteggi.csv",
-    "csv_componenti": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\componenti.csv",
-    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\errori.json",
-    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\riepilogo.json",
+    "csv_punteggi": "data/analysis/macronutrienti/pca/punteggi.csv",
+    "csv_componenti": "data/analysis/macronutrienti/pca/componenti.csv",
+    "json_errori": "data/analysis/macronutrienti/pca/errori.json",
+    "json_riepilogo": "data/analysis/macronutrienti/pca/riepilogo.json",
     "grafici": {
-      "biplot": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\grafici\\biplot_pc1_pc2.png",
-      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\grafici\\varianza_spiegata.png",
-      "biplot_3d": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\grafici\\biplot_3d_pc1_pc2_pc3.html"
+      "biplot": "data/analysis/macronutrienti/pca/grafici/biplot_pc1_pc2.png",
+      "varianza": "data/analysis/macronutrienti/pca/grafici/varianza_spiegata.png",
+      "biplot_3d": "data/analysis/macronutrienti/pca/grafici/biplot_3d_pc1_pc2_pc3.html"
     }
   },
   "imputazione": {
@@ -669,6 +669,6 @@
     ],
     "fattore_scala_frecce": 72.41137334826497,
     "regola_fattore": "la freccia più lunga è il 80% della distanza dall'origine dell'alimento più lontano, nello spazio PC1–PC2–PC3",
-    "percorso": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\macronutrienti\\pca\\grafici\\biplot_3d_pc1_pc2_pc3.html"
+    "percorso": "data/analysis/macronutrienti/pca/grafici/biplot_3d_pc1_pc2_pc3.html"
   }
 }

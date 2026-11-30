@@ -21,14 +21,14 @@
   "componenti_nel_grafico": 30,
   "componenti_nei_punteggi": 10,
   "percorsi": {
-    "csv_componenti": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\componenti.csv",
-    "csv_punteggi": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\punteggi.csv",
-    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\errori.json",
-    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\riepilogo.json",
+    "csv_componenti": "data/analysis/semantica/pca/componenti.csv",
+    "csv_punteggi": "data/analysis/semantica/pca/punteggi.csv",
+    "json_errori": "data/analysis/semantica/pca/errori.json",
+    "json_riepilogo": "data/analysis/semantica/pca/riepilogo.json",
     "grafici": {
-      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\grafici\\varianza_spiegata.png",
-      "cumulata": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\grafici\\varianza_cumulata.png",
-      "proiezione_3d": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\grafici\\proiezione_3d_pc1_pc2_pc3.html"
+      "varianza": "data/analysis/semantica/pca/grafici/varianza_spiegata.png",
+      "cumulata": "data/analysis/semantica/pca/grafici/varianza_cumulata.png",
+      "proiezione_3d": "data/analysis/semantica/pca/grafici/proiezione_3d_pc1_pc2_pc3.html"
     }
   },
   "risultati": {
@@ -217,6 +217,6 @@
     "creato": true,
     "percentuale_varianza_rappresentata": 18.541253568736522,
     "nota": "solo punti delle chiavi: i loadings degli embedding non sono interpretabili",
-    "percorso": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\pca\\grafici\\proiezione_3d_pc1_pc2_pc3.html"
+    "percorso": "data/analysis/semantica/pca/grafici/proiezione_3d_pc1_pc2_pc3.html"
   }
 }

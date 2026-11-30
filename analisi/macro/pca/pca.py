@@ -31,6 +31,7 @@ import numpy as np
 import pandas as pd
 import sklearn
 
+from analisi.comune.output import percorsi_relativi
 from analisi.comune.excel_loadings import scrivi_excel_loadings
 from analisi.macro.pca.calcolo import (
     QUOTA_FRECCE,
@@ -79,7 +80,7 @@ def percorsi_output(cartella) -> dict[str, Path]:
 def _scrivi_json(percorso: Path, contenuto: dict) -> None:
     percorso.parent.mkdir(parents=True, exist_ok=True)
     with percorso.open("w", encoding="utf-8") as file_json:
-        json.dump(contenuto, file_json, ensure_ascii=False, indent=2)
+        json.dump(percorsi_relativi(contenuto), file_json, ensure_ascii=False, indent=2)
 
 
 def statistiche_descrittive(valori: pd.DataFrame, nutrienti, numero_tracce) -> dict:

@@ -11,13 +11,38 @@ import json
 from collections import Counter
 from pathlib import Path
 
+RADICE_PROGETTO = Path(__file__).resolve().parents[2]
+
+
+def percorsi_relativi(valore, radice: Path = RADICE_PROGETTO):
+    """Rende relativi alla radice del progetto i percorsi assoluti che vi ricadono.
+
+    I JSON di output sono versionati: un percorso assoluto renderebbe il file
+    dipendente dalla macchina e ne esporrebbe la struttura delle cartelle.
+    Le stringhe che non sono percorsi assoluti interni al progetto restano
+    invariate; dizionari e liste sono percorsi ricorsivamente.
+    """
+    if isinstance(valore, dict):
+        return {chiave: percorsi_relativi(v, radice) for chiave, v in valore.items()}
+    if isinstance(valore, (list, tuple)):
+        return [percorsi_relativi(v, radice) for v in valore]
+    if isinstance(valore, (str, Path)):
+        percorso = Path(valore)
+        if percorso.is_absolute():
+            try:
+                return percorso.relative_to(radice).as_posix()
+            except ValueError:
+                pass
+        return str(valore) if isinstance(valore, Path) else valore
+    return valore
+
 
 def scrivi_json(percorso, contenuto: dict) -> None:
     """Scrive ``contenuto`` in UTF-8 leggibile, creando le cartelle mancanti."""
     percorso = Path(percorso)
     percorso.parent.mkdir(parents=True, exist_ok=True)
     with percorso.open("w", encoding="utf-8") as file_json:
-        json.dump(contenuto, file_json, ensure_ascii=False, indent=2)
+        json.dump(percorsi_relativi(contenuto), file_json, ensure_ascii=False, indent=2)
 
 
 def riepilogo_esclusioni(esclusi, campo: str) -> dict:

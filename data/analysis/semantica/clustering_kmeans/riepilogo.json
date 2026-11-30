@@ -27,14 +27,14 @@
   "esclusi_per_motivo": {
     "senza_descrizione": 1
   },
-  "csv_gerarchico": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\clustering_gerarchico\\complete\\fusioni_clustering.csv",
+  "csv_gerarchico": "data/analysis/semantica/clustering_gerarchico/complete/fusioni_clustering.csv",
   "percorsi": {
-    "csv_partizioni": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\clustering_kmeans\\partizioni_kmeans.csv",
-    "json_errori": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\clustering_kmeans\\errori.json",
-    "json_riepilogo": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\clustering_kmeans\\riepilogo.json",
+    "csv_partizioni": "data/analysis/semantica/clustering_kmeans/partizioni_kmeans.csv",
+    "json_errori": "data/analysis/semantica/clustering_kmeans/errori.json",
+    "json_riepilogo": "data/analysis/semantica/clustering_kmeans/riepilogo.json",
     "grafici": {
-      "varianza": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\clustering_kmeans\\grafici\\indicatori_varianza.png",
-      "bilanciamento": "C:\\Users\\giuse\\OneDrive\\Documenti\\GitHub\\food-data-pipeline\\data\\analysis\\semantica\\clustering_kmeans\\grafici\\indicatori_bilanciamento.png"
+      "varianza": "data/analysis/semantica/clustering_kmeans/grafici/indicatori_varianza.png",
+      "bilanciamento": "data/analysis/semantica/clustering_kmeans/grafici/indicatori_bilanciamento.png"
     }
   },
   "k_massimo": 65,

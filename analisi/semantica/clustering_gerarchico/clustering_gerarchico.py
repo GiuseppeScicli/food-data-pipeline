@@ -29,6 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
+from analisi.comune.output import percorsi_relativi
 from analisi.macro.clustering.gerarchico.calcolo import (
     aggiungi_nomi_alle_fusioni,
     ricostruisci_fusioni_cluster,
@@ -75,7 +76,7 @@ def percorsi_output(cartella) -> dict[str, Path]:
 def _scrivi_json(percorso: Path, contenuto: dict) -> None:
     percorso.parent.mkdir(parents=True, exist_ok=True)
     with percorso.open("w", encoding="utf-8") as file_json:
-        json.dump(contenuto, file_json, ensure_ascii=False, indent=2)
+        json.dump(percorsi_relativi(contenuto), file_json, ensure_ascii=False, indent=2)
 
 
 def riepilogo_partizioni(storia, dati: DatiEmbeddingChiavi) -> list[dict]:
