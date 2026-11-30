@@ -39,9 +39,6 @@ La fonte è `data/chiavi/chiavi_alimenti_descrizioni.xlsx`:
 - foglio `descrizioni`: colonne `chiave` e `descrizione`;
 - i fogli `vocabolario` e `riepilogo_modifiche` sono note di lavoro, non letti.
 
-La versione precedente, `chiavi_alimenti_vecchia_versione.xlsx`, è conservata
-ma non più usata.
-
 ## Struttura
 
 ```text

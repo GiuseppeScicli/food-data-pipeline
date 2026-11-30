@@ -8,8 +8,7 @@
 - `descrizioni`: colonne `chiave` e `descrizione`, una descrizione per chiave.
 
 Gli altri fogli (`vocabolario`, `riepilogo_modifiche`) sono note di lavoro e non
-sono letti. La versione precedente del file è conservata come
-`data/chiavi/chiavi_alimenti_vecchia_versione.xlsx` e non è più usata.
+sono letti.
 
 Lo script `chiavi/conteggio_chiavi.py` ricava il numero di alimenti per chiave.
 

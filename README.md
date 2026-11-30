@@ -147,7 +147,7 @@ versionati: si rigenerano con la pipeline di estrazione.
 
 ## Riprodurre il progetto
 
-**Requisiti:** Python 3.13, PostgreSQL; [Ollama](https://ollama.com) con il
+**Requisiti:** Python 3.14 (testato con 3.14.7), PostgreSQL; [Ollama](https://ollama.com) con il
 modello `qwen3-embedding:4b` solo per l'analisi semantica.
 
 ```bash
