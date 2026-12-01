@@ -13,8 +13,8 @@ verifica della stabilità ed embedding testuali.
 `SciPy` · `Plotly` · `Ollama` · `pytest`
 
 📊 **Presentazione del progetto:**
-[italiano (PDF)](presentazione_progetto/presentazione-it.pdf) ·
-[English (PDF)](presentazione_progetto/presentation-en.pdf)
+[italiano (PDF)](presentazione_progetto/presentazione%20it.pdf) ·
+[English (PDF)](presentazione_progetto/presentazione%20en.pdf)
 
 ---
 
